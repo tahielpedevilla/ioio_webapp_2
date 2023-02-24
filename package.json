@@ -1,18 +1,25 @@
 {
-  "name": "webapp",
-  "version": "0.1.0",
+  "name": "ioio",
+  "version": "1.0.0",
+  "main": "index.js",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "generate:sitemap": "node ./scripts/generate-sitemap.js"
   },
   "dependencies": {
-    "eslint": "8.34.0",
-    "eslint-config-next": "13.2.1",
+    "algoliasearch": "^4.14.3",
     "next": "13.2.1",
     "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "react-dom": "18.2.0",
+    "sitemap": "^7.1.1"
+  },
+  "devDependencies": {
+    "eslint": "8.34.0",
+    "eslint-config-next": "13.2.1"
   }
 }
