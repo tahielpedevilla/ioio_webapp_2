@@ -1,6 +1,10 @@
+import { getCategories } from "@/services/categories";
+import { getHomeData } from "@/services/homeData";
+import { useLocationContext } from "@/context/location";
 import Head from "next/head";
 
-const Home = () => {
+const Home = ({ hameData, categories }) => {
+  const { location } = useLocationContext();
   return (
     <>
       <Head>
@@ -15,6 +19,18 @@ const Home = () => {
       </div>
     </>
   );
+};
+
+export const getServerSideProps = async () => {
+  const homeData = await getHomeData();
+  const categories = await getCategories();
+
+  return {
+    props: {
+      homeData,
+      categories,
+    },
+  };
 };
 
 export default Home;
