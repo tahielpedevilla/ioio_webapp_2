@@ -12,14 +12,23 @@
     "generate:sitemap": "node ./scripts/generate-sitemap.js"
   },
   "dependencies": {
+    "@chakra-ui/react": "^2.5.1",
+    "@emotion/react": "^11.10.6",
+    "@emotion/styled": "^11.10.6",
     "algoliasearch": "^4.14.3",
+    "framer-motion": "^10.0.1",
     "next": "13.2.1",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "sitemap": "^7.1.1"
   },
   "devDependencies": {
-    "eslint": "8.34.0",
-    "eslint-config-next": "13.2.1"
+    "eslint": "^8.0.1",
+    "eslint-config-next": "13.2.1",
+    "eslint-config-standard": "^17.0.0",
+    "eslint-plugin-import": "^2.25.2",
+    "eslint-plugin-n": "^15.0.0",
+    "eslint-plugin-promise": "^6.0.0",
+    "eslint-plugin-react": "^7.32.2"
   }
 }
