@@ -40,12 +40,11 @@ export const LocationWrapper = ({ children }) => {
     };
 
     const ua = navigator.userAgent.toLowerCase();
-    if (ua.indexOf("safari") != -1) {
-      if (ua.indexOf("chrome") > -1) {
-        requestChromeLocation();
-      } else {
-        requestSafariLocation();
-      }
+
+    if (ua.indexOf("safari") != -1 && ua.indexOf("chrome") > -1) {
+      requestChromeLocation();
+    } else {
+      requestSafariLocation();
     }
   }, []);
 
