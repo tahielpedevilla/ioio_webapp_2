@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Navbar from "../components/Navbar";
+import Footer from "@/components/Footer";
 
 const Home = () => {
   return (
@@ -14,6 +15,7 @@ const Home = () => {
       <div>
         <Navbar />
         <p>Hello IOIO</p>
+        <Footer />
       </div>
     </>
   );
