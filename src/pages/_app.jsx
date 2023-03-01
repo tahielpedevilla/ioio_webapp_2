@@ -1,7 +1,8 @@
-import { LocationWrapper } from "@/context/location";
-import Head from "next/head";
+import { LocationWrapper } from '@/context/location';
+import Head from 'next/head';
+import '../styles/global.css';
 
-export default function App({ Component, pageProps }) {
+export default function App ({ Component, pageProps }) {
   return (
     <div>
       <Head>
