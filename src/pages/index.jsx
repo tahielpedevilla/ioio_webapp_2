@@ -1,8 +1,8 @@
-import { getCategories } from '@/services/categories';
-import { getHomeData } from '@/services/homeData';
-import { useLocationContext } from '@/context/location';
-import Head from 'next/head';
-import Navbar from './components/Navbar';
+import { getCategories } from "@/services/categories";
+import { getHomeData } from "@/services/homeData";
+import { useLocationContext } from "@/context/location";
+import Head from "next/head";
+import Navbar from "../components/Navbar";
 
 const Home = ({ hameData, categories }) => {
   const { location } = useLocationContext();

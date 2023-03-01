@@ -1,6 +1,11 @@
-import { LocationWrapper } from '@/context/location';
-import Head from 'next/head';
-import '../styles/global.css';
+import "../styles/global.css";
+import { Open_Sans } from "@next/font/google";
+import { LocationWrapper } from "@/context/location";
+import Head from "next/head";
+
+const openSans = Open_Sans({
+  subsets: ["latin"]
+});
 
 export default function App ({ Component, pageProps }) {
   return (
@@ -12,7 +17,9 @@ export default function App ({ Component, pageProps }) {
         />
       </Head>
       <LocationWrapper>
-        <Component {...pageProps} />
+        <main className={openSans.className}>
+          <Component {...pageProps} />
+        </main>
       </LocationWrapper>
     </div>
   );
