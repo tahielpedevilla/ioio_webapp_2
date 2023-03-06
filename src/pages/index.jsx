@@ -2,6 +2,8 @@ import { getCategories } from "@/services/categories";
 import { getHomeData } from "@/services/homeData";
 import { useLocationContext } from "@/context/location";
 import Head from "next/head";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const Home = ({ hameData, categories }) => {
   const { location } = useLocationContext();
@@ -15,7 +17,9 @@ const Home = ({ hameData, categories }) => {
         />
       </Head>
       <div>
-        <p>Hello IOIO</p>
+        <Navbar />
+        <p className="bg-violet-300 h-48 text-gray-700">Hello IOIO</p>
+        <Footer />
       </div>
     </>
   );
