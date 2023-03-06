@@ -1,29 +1,49 @@
-import ItemCardPrimary from '@/components/ItemCardPrimary';
-import algoliasearch from 'algoliasearch/lite';
-import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from 'config';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-import Navbar from './components/Navbar';
-import { useLocationContext } from '@/context/location';
-import ButtonFilter from '@/components/buttonFilter';
+import ItemCardPrimary from "@/components/ItemCardPrimary";
+import algoliasearch from "algoliasearch/lite";
+import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import Navbar from "../components/Navbar";
+import { useLocationContext } from "@/context/location";
+import ButtonFilter from "@/components/buttonFilter";
+import ModalMap from "@/components/ModalMap";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
-const index = searchClient.initIndex('item_index');
+const index = searchClient.initIndex("item_index");
 
 const Search = () => {
   const [data, setData] = useState([]);
   const [locationToSearch, setLocationToSearch] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
+  const [selectedNearMe, setSelectedNearMe] = useState(false);
+  const [isSelectedLocation, setIsSelectedLocation] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("Items > Gardening and Outdoors");
+
   const router = useRouter();
 
   const { location } = useLocationContext();
   const { q, page } = router.query;
 
-  const selectLocation = () => {
+  const selectNearMe = () => {
+    if (selectedNearMe) return setSelectedNearMe(false);
+    setSelectedNearMe(true);
+    setIsSelectedLocation(false);
+    setLocationToSearch(location);
+  };
+
+  const selectLocationFilter = () => {
+    if (isSelectedLocation) return setIsSelectedLocation(false);
+    setSelectedNearMe(false);
+    setIsSelectedLocation(true);
     setShowLocationModal(true);
   };
 
+  const selectLocation = ({ lat, lng }) => setLocationToSearch({ lat, lng });
+
+  const togleModal = () => setShowLocationModal(!showLocationModal);
+
   useEffect(() => {
+    const filters = selectedCategory ? `category:${selectedCategory}` : "";
     index.search(q, { page }).then((result) => {
       setData({
         hits: result.hits,
@@ -37,38 +57,38 @@ const Search = () => {
     <>
       <Navbar />
       <div className='bg-[#FBFBFB]'>
-        <ul>
-          <ButtonFilter text={'Near me'} active={false} />
-          <ButtonFilter
-            text={'By location'}
-            active={true}
-          />
-        </ul>
-        <div className='container mx-auto flex-wrap flex gap-x-4 gap-y-8  place-content-center'>
-          {data.hits?.map((hit) => (
-            <ItemCardPrimary
-              name={hit.name}
-              image={hit.indexable_thumb}
-              key={hit.id}
-              price={hit.full_price}
-              brand={hit.brand}/>
-          ))}
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col justify-start">
+            <div className="pt-8 pb-[34px]">
+              <ButtonFilter id={"nearme"} text={"Near me"} selected={selectedNearMe} onClick={selectNearMe} />
+              <ButtonFilter
+                id={"bylocation"}
+                text={"By location"}
+                selected={isSelectedLocation}
+                onClick={selectLocationFilter}
+              />
+            </div>
+            <div className="flex justify-center">
+              <div className='grid grid-cols-4 justify-center gap-x-4 gap-y-8  place-content-center'>
+                {data.hits?.map((hit) => (
+                  <ItemCardPrimary
+                    name={hit.name}
+                    image={hit.indexable_thumb}
+                    key={hit.id}
+                    price={hit.full_price}
+                    brand={hit.brand}/>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
+        {showLocationModal && <ModalMap
+          location={location}
+          togleModal={togleModal}
+          selectLocation={selectLocation}/>}
       </div>
     </>
   );
 };
-
-// const Map = () => {
-//   return (
-//     <Box w="400px" h="400px">
-//       <AspectRatio ratio={1}>
-//         <iframe
-//           src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.952912260219!2d3.375295414770757!3d6.5276316452784755!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos!5e0!3m2!1sen!2sng!4v1567723392506!5m2!1sen!2sng'
-//         />
-//       </AspectRatio>
-//     </Box>
-//   );
-// };
 
 export default Search;

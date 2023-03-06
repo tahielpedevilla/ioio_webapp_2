@@ -1,11 +1,14 @@
-import "../styles/global.css";
+import "../styles/globals.css";
 import { Open_Sans } from "@next/font/google";
 import { LocationWrapper } from "@/context/location";
 import Head from "next/head";
+import { LoadScript } from "@react-google-maps/api";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
 });
+
+const lib = ["places"];
 
 export default function App ({ Component, pageProps }) {
   return (
@@ -17,9 +20,11 @@ export default function App ({ Component, pageProps }) {
         />
       </Head>
       <LocationWrapper>
-        <main className={openSans.className}>
-          <Component {...pageProps} />
-        </main>
+        <LoadScript googleMapsApiKey={"AIzaSyDDOOu2LtNXx2rptvrKnIEHIh8gLUy83Hs"} libraries={lib}>
+          <main className={openSans.className}>
+            <Component {...pageProps} />
+          </main>
+        </LoadScript>
       </LocationWrapper>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 export const LocationContext = React.createContext({
   location: {}
@@ -23,10 +23,10 @@ export const LocationWrapper = ({ children }) => {
     const requestChromeLocation = () => {
       if (navigator.permissions && navigator.permissions.query) {
         navigator.permissions
-          .query({ name: 'geolocation' })
+          .query({ name: "geolocation" })
           .then(({ state }) => {
             setLocation({ state });
-            if (state !== 'denied') getLocation();
+            if (state !== "denied") getLocation();
           });
       }
     };
@@ -34,15 +34,15 @@ export const LocationWrapper = ({ children }) => {
     const requestSafariLocation = () => {
       try {
         getLocation();
-        setLocation({ state: 'granted' });
+        setLocation({ state: "granted" });
       } catch (e) {
-        setLocation({ state: 'denied' });
+        setLocation({ state: "denied" });
       }
     };
 
     const ua = navigator.userAgent.toLowerCase();
 
-    if (ua.indexOf('safari') != -1 && ua.indexOf('chrome') > -1) {
+    if (ua.indexOf("safari") != -1 && ua.indexOf("chrome") > -1) {
       requestChromeLocation();
     } else {
       requestSafariLocation();
