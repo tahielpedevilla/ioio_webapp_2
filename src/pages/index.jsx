@@ -1,5 +1,5 @@
 import Head from "next/head";
-import Navbar from "../components/Navbar";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const Home = () => {
@@ -14,7 +14,7 @@ const Home = () => {
       </Head>
       <div>
         <Navbar />
-        <p>Hello IOIO</p>
+        <p className="bg-red-400 h-48">Hello IOIO</p>
         <Footer />
       </div>
     </>

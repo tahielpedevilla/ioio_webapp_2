@@ -24,6 +24,8 @@
         "indent": ["error", 2],
         "semi": ["error", "always"],
         "quotes": ["error", "double"],
-        "camelcase": ["error", { "ignoreImports": true }]
+        "camelcase": ["error", { "ignoreImports": true }],
+        "react/display-name": "off",
+        "react/no-unknown-property": "off"
     }
 }

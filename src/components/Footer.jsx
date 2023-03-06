@@ -7,9 +7,9 @@ import Twitter from "./icons/Twitter";
 const Footer = () => {
   return (
     <footer className="bg-white border-t border-t-[#BBBBBB]">
-      <div className="container mx-auto px-6">
-        <div className="flex justify-between py-20">
-          <div className="flex flex-col">
+      <div className="xl:container mx-auto px-6">
+        <div className="flex flex-col-reverse lg:flex-row justify-between py-20">
+          <div className="flex flex-col mt-11 lg:mt-0">
             <Link href="#">
               <Image src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
             </Link>
@@ -28,7 +28,7 @@ const Footer = () => {
               </Link>
             </div>
           </div>
-          <div className="flex flex-row gap-12">
+          <div className="flex flex-col lg:flex-row gap-12">
             <div className="flex flex-col">
               <span className="font-bold text-[#666666] mb-5">Link Útiles</span>
               <Link className="text-sm text-[#666666] hover:text-[#333333]" href="#">Aviso de Privacidad</Link>
