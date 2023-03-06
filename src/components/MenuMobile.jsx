@@ -40,7 +40,7 @@ const MenuMobile = () => {
         />
       </button>
       {isOpen && (
-        <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0">
+        <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0 pb-[52px]">
           <ul>
             <div className="flex items-center gap-8 px-6 py-4 border-b border-b-[#EEEEEE]">
               <Link href="#" className="font-semibold w-fit shrink-0 text-sm text-[#323BD9] hover:text-[#0D16B0]">Iniciar sesión</Link>
@@ -52,6 +52,9 @@ const MenuMobile = () => {
             <AccordionComponent />
             <Link className="px-6 py-4 flex items-center font-bold leading-none" href="#">Ayuda</Link>
           </ul>
+          <Link href="#" className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]">
+            <span className="px-6">Descarga la app</span>
+          </Link>
         </nav>
       )}
     </>
