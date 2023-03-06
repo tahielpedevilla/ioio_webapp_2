@@ -3,7 +3,6 @@ import * as Accordion from "@radix-ui/react-accordion";
 import classNames from "classnames";
 import Chevron from "./icons/Chevron";
 import Link from "next/link";
-import Hamburger from "./icons/Hamburger";
 
 const MenuMobile = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,8 +10,26 @@ const MenuMobile = () => {
 
   return (
     <>
-      <button className="block text-[#2b2b2b] hover:text-[#1b1b1b] lg:hidden" onClick={toggleMenu}>
-        <Hamburger />
+      <button className="text-[#2b2b2b] hover:text-[#1b1b1b] lg:hidden flex flex-col h-12 w-12 justify-center items-center group" onClick={toggleMenu}>
+        <span
+          className={`h-[2px] rounded-full w-6 my-[3px] bg-[#111111] transition ease transform duration-300 ${
+            isMenuOpen
+              ? "rotate-45 translate-y-[8px]"
+              : ""
+          }`}
+        />
+        <span
+          className={`h-[2px] rounded-full w-6 my-[3px] bg-[#111111] transition ease transform duration-150 ${
+            isMenuOpen ? "opacity-0" : "group-hover:opacity-100"
+          }`}
+        />
+        <span
+          className={`h-[2px] rounded-full w-6 my-[3px] bg-[#111111] transition ease transform duration-300 ${
+            isMenuOpen
+              ? "-rotate-45 -translate-y-[8px]"
+              : ""
+          }`}
+        />
       </button>
       {isMenuOpen && (
         <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0">

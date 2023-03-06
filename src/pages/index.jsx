@@ -14,7 +14,7 @@ const Home = () => {
       </Head>
       <div>
         <Navbar />
-        <p className="bg-red-400 h-48">Hello IOIO</p>
+        <p className="bg-violet-300 h-48 text-gray-700">Hello IOIO</p>
         <Footer />
       </div>
     </>
