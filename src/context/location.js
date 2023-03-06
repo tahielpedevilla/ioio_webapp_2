@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 export const LocationContext = React.createContext({
-  location: {},
+  location: {}
 });
 
 export const LocationWrapper = ({ children }) => {
@@ -12,8 +12,8 @@ export const LocationWrapper = ({ children }) => {
       setLocation({
         position: {
           latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        },
+          longitude: position.coords.longitude
+        }
       });
     });
   };
@@ -41,7 +41,7 @@ export const LocationWrapper = ({ children }) => {
 
     const ua = navigator.userAgent.toLowerCase();
 
-    if (ua.indexOf("safari") != -1 && ua.indexOf("chrome") > -1) {
+    if (ua.indexOf("safari") !== -1 && ua.indexOf("chrome") > -1) {
       requestChromeLocation();
     } else {
       requestSafariLocation();
@@ -55,6 +55,6 @@ export const LocationWrapper = ({ children }) => {
   );
 };
 
-export function useLocationContext() {
+export function useLocationContext () {
   return React.useContext(LocationContext);
 }

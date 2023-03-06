@@ -1,12 +1,11 @@
 import { getCategories } from "@/services/categories";
 import { getHomeData } from "@/services/homeData";
-import { useLocationContext } from "@/context/location";
+
 import Head from "next/head";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const Home = ({ hameData, categories }) => {
-  const { location } = useLocationContext();
   return (
     <>
       <Head>
@@ -32,8 +31,8 @@ export const getServerSideProps = async () => {
   return {
     props: {
       homeData,
-      categories,
-    },
+      categories
+    }
   };
 };
 
