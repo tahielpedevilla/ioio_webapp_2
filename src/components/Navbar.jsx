@@ -8,8 +8,8 @@ import MenuMobile from "./MenuMobile";
 
 const Navbar = () => {
   return (
-    <header className="bg-white shadow-[0px_0px_4px_rgba(0,0,0,0.25)]">
-      <div className="border-b border-b-[#EEEEEE]">
+    <header className="bg-white shadow-[0px_1px_0px_0px_rgba(0,0,0,10%)] relative">
+      <div className="border-b border-b-[rgba(0,0,0,5%)]">
         <div className="xl:container mx-auto px-6">
           <div className="h-[72px] lg:h-[84px] flex items-center justify-between">
             <Link href="#">
