@@ -4,8 +4,13 @@ import { getHomeData } from "@/services/homeData";
 import Head from "next/head";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import EmblaCarousel from "@/components/BannerCarousel";
 
-const Home = ({ hameData, categories }) => {
+const OPTIONS = {};
+const SLIDE_COUNT = 5;
+const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
+
+const Home = () => {
   return (
     <>
       <Head>
@@ -17,7 +22,13 @@ const Home = ({ hameData, categories }) => {
       </Head>
       <div>
         <Navbar />
-        <p className="bg-violet-300 h-48 text-gray-700">Hello IOIO</p>
+        <main className="bg-[#FBFBFB]">
+          <div className="xl:container px-6 mx-auto">
+            <div className="relative">
+              <EmblaCarousel slides={SLIDES} options={OPTIONS} />
+            </div>
+          </div>
+        </main>
         <Footer />
       </div>
     </>

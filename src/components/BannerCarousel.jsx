@@ -1,0 +1,78 @@
+import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import useEmblaCarousel from "embla-carousel-react";
+import { DotButton, NextButton, PrevButton } from "./CarouselArrowsDotsButtons";
+
+const BannerCarousel = (props) => {
+  const { slides, options } = props;
+  const [emblaRef, emblaApi] = useEmblaCarousel(options);
+  const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
+  const [nextBtnEnabled, setNextBtnEnabled] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState([]);
+
+  const scrollPrev = useCallback(
+    () => emblaApi && emblaApi.scrollPrev(),
+    [emblaApi]
+  );
+  const scrollNext = useCallback(
+    () => emblaApi && emblaApi.scrollNext(),
+    [emblaApi]
+  );
+  const scrollTo = useCallback(
+    (index) => emblaApi && emblaApi.scrollTo(index),
+    [emblaApi]
+  );
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    setPrevBtnEnabled(emblaApi.canScrollPrev());
+    setNextBtnEnabled(emblaApi.canScrollNext());
+  }, [emblaApi, setSelectedIndex]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    setScrollSnaps(emblaApi.scrollSnapList());
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+  }, [emblaApi, setScrollSnaps, onSelect]);
+
+  return (
+    <>
+      <div className="pt-6 pb-6 md:pb-10">
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
+            {slides.map((index) => (
+              <div className="flex-[0_0_100%] rounded-3xl min-w-0 pl-4 relative" key={index}>
+                <Image
+                  className="block h-[335px] w-full rounded-3xl object-cover"
+                  src="/banner.png"
+                  alt=""
+                  height={335}
+                  width={1200}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <PrevButton onClick={scrollPrev} enabled={prevBtnEnabled} />
+        <NextButton onClick={scrollNext} enabled={nextBtnEnabled} />
+      </div>
+
+      <div className="z-10 absolute h-4 bottom-0 left-0 right-0 flex justify-center items-center">
+        {scrollSnaps.map((_, index) => (
+          <DotButton
+            key={index}
+            selected={index === selectedIndex}
+            onClick={() => scrollTo(index)}
+          />
+        ))}
+      </div>
+    </>
+  );
+};
+
+export default BannerCarousel;
