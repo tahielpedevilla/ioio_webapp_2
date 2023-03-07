@@ -4,10 +4,16 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'storage.googleapis.com',
-        port: '',
-        pathname: '/public.ioio.mx/**'
+        protocol: "https",
+        hostname: "storage.googleapis.com",
+        port: "",
+        pathname: "/public.ioio.mx/256x256/*.webp"
+      },
+      {
+        protocol: "https",
+        hostname: "storage.googleapis.com",
+        port: "",
+        pathname: "/public.ioio.mx/256x256/*.jpeg"
       }
     ]
   }

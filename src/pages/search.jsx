@@ -38,20 +38,20 @@ const Search = () => {
     setShowLocationModal(true);
   };
 
-  const selectLocation = ({ lat, lng }) => setLocationToSearch({ lat, lng });
+  const selectLocation = ({ lat, lng }) => setLocationToSearch({ position: { latitude: lat, longitude: lng } });
 
   const togleModal = () => setShowLocationModal(!showLocationModal);
 
   useEffect(() => {
-    const filters = selectedCategory ? `category:${selectedCategory}` : "";
-    index.search(q, { page }).then((result) => {
+    console.log(location.position.latitude);
+    index.search(q, { page, aroundLatLng: "40.71, 100" }).then((result) => {
       setData({
         hits: result.hits,
         page: result.page,
         nbPages: result.nbPages
       });
     });
-  }, [q, page]);
+  }, [q, page, locationToSearch]);
 
   return (
     <>

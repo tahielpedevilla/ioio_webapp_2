@@ -19,8 +19,6 @@ const Map = ({ lat, lng, togleModal, selectLocation }) => {
 
     const _lat = place.geometry.location.lat();
     const _lng = place.geometry.location.lng();
-
-    console.log(`Latitud: ${_lat}, Longitud: ${_lng}`);
     setCenter({ lat: _lat, lng: _lng });
     setMarker({ lat: _lat, lng: _lng });
   };
