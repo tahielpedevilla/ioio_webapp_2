@@ -13,8 +13,8 @@ const Navbar = () => {
         <div className="xl:container mx-auto px-6">
           <div className="h-[72px] lg:h-[84px] flex items-center justify-between">
             <Link href="#">
-              <Image priority="true" className="shrink-0 object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
-              <Image priority="true" className="shrink-0 object-contain lg:hidden" src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
+              <Image priority="true" className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
+              <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
             </Link>
             <SearchBox />
             <div className="hidden items-center gap-8 lg:flex">
@@ -164,7 +164,7 @@ const Dropdown = () => {
 
 const SearchBox = () => {
   return (
-    <form className="xl:max-w-2xl md:max-w-xl w-full px-4">
+    <form className="md:max-w-xl xl:max-w-2xl w-full px-4 flex-1">
       <div className="relative flex items-center text-sm lg:text-base w-full h-[40px] lg:h-[50px] rounded-full border border-[#D9D9D9] focus-within:border-[#323BD9] bg-white overflow-hidden">
         <div className="grid place-items-center h-full pr-4 pl-4 lg:pl-5 text-gray-300">
           <Search />
