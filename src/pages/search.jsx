@@ -7,51 +7,80 @@ import Navbar from "../components/Navbar";
 import { useLocationContext } from "@/context/location";
 import ButtonFilter from "@/components/buttonFilter";
 import ModalMap from "@/components/ModalMap";
+import { getCategories } from "@/services/categories";
+import Paginator from "@/components/Paginator";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
 
-const Search = () => {
-  const [data, setData] = useState([]);
-  const [locationToSearch, setLocationToSearch] = useState(false);
-  const [showLocationModal, setShowLocationModal] = useState(false);
-  const [selectedNearMe, setSelectedNearMe] = useState(false);
-  const [isSelectedLocation, setIsSelectedLocation] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Items > Gardening and Outdoors");
+export const getServerSideProps = async () => {
+  const categories = await getCategories();
 
+  return {
+    props: {
+      categories
+    }
+  };
+};
+
+const Search = ({ categories }) => {
   const router = useRouter();
-
   const { location } = useLocationContext();
   const { q, page } = router.query;
 
-  const selectNearMe = () => {
-    if (selectedNearMe) return setSelectedNearMe(false);
-    setSelectedNearMe(true);
-    setIsSelectedLocation(false);
-    setLocationToSearch(location);
+  const [results, setResults] = useState([]);
+  const [locationToSearch, setLocationToSearch] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
+  const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
+  const [pageNumber, setPageNumber] = useState(1);
+
+  useEffect(() => {
+    if (page) setPageNumber(Number(page));
+  }, []);
+
+  const selectNearMeFilter = () => {
+    setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
+    setIsSelectedLocationFilter(false);
+    setLocationToSearch(isSelectedNearMeFilter ? undefined : location);
+    setPageNumber(1);
   };
 
   const selectLocationFilter = () => {
-    if (isSelectedLocation) return setIsSelectedLocation(false);
-    setSelectedNearMe(false);
-    setIsSelectedLocation(true);
+    if (isSelectedLocationFilter) {
+      setLocationToSearch(undefined);
+      setIsSelectedLocationFilter(false);
+      return;
+    }
+    setIsSelectedNearMeFilter(false);
     setShowLocationModal(true);
+    setPageNumber(1);
   };
 
-  const selectLocation = ({ lat, lng }) => setLocationToSearch({ position: { latitude: lat, longitude: lng } });
+  const selectLocation = ({ lat, lng }) => {
+    setLocationToSearch({ position: { latitude: lat, longitude: lng } });
+    setIsSelectedLocationFilter(true);
+  };
 
   const togleModal = () => setShowLocationModal(!showLocationModal);
 
+  const onChangePage = (pageNumber) => { setPageNumber(pageNumber); };
+
   useEffect(() => {
-    console.log(location.position.latitude);
-    index.search(q, { page, aroundLatLng: "40.71, 100" }).then((result) => {
-      setData({
+    const options = {
+      page: pageNumber - 1
+    };
+
+    if (locationToSearch) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
+
+    index.search(q, options).then((result) => {
+      setResults({
         hits: result.hits,
         page: result.page,
         nbPages: result.nbPages
       });
     });
-  }, [q, page, locationToSearch]);
+  }, [q, pageNumber, locationToSearch]);
 
   return (
     <>
@@ -60,17 +89,17 @@ const Search = () => {
         <div className="container mx-auto px-6">
           <div className="flex flex-col justify-start">
             <div className="pt-8 pb-[34px]">
-              <ButtonFilter id={"nearme"} text={"Near me"} selected={selectedNearMe} onClick={selectNearMe} />
+              <ButtonFilter id={"nearme"} text={"Near me"} selected={isSelectedNearMeFilter} onClick={selectNearMeFilter} />
               <ButtonFilter
                 id={"bylocation"}
                 text={"By location"}
-                selected={isSelectedLocation}
+                selected={isSelectedLocationFilter}
                 onClick={selectLocationFilter}
               />
             </div>
             <div className="flex justify-center">
               <div className='grid grid-cols-4 justify-center gap-x-4 gap-y-8  place-content-center'>
-                {data.hits?.map((hit) => (
+                {results.hits?.map((hit) => (
                   <ItemCardPrimary
                     name={hit.name}
                     image={hit.indexable_thumb}
@@ -81,6 +110,7 @@ const Search = () => {
               </div>
             </div>
           </div>
+          <Paginator currentPage={results.page + 1} totalPages={results.nbPages} onChangePage={onChangePage} url={"http://localhost:3000/search?page="}/>
         </div>
         {showLocationModal && <ModalMap
           location={location}
