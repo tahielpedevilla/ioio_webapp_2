@@ -39,3 +39,12 @@ export const BRANCH_KEY = process.env.NEXT_PUBLIC_BRANCH_KEY || "";
 export const ALGOLIA_APP_ID = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || "";
 export const ALGOLIA_API_KEY = process.env.NEXT_PUBLIC_ALGOLIA_API_KEY || "";
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_TRACKING_ID || "";
+
+export const apiItemsHomePaths = {
+  newest: "/collections2/newest",
+  nearby: "/collections2/nearby",
+  top: "/collections2/top",
+  yours: "/collections2/mine",
+  last: "/collections2/last",
+  related: "/collections2/related"
+};
