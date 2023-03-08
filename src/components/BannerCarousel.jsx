@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import { DotButton, NextButton, PrevButton } from "./CarouselArrowsDotsButtons";
 
 const BannerCarousel = (props) => {
   const { slides, options } = props;
-  const [emblaRef, emblaApi] = useEmblaCarousel(options);
+  const [emblaRef, emblaApi] = useEmblaCarousel(options, [Autoplay()]);
   const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
   const [nextBtnEnabled, setNextBtnEnabled] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -42,12 +43,12 @@ const BannerCarousel = (props) => {
   return (
     <>
       <div className="pt-6 pb-6 md:pb-10">
-        <div className="overflow-hidden" ref={emblaRef}>
+        <div className="overflow-hidden rounded-3xl" ref={emblaRef}>
           <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
             {slides.map((index) => (
-              <div className="flex-[0_0_100%] rounded-3xl min-w-0 pl-4 relative" key={index}>
+              <div className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
                 <Image
-                  className="block h-[335px] w-full rounded-3xl object-cover"
+                  className="block h-[335px] rounded-3xl w-full object-cover"
                   src="/banner.png"
                   alt=""
                   height={335}
