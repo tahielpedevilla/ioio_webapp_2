@@ -1,19 +1,17 @@
-import { getCategories } from "@/services/categories";
 import { getHomeData } from "@/services/homeData";
 
 import Head from "next/head";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import BannerCarousel from "@/components/BannerCarousel";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
 import { useLocationContext } from "@/context/location";
+import { useCategoriesContext } from "@/context/categories";
 
 const Home = ({
-  homeSections,
-  categories
+  homeSections
 }) => {
   const { location } = useLocationContext();
+  const { categories } = useCategoriesContext();
 
   return (
     <>
@@ -25,7 +23,6 @@ const Home = ({
         />
       </Head>
       <>
-        <Navbar categories={categories} />
         <main className="bg-[#FBFBFB] pb-16">
           <div className="xl:container px-6 mx-auto">
             {homeSections.map((section, index) => {
@@ -52,7 +49,7 @@ const Home = ({
                   <div key={index} className="mt-6 lg:mt-11">
                     <h2 className="font-bold text-lg lg:text-2xl text-black">{section.name}</h2>
                     <div className="relative">
-                      <CategoryCarousel slides={categories} />
+                      {categories && <CategoryCarousel slides={categories} />}
                     </div>
                   </div>
                 );
@@ -61,7 +58,6 @@ const Home = ({
             })}
           </div>
         </main>
-        <Footer />
       </>
     </>
   );
@@ -69,12 +65,10 @@ const Home = ({
 
 export const getServerSideProps = async () => {
   const homeSections = await getHomeData();
-  const categories = await getCategories();
 
   return {
     props: {
-      homeSections,
-      categories
+      homeSections
     }
   };
 };
