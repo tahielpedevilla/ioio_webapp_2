@@ -1,6 +1,5 @@
 import useEmblaCarousel from "embla-carousel-react";
 import ItemCard from "./ItemCard";
-import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 
 const ProductCarousel = ({ slides }) => {
   const options = {
@@ -8,7 +7,7 @@ const ProductCarousel = ({ slides }) => {
     containScroll: "trimSnaps",
     align: "start"
   };
-  const [emblaRef] = useEmblaCarousel(options, [WheelGesturesPlugin()]);
+  const [emblaRef] = useEmblaCarousel(options);
 
   return (
     <div className="p-6 overflow-hidden">
