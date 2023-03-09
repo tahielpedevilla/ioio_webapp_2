@@ -7,10 +7,14 @@ import Footer from "@/components/Footer";
 import BannerCarousel from "@/components/BannerCarousel";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
+import { useLocationContext } from "@/context/location";
 
-const SLIDES = Array.from(Array(8).keys());
+const Home = ({
+  homeSections,
+  categories
+}) => {
+  const { location } = useLocationContext();
 
-const Home = () => {
   return (
     <>
       <Head>
@@ -24,27 +28,37 @@ const Home = () => {
         <Navbar />
         <main className="bg-[#FBFBFB] pb-16">
           <div className="xl:container px-6 mx-auto">
-            <div className="relative">
-              <BannerCarousel slides={SLIDES} />
-            </div>
-            <div className="mt-6 lg:mt-11">
-              <h2 className="font-bold text-lg lg:text-2xl text-black">Lo más popular</h2>
-              <div className="relative">
-                <ProductCarousel slides={SLIDES} />
-              </div>
-            </div>
-            <div className="mt-6 lg:mt-11">
-              <h2 className="font-bold text-lg lg:text-2xl text-black">Lo más nuevo</h2>
-              <div className="relative">
-                <ProductCarousel slides={SLIDES} />
-              </div>
-            </div>
-            <div className="mt-6 lg:mt-11">
-              <h2 className="font-bold text-lg lg:text-2xl text-black">Categorías</h2>
-              <div className="relative">
-                <CategoryCarousel slides={SLIDES} />
-              </div>
-            </div>
+            {homeSections.map((section, index) => {
+              if (section.groupLayout === "SLIDER") {
+                return (
+                  <div key={index} className="relative">
+                    <BannerCarousel slides={section.items} />
+                  </div>
+                );
+              }
+              if (section.groupLayout === "HLIST" && section.action === "nearby" && !location.position) return null;
+              if (section.groupLayout === "HLIST" && section.action) {
+                return (
+                  <div key={index} className="mt-6 lg:mt-11">
+                    <h2 className="font-bold text-lg lg:text-2xl text-black">{section.name}</h2>
+                    <div className="relative">
+                      <ProductCarousel action={section.action} location={location} />
+                    </div>
+                  </div>
+                );
+              }
+              if (section.action === "categories") {
+                return (
+                  <div key={index} className="mt-6 lg:mt-11">
+                    <h2 className="font-bold text-lg lg:text-2xl text-black">{section.name}</h2>
+                    <div className="relative">
+                      <CategoryCarousel slides={categories} />
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })}
           </div>
         </main>
         <Footer />
@@ -54,12 +68,12 @@ const Home = () => {
 };
 
 export const getServerSideProps = async () => {
-  const homeData = await getHomeData();
+  const homeSections = await getHomeData();
   const categories = await getCategories();
 
   return {
     props: {
-      homeData,
+      homeSections,
       categories
     }
   };

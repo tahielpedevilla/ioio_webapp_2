@@ -13,11 +13,14 @@ const CategoryCarousel = ({ slides }) => {
     <div className="p-6 overflow-hidden">
       <div ref={emblaRef}>
         <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
-          {slides.map((index) => (
-            <div className="flex-[0_0_80px] lg:flex-[0_0_140px] flex justify-center min-w-0 mr-5 relative" key={index}>
-              <CategoryCard name="Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus consectetur optio error here" image="/coche.png" href="#" />
-            </div>
-          ))}
+          {slides.map((category, index) => {
+            return (category.name !== "Other"
+              ? (<div className="flex-[0_0_80px] lg:flex-[0_0_140px] flex justify-center min-w-0 mr-5 relative" key={index}>
+                <CategoryCard name={category.name} image={category.image} href="#" />
+              </div>)
+              : null
+            );
+          })}
         </div>
       </div>
     </div>

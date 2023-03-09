@@ -46,12 +46,12 @@ const BannerCarousel = ({ slides }) => {
       <div className="pt-6 pb-6 md:pb-10">
         <div className="overflow-hidden rounded-3xl" ref={emblaRef}>
           <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
-            {slides.map((index) => (
+            {slides.map((slide, index) => (
               <Link href="#" className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
                 <Image
                   className="block h-[335px] rounded-3xl w-full object-cover"
-                  src="/banner.png"
-                  alt=""
+                  src={slide.image}
+                  alt={slide.link}
                   height={335}
                   width={1200}
                 />
