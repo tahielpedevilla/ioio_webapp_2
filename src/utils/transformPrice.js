@@ -10,7 +10,6 @@ export const currencyToSpanish = (priceItem) => {
   }
   const regex = /(\/.+) /;
   const time = priceItem.match(regex);
-  console.log(time);
   let translatedPrice = "";
   if (time !== null) {
     const localTime = timeToSpanish(time[0]);

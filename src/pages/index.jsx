@@ -25,7 +25,7 @@ const Home = ({
         />
       </Head>
       <>
-        <Navbar />
+        <Navbar categories={categories} />
         <main className="bg-[#FBFBFB] pb-16">
           <div className="xl:container px-6 mx-auto">
             {homeSections.map((section, index) => {
