@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-export const LocationContext = React.createContext({
+export const LocationContext = createContext({
   location: {}
 });
 
@@ -42,7 +42,7 @@ export const LocationWrapper = ({ children }) => {
 
     const ua = navigator.userAgent.toLowerCase();
 
-    if (ua.indexOf("safari") != -1 && ua.indexOf("chrome") > -1) {
+    if (ua.indexOf("safari") !== -1 && ua.indexOf("chrome") > -1) {
       requestChromeLocation();
     } else {
       requestSafariLocation();
@@ -57,5 +57,5 @@ export const LocationWrapper = ({ children }) => {
 };
 
 export function useLocationContext () {
-  return React.useContext(LocationContext);
+  return useContext(LocationContext);
 }

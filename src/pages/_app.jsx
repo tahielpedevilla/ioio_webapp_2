@@ -4,15 +4,13 @@ import { LocationWrapper } from "@/context/location";
 import Head from "next/head";
 import { LoadScript } from "@react-google-maps/api";
 
-const openSans = Open_Sans({
-  subsets: ["latin"]
-});
+const openSans = Open_Sans({ subsets: ["latin"] });
 
 const lib = ["places"];
 
 export default function App ({ Component, pageProps }) {
   return (
-    <div>
+    <>
       <Head>
         <meta
           name="viewport"
@@ -21,11 +19,14 @@ export default function App ({ Component, pageProps }) {
       </Head>
       <LocationWrapper>
         <LoadScript googleMapsApiKey={"AIzaSyDDOOu2LtNXx2rptvrKnIEHIh8gLUy83Hs"} libraries={lib}>
-          <main className={openSans.className}>
             <Component {...pageProps} />
-          </main>
+            <style jsx global>{`
+              html {
+                font-family: ${openSans.style.fontFamily};
+              }
+            `}</style>
         </LoadScript>
       </LocationWrapper>
-    </div>
+    </>
   );
 }
