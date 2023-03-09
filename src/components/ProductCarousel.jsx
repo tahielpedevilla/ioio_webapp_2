@@ -2,8 +2,12 @@ import useEmblaCarousel from "embla-carousel-react";
 import ItemCard from "./ItemCard";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 
-const ProductCarousel = (props) => {
-  const { slides, options } = props;
+const ProductCarousel = ({ slides }) => {
+  const options = {
+    dragFree: true,
+    containScroll: "trimSnaps",
+    align: "start"
+  };
   const [emblaRef] = useEmblaCarousel(options, [WheelGesturesPlugin()]);
 
   return (

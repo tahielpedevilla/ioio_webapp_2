@@ -8,14 +8,7 @@ import BannerCarousel from "@/components/BannerCarousel";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
 
-const OPTIONS = { loop: true };
-const OPTIONS_CATEGORY = {
-  dragFree: true,
-  containScroll: "trimSnaps",
-  align: "start"
-};
-const SLIDE_COUNT = 8;
-const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
+const SLIDES = Array.from(Array(8).keys());
 
 const Home = () => {
   return (
@@ -32,24 +25,24 @@ const Home = () => {
         <main className="bg-[#FBFBFB] pb-16">
           <div className="xl:container px-6 mx-auto">
             <div className="relative">
-              <BannerCarousel slides={SLIDES} options={OPTIONS} />
+              <BannerCarousel slides={SLIDES} />
             </div>
             <div className="mt-6 lg:mt-11">
               <h2 className="font-bold text-lg lg:text-2xl text-black">Lo más popular</h2>
               <div className="relative">
-                <ProductCarousel slides={SLIDES} options={OPTIONS_CATEGORY} />
+                <ProductCarousel slides={SLIDES} />
               </div>
             </div>
             <div className="mt-6 lg:mt-11">
               <h2 className="font-bold text-lg lg:text-2xl text-black">Lo más nuevo</h2>
               <div className="relative">
-                <ProductCarousel slides={SLIDES} options={OPTIONS_CATEGORY} />
+                <ProductCarousel slides={SLIDES} />
               </div>
             </div>
             <div className="mt-6 lg:mt-11">
               <h2 className="font-bold text-lg lg:text-2xl text-black">Categorías</h2>
               <div className="relative">
-                <CategoryCarousel slides={SLIDES} options={OPTIONS_CATEGORY} />
+                <CategoryCarousel slides={SLIDES} />
               </div>
             </div>
           </div>
