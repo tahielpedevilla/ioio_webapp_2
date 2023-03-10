@@ -8,6 +8,7 @@ import ItemCard from "@/components/ItemCard";
 import ButtonFilter from "@/components/buttonFilter";
 import Paginator from "@/components/Paginator";
 import ModalMap from "@/components/ModalMap";
+import { currencyToSpanish } from "@/utils/transformPrice";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -40,7 +41,7 @@ const Search = ({ categories }) => {
   const selectNearMeFilter = () => {
     setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
     setIsSelectedLocationFilter(false);
-    setLocationToSearch(isSelectedNearMeFilter ? undefined : location);
+    setLocationToSearch(!isSelectedNearMeFilter && location ? location : false);
     setPageNumber(1);
   };
 
@@ -107,7 +108,7 @@ const Search = ({ categories }) => {
                 title={hit.name}
                 image={hit.indexable_thumb}
                 key={hit.id}
-                price={hit.full_price}
+                price={currencyToSpanish(hit.full_price)}
                 seller={hit.brand}
               />
             ))}
