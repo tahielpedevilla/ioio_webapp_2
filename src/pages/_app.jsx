@@ -1,5 +1,8 @@
 import "../styles/globals.css";
+
+import Head from "next/head";
 import { Open_Sans } from "@next/font/google";
+import { LocationWrapper } from "@/context/location";
 import Head from "next/head";
 import { LoadScript } from "@react-google-maps/api";
 import { LocationWrapper } from "@/context/location";

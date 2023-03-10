@@ -1,14 +1,13 @@
-import algoliasearch from "algoliasearch/lite";
-import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
-import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import Navbar from "../components/Navbar";
+import { useRouter } from "next/router";
+import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
+import algoliasearch from "algoliasearch/lite";
 import { useLocationContext } from "@/context/location";
-import ButtonFilter from "@/components/buttonFilter";
-import ModalMap from "@/components/ModalMap";
 import { getCategories } from "@/services/categories";
-import Paginator from "@/components/Paginator";
 import ItemCard from "@/components/ItemCard";
+import ButtonFilter from "@/components/buttonFilter";
+import Paginator from "@/components/Paginator";
+import ModalMap from "@/components/ModalMap";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -30,7 +29,6 @@ const Search = ({ categories }) => {
 
   const [results, setResults] = useState([]);
   const [locationToSearch, setLocationToSearch] = useState(false);
-  const [showLocationModal, setShowLocationModal] = useState(false);
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
@@ -52,8 +50,8 @@ const Search = ({ categories }) => {
       setIsSelectedLocationFilter(false);
       return;
     }
+
     setIsSelectedNearMeFilter(false);
-    setShowLocationModal(true);
     setPageNumber(1);
   };
 
@@ -62,9 +60,7 @@ const Search = ({ categories }) => {
     setIsSelectedLocationFilter(true);
   };
 
-  const togleModal = () => setShowLocationModal(!showLocationModal);
-
-  const onChangePage = (pageNumber) => { setPageNumber(pageNumber); };
+  const onChangePage = (pageNumber) => setPageNumber(pageNumber);
 
   useEffect(() => {
     const options = {
@@ -83,41 +79,43 @@ const Search = ({ categories }) => {
   }, [q, pageNumber, locationToSearch]);
 
   return (
-    <>
-      <Navbar />
-      <div className='bg-[#FBFBFB]'>
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col justify-start">
-            <div className="pt-8 pb-[34px]">
-              <ButtonFilter id={"nearme"} text={"Near me"} selected={isSelectedNearMeFilter} onClick={selectNearMeFilter} />
-              <ButtonFilter
-                id={"bylocation"}
-                text={"By location"}
-                selected={isSelectedLocationFilter}
-                onClick={selectLocationFilter}
-              />
-            </div>
-            <div className="flex justify-center">
-              <div className='grid grid-cols-4 justify-center gap-x-4 gap-y-8  place-content-center'>
-                {results.hits?.map((hit) => (
-                  <ItemCard
-                    title={hit.name}
-                    image={hit.indexable_thumb}
-                    key={hit.id}
-                    price={hit.full_price}
-                    seller={hit.brand}/>
-                ))}
-              </div>
-            </div>
+    <div className="bg-[#FBFBFB]">
+      <div className="xl:container mx-auto px-6 pt-8">
+        <div className="flex flex-col">
+          <div className="pb-[34px] flex flex-row gap-4">
+            <ButtonFilter
+              text="Cerca de mí"
+              selected={isSelectedNearMeFilter}
+              onClick={selectNearMeFilter}
+            />
+            <ModalMap
+              location={location}
+              selectLocation={selectLocation}
+              trigger={
+                <ButtonFilter
+                  text="Por ubicación"
+                  selected={isSelectedLocationFilter}
+                  onClick={selectLocationFilter}
+                />
+              }
+            />
           </div>
-          <Paginator currentPage={results.page + 1} totalPages={results.nbPages} onChangePage={onChangePage} url={"http://localhost:3000/search?page="}/>
+          <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
+            {results.hits?.map((hit) => (
+              <ItemCard
+                href="#"
+                title={hit.name}
+                image={hit.indexable_thumb}
+                key={hit.id}
+                price={hit.full_price}
+                seller={hit.brand}
+              />
+            ))}
+          </div>
         </div>
-        {showLocationModal && <ModalMap
-          location={location}
-          togleModal={togleModal}
-          selectLocation={selectLocation}/>}
+        <Paginator currentPage={results.page + 1} totalPages={results.nbPages} onChangePage={onChangePage} url={"http://localhost:3000/search?page="}/>
       </div>
-    </>
+    </div>
   );
 };
 
