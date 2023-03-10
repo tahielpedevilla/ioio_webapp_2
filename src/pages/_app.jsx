@@ -31,7 +31,7 @@ export default function App ({ Component, pageProps }) {
         <LoadScript googleMapsApiKey={"AIzaSyDDOOu2LtNXx2rptvrKnIEHIh8gLUy83Hs"} libraries={lib}>
           <CategoriesWrapper>
             <Navbar />
-              <Component {...pageProps} />
+            <Component {...pageProps} />
             <Footer />
           </CategoriesWrapper>
         </LoadScript>

@@ -1,4 +1,3 @@
-import ItemCardPrimary from "@/components/ItemCardPrimary";
 import algoliasearch from "algoliasearch/lite";
 import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
 import { useRouter } from "next/router";
@@ -9,6 +8,7 @@ import ButtonFilter from "@/components/buttonFilter";
 import ModalMap from "@/components/ModalMap";
 import { getCategories } from "@/services/categories";
 import Paginator from "@/components/Paginator";
+import ItemCard from "@/components/ItemCard";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -100,12 +100,12 @@ const Search = ({ categories }) => {
             <div className="flex justify-center">
               <div className='grid grid-cols-4 justify-center gap-x-4 gap-y-8  place-content-center'>
                 {results.hits?.map((hit) => (
-                  <ItemCardPrimary
-                    name={hit.name}
+                  <ItemCard
+                    title={hit.name}
                     image={hit.indexable_thumb}
                     key={hit.id}
                     price={hit.full_price}
-                    brand={hit.brand}/>
+                    seller={hit.brand}/>
                 ))}
               </div>
             </div>
