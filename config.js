@@ -7,11 +7,14 @@ export const AUTH0_PUBLIC = process.env.NEXT_PUBLIC_AUTH0_LOGIN || "";
 export const PLAY_STORE_LINK = "https://play.google.com/store/apps/details?id=mx.ioio.app";
 export const APP_STORE_LINK = "https://apps.apple.com/us/app/ioio-app/id1551923763";
 export const HUAWEI_STORE_LINK = "https://appgallery.huawei.com/#/app/C102414079";
+
+// Social
 export const IOIO_TWITTER = "https://twitter.com/IOIOMEXICO";
 export const IOIO_FACEBOOK = "https://www.facebook.com/IOIOMX/";
 export const IOIO_LINKED_IN = "https://www.linkedin.com/company/ioiomx";
 export const IOIO_INSTAGRAM = "https://www.instagram.com/ioiomexico/";
 export const IOIO_WHATSAPP = "https://wa.me/525584628336";
+
 export const IOIO_INFO = "https://info.ioio.mx";
 export const IOIO_BLOG = "https://blog.ioio.mx";
 export const IOIO_SUPPORT = "https://support.ioio.mx/";

@@ -3,8 +3,11 @@ import * as Accordion from "@radix-ui/react-accordion";
 import classNames from "classnames";
 import Chevron from "./icons/Chevron";
 import Link from "next/link";
+import { useCategoriesContext } from "@/context/categories";
+import { sliceCategory } from "@/utils/sliceCategory";
+import { IOIO_INFO } from "config";
 
-const MenuMobile = () => {
+const MenuMobile = ({ downloadlink }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -50,9 +53,9 @@ const MenuMobile = () => {
               >Crear cuenta</Link>
             </div>
             <AccordionComponent />
-            <Link className="px-6 py-4 flex items-center font-bold leading-none" href="#">Ayuda</Link>
+            <Link target={"_blank"} className="px-6 py-4 flex items-center font-bold leading-none" href={IOIO_INFO}>Ayuda</Link>
           </ul>
-          <Link href="#" className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]">
+          <Link target={"_blank"} href={downloadlink} className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]">
             <span className="px-6">Descarga la app</span>
           </Link>
         </nav>
@@ -61,44 +64,49 @@ const MenuMobile = () => {
   );
 };
 
-const AccordionComponent = () => (
-  <Accordion.Root
+const AccordionComponent = () => {
+  const { categories } = useCategoriesContext();
+
+  return (<Accordion.Root
     className="w-full"
     type="single"
-    defaultValue="item-1"
     collapsible
   >
     <AccordionItem value="item-1">
-      <AccordionTrigger>Categorías</AccordionTrigger>
-      <AccordionContent href="#">Industrial</AccordionContent>
-      <AccordionContent href="#">Hogar</AccordionContent>
-      <AccordionContent href="#">Ropa</AccordionContent>
-      <AccordionContent href="#">Tecnología</AccordionContent>
+      <AccordionTrigger>Artículos</AccordionTrigger>
+      {categories && categories.map((category, index) => {
+        const subCategory = sliceCategory(category.indexable_filter);
+        if (subCategory[0] === "Items" && subCategory[1]) {
+          return (<AccordionContent key={index} href="#">{category.translations.name}</AccordionContent>);
+        }
+        return null;
+      })}
     </AccordionItem>
 
     <AccordionItem value="item-2">
-      <AccordionTrigger>Artículos</AccordionTrigger>
-      <AccordionContent href="#">Tecnología</AccordionContent>
-      <AccordionContent href="#">Industrial</AccordionContent>
-      <AccordionContent href="#">Hogar</AccordionContent>
+      <AccordionTrigger>Servicios y talentos</AccordionTrigger>
+      {categories && categories.map((category, index) => {
+        const subCategory = sliceCategory(category.indexable_filter);
+        if (subCategory[0] === "Services and Talents" && subCategory[1]) {
+          return (<AccordionContent key={index} href="#">{category.translations.name}</AccordionContent>);
+        }
+        return null;
+      })}
     </AccordionItem>
 
     <AccordionItem value="item-3">
-      <AccordionTrigger>Servicios</AccordionTrigger>
-      <AccordionContent href="#">Ropa</AccordionContent>
-      <AccordionContent href="#">Hogar</AccordionContent>
-      <AccordionContent href="#">Tecnología</AccordionContent>
-    </AccordionItem>
-
-    <AccordionItem value="item-4">
-      <AccordionTrigger>Categorías</AccordionTrigger>
-      <AccordionContent href="#">Industrial</AccordionContent>
-      <AccordionContent href="#">Hogar</AccordionContent>
-      <AccordionContent href="#">Ropa</AccordionContent>
-      <AccordionContent href="#">Tecnología</AccordionContent>
+      <AccordionTrigger>Bienes raices</AccordionTrigger>
+      {categories && categories.map((category, index) => {
+        const subCategory = sliceCategory(category.indexable_filter);
+        if (subCategory[0] === "Real Estate" && subCategory[1]) {
+          return (<AccordionContent key={index} href="#">{category.translations.name}</AccordionContent>);
+        }
+        return null;
+      })}
     </AccordionItem>
   </Accordion.Root>
-);
+  );
+};
 
 const AccordionItem = forwardRef(({ children, className, ...props }, forwardedRef) =>
   (

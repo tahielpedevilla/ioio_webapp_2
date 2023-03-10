@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { useCategoriesContext } from "@/context/categories";
 import { isIOS, isHuawei } from "react-device-detect";
 import { APP_STORE_LINK, HUAWEI_STORE_LINK, PLAY_STORE_LINK, IOIO_SUPPORT } from "config";
+import { sliceCategory } from "@/utils/sliceCategory";
 
 const Navbar = () => {
   const downloadlink = isIOS ? APP_STORE_LINK : isHuawei ? HUAWEI_STORE_LINK : PLAY_STORE_LINK;
@@ -31,7 +32,7 @@ const Navbar = () => {
                 className="font-semibold shrink-0 text-sm bg-[#323BD9] hover:bg-[#0D16B0] px-4 py-[9px] text-white rounded-full"
               >Crear cuenta</Link>
             </div>
-            <MenuMobile />
+            <MenuMobile downloadlink={downloadlink} />
           </div>
         </div>
       </div>
@@ -54,8 +55,6 @@ const Navbar = () => {
 const Dropdown = () => {
   const { categories } = useCategoriesContext();
 
-  const sliceCategory = (string) => { return string.split(" > "); };
-
   return (
     <DropdownMenu.Root className="font-sans">
       <DropdownMenu.Trigger asChild>
@@ -74,7 +73,7 @@ const Dropdown = () => {
         >
           <DropdownMenu.Sub>
             <DropdownMenu.SubTrigger className="text-sm leading-none text-[#2D2D2D] flex items-center py-4 relative font-bold px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D]">
-                    Items
+                    Articulos
               <div className="ml-auto pl-[24px] group-data-[highlighted]:text-white">
                 <ArrowRightDropdown />
               </div>
