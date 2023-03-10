@@ -41,7 +41,7 @@ const Search = ({ categories }) => {
   const selectNearMeFilter = () => {
     setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
     setIsSelectedLocationFilter(false);
-    setLocationToSearch(!isSelectedNearMeFilter && location ? location : false);
+    setLocationToSearch(!isSelectedNearMeFilter && location ? undefined : location);
     setPageNumber(1);
   };
 
@@ -84,11 +84,11 @@ const Search = ({ categories }) => {
       <div className="xl:container mx-auto px-6 pt-8">
         <div className="flex flex-col">
           <div className="pb-[34px] flex flex-row gap-4">
-            <ButtonFilter
+            {location.position && <ButtonFilter
               text="Cerca de mí"
               selected={isSelectedNearMeFilter}
               onClick={selectNearMeFilter}
-            />
+            />}
             <ModalMap
               location={location}
               selectLocation={selectLocation}
