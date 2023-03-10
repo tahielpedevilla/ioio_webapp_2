@@ -16,7 +16,7 @@ const CategoryCarousel = ({ slides }) => {
           {slides.map((category, index) => {
             return (category.name !== "Other"
               ? (<div className="flex-[0_0_80px] lg:flex-[0_0_140px] flex justify-center min-w-0 mr-5 relative" key={index}>
-                <CategoryCard name={category.name} image={category.image} href="#" />
+                <CategoryCard name={category.translations.name} image={category.image} href="#" />
               </div>)
               : null
             );

@@ -1,5 +1,5 @@
 import { getCategories } from "@/services/categories";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export const CategoriesContext = React.createContext({
   categories: []
@@ -8,7 +8,9 @@ export const CategoriesContext = React.createContext({
 export const CategoriesWrapper = ({ children }) => {
   const [categories, setCategories] = useState();
 
-  getCategories().then((result) => { setCategories(result); });
+  useEffect(() => {
+    getCategories().then((result) => { setCategories(result); });
+  }, []);
 
   return (
     <CategoriesContext.Provider value={{ categories }}>
