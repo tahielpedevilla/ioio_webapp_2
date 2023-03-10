@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const ItemCard = ({ title, image, price, seller = "", href }) => {
+const ItemCard = ({ title, image, price, seller = "", href, key }) => {
   return (
-    <Link href={href} className="bg-transparent">
-      {image && <Image
-        className="object-cover rounded-xl"
-        src={image}
+    <Link href={href} key={key}>
+      <Image
+        className="object-cover rounded-xl aspect-square w-full"
+        src={image || "/default.png"}
         alt={title}
         width={200}
         height={200}
-      />}
+      />
       <div className="mt-2 flex flex-col">
         <span className="text-[#111111] text-xs lg:text-base font-bold">
           {price}

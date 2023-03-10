@@ -170,8 +170,11 @@ const SearchBox = () => {
           <Search />
         </div>
         <input
-          maxLength="120" autoFocus autoCapitalize="off" autoCorrect="off" autoComplete="off"
-          className="peer h-full w-full outline-none placeholder:text-[#666666] text-[#111111] pr-2"
+          maxLength="120"
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          className="h-full w-full outline-none placeholder:text-[#666666] text-[#111111] pr-2"
           type="text"
           id="search"
           placeholder="Busca artículos o servicios"
