@@ -15,6 +15,7 @@ export const IOIO_LINKED_IN = "https://www.linkedin.com/company/ioiomx";
 export const IOIO_INSTAGRAM = "https://www.instagram.com/ioiomexico/";
 export const IOIO_WHATSAPP = "https://wa.me/525584628336";
 
+// externs
 export const IOIO_INFO = "https://info.ioio.mx";
 export const IOIO_BLOG = "https://blog.ioio.mx";
 export const IOIO_SUPPORT = "https://support.ioio.mx/";
