@@ -1,7 +1,7 @@
 ###
 # Build stage
 ###
-FROM node:14-alpine AS builder
+FROM node:16.13.0-alpine AS builder
 WORKDIR /build
 
 COPY package.json yarn.lock ./
@@ -13,7 +13,7 @@ RUN yarn build && rm -rf .next/cache
 ###
 # Exec Stage
 ###
-FROM node:14-alpine
+FROM node:16.13.0-alpine
 WORKDIR /app
 
 COPY package.json yarn.lock ./
