@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCategoriesContext } from "@/context/categories";
 import { sliceCategory } from "@/utils/sliceCategory";
 import { IOIO_INFO } from "config";
+import AvatarEmpty from "./icons/AvatarEmpty";
 
 const MenuMobile = ({ downloadlink }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,13 +46,13 @@ const MenuMobile = ({ downloadlink }) => {
       {isOpen && (
         <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0 pb-[52px]">
           <ul>
-            <div className="flex items-center gap-8 px-6 py-4 border-b border-b-[#EEEEEE]">
-              <Link href="#" className="font-semibold w-fit shrink-0 text-sm text-[#323BD9] hover:text-[#0D16B0]">Iniciar sesión</Link>
+            {false && <div className="flex items-center gap-8 px-6 py-4 border-b border-b-[#EEEEEE]">
+              <Link href="/api/auth/login" className="font-semibold w-fit shrink-0 text-sm text-[#323BD9] hover:text-[#0D16B0]">Iniciar sesión</Link>
               <Link
-                href="#"
+                href="/api/auth/signup"
                 className="font-semibold text-sm w-fit shrink-0 bg-[#323BD9] hover:bg-[#0D16B0] px-4 py-[9px] text-white rounded-full"
               >Crear cuenta</Link>
-            </div>
+            </div>}
             <AccordionComponent />
             <Link target={"_blank"} className="px-6 py-4 flex items-center font-bold leading-none" href={IOIO_INFO}>Ayuda</Link>
           </ul>
@@ -72,6 +73,20 @@ const AccordionComponent = () => {
     type="single"
     collapsible
   >
+    <AccordionItem value="user">
+      <AccordionTrigger>
+        <button
+          className="inline-flex items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
+          aria-label="Customise options"
+        >
+          <AvatarEmpty />
+          <span>Mariana</span>
+        </button></AccordionTrigger>
+      <AccordionContent href="#">Mi perfil</AccordionContent>
+      <AccordionContent href="#">Editar perfil</AccordionContent>
+      <AccordionContent href="/api/auth/logout">Cerrar sesión</AccordionContent>
+    </AccordionItem>
+
     <AccordionItem value="item-1">
       <AccordionTrigger>Artículos</AccordionTrigger>
       {categories && categories.map((category, index) => {

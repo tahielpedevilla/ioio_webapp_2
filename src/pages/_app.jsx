@@ -8,12 +8,11 @@ import { CategoriesWrapper } from "@/context/categories";
 import { UserProvider } from "@auth0/nextjs-auth0/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { GOOGLE_API_KEY } from "config";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
 });
-
-const lib = ["places"];
 
 export default function App ({ Component, pageProps }) {
   return (
@@ -31,7 +30,7 @@ export default function App ({ Component, pageProps }) {
       `}</style>
       <UserProvider>
         <LocationWrapper>
-          <LoadScript googleMapsApiKey={"AIzaSyDDOOu2LtNXx2rptvrKnIEHIh8gLUy83Hs"} libraries={lib}>
+          <LoadScript googleMapsApiKey={GOOGLE_API_KEY} libraries={["places"]}>
             <CategoriesWrapper>
               <Navbar />
               <Component {...pageProps} />

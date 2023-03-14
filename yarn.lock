@@ -106,9 +106,10 @@
     "@algolia/logger-common" "4.15.0"
     "@algolia/requester-common" "4.15.0"
 
-"@auth0/nextjs-auth0@auth0/nextjs-auth0":
+"@auth0/nextjs-auth0@1.2.1":
   version "2.2.3"
-  resolved "https://codeload.github.com/auth0/nextjs-auth0/tar.gz/a723b01065426ae8cceec64efdddd333976d6b25"
+  resolved "https://registry.yarnpkg.com/@auth0/nextjs-auth0/-/nextjs-auth0-2.2.3.tgz#bade4d8105e4d62a2cbd3dde21aa9af27096dcb0"
+  integrity sha512-zR9fTonDgSjq5XPnwV/CNBx5pIfb9GPPFBCh21mFImjXovcqWptKnb61xctqXJERbM3zfxC9PfKoew/tPNfBTw==
   dependencies:
     "@panva/hkdf" "^1.0.2"
     cookie "^0.5.0"
