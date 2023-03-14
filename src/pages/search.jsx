@@ -9,6 +9,7 @@ import ButtonFilter from "@/components/ButtonFilter";
 import Paginator from "@/components/Paginator";
 import ModalMap from "@/components/ModalMap";
 import { currencyToSpanish } from "@/utils/transformPrice";
+import { URLToCategory } from "@/utils/transformCategoryURL";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -26,7 +27,7 @@ export const getServerSideProps = async () => {
 const Search = ({ categories }) => {
   const router = useRouter();
   const { location } = useLocationContext();
-  const { q, page } = router.query;
+  const { q, page, category } = router.query;
 
   const [results, setResults] = useState([]);
   const [locationToSearch, setLocationToSearch] = useState(false);
@@ -69,6 +70,10 @@ const Search = ({ categories }) => {
     };
 
     if (locationToSearch) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
+    if (category) {
+      const indexableFilter = URLToCategory(category);
+      options.facetFilters = [`all_categories:${indexableFilter}`];
+    }
 
     index.search(q, options).then((result) => {
       setResults({
