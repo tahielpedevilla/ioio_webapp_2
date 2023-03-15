@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
 import algoliasearch from "algoliasearch/lite";
@@ -26,7 +26,7 @@ export const getServerSideProps = async () => {
 
 const Search = ({ categories }) => {
   const router = useRouter();
-  const { location } = useLocationContext();
+  const { location, requestLocation } = useLocationContext();
   const { q, page, category } = router.query;
 
   const [results, setResults] = useState([]);
@@ -40,9 +40,14 @@ const Search = ({ categories }) => {
   }, []);
 
   const selectNearMeFilter = () => {
+    if (location.state !== "accept") {
+      requestLocation();
+      alert("ACTIVA LA UBICACION PARA PODER UTILIZAR EL FILTRO (Near Me)");
+      return;
+    }
+    setLocationToSearch(isSelectedNearMeFilter && location ? { position: undefined } : location);
     setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
     setIsSelectedLocationFilter(false);
-    setLocationToSearch(!isSelectedNearMeFilter && location ? undefined : location);
     setPageNumber(1);
   };
 
@@ -69,7 +74,7 @@ const Search = ({ categories }) => {
       page: pageNumber - 1
     };
 
-    if (locationToSearch) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
+    if (locationToSearch.position) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
     if (category) {
       const indexableFilter = URLToCategory(category);
       options.facetFilters = [`all_categories:${indexableFilter}`];
@@ -89,11 +94,11 @@ const Search = ({ categories }) => {
       <div className="xl:container mx-auto px-6 pt-8">
         <div className="flex flex-col">
           <div className="pb-[34px] flex flex-row gap-4">
-            {location.position && <ButtonFilter
+            <ButtonFilter
               text="Cerca de mí"
               selected={isSelectedNearMeFilter}
               onClick={selectNearMeFilter}
-            />}
+            />
             <ModalMap
               location={location}
               selectLocation={selectLocation}
