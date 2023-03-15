@@ -98,8 +98,8 @@ const Map = ({ location, selectLocation }) => {
       <Dialog.Close asChild>
         <button
           disabled={!selectedAddress}
-          className={`relative mb-[60px] h-[40px] px-14 rounded-full font-semibold 
-            ${!selectedAddress ? "bg-gray-100 text-gray-400 cursor-not-allowed" : "bg-[#323BD9] text-white"}`
+          className={`relative mb-[60px] h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] text-white 
+            ${!selectedAddress ? " cursor-not-allowed bg-opacity-70" : ""}`
           }
           onClick={onClick}
         >
