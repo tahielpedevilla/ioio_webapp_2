@@ -80,7 +80,7 @@ const Search = ({ categories }) => {
   }, [q, pageNumber, locationToSearch]);
 
   return (
-    <div className="bg-[#FBFBFB]">
+    <main className="bg-[#FBFBFB] pb-16">
       <div className="xl:container mx-auto px-6 pt-8">
         <div className="flex flex-col">
           <div className="pb-[34px] flex flex-row gap-4">
@@ -116,7 +116,7 @@ const Search = ({ categories }) => {
         </div>
         <Paginator currentPage={results.page + 1} totalPages={results.nbPages} onChangePage={onChangePage} url={"http://localhost:3000/search?page="}/>
       </div>
-    </div>
+    </main>
   );
 };
 
