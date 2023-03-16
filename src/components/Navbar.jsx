@@ -21,8 +21,8 @@ const Navbar = () => {
         <div className="xl:container mx-auto px-6">
           <div className="h-[72px] lg:h-[84px] flex items-center justify-between">
             <Link href="/">
-              <Image priority="true" className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
-              <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
+              <Image priority className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
+              <Image priority className="max-w-full h-auto object-contain lg:hidden" src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
             </Link>
             <SearchBox />
             <div className="hidden items-center gap-8 lg:flex">

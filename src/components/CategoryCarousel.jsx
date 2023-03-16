@@ -1,28 +1,34 @@
-import useEmblaCarousel from "embla-carousel-react";
 import CategoryCard from "./CategoryCard";
 
 const CategoryCarousel = ({ slides }) => {
-  const options = {
-    dragFree: true,
-    containScroll: "trimSnaps",
-    align: "start"
-  };
-  const [emblaRef] = useEmblaCarousel(options);
+  const SKELETON_ARRAY = Array.from(Array(10).keys());
 
-  return (
-    <div className="p-6 overflow-hidden">
-      <div ref={emblaRef}>
-        <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
-          {slides.map((category, index) => {
-            return (category.name !== "Other"
-              ? (<div className="flex-[0_0_80px] lg:flex-[0_0_140px] flex justify-center min-w-0 mr-5 relative" key={index}>
-                <CategoryCard name={category.translations.name} image={category.image} href="#" />
-              </div>)
-              : null
-            );
-          })}
-        </div>
+  if (!slides) {
+    return (
+      <div className="w-full flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
+        {SKELETON_ARRAY.map((_, index) => (
+          <div className="flex flex-col w-[80px] lg:w-[140px]" key={index}>
+            <span className="h-[80px] block rounded-full lg:h-[140px] w-[80px] lg:w-[140px] bg-gray-200 animate-pulse"></span>
+            <span className="block bg-gray-200 animate-pulse mt-2 w-full h-3"></span>
+          </div>
+        ))}
       </div>
+    );
+  }
+  return (
+    <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
+      {slides.map((category, index) => {
+        return (
+          category.name !== "Other" && (
+            <div
+              className="flex-none snap-start w-[80px] lg:w-[140px] rounded-3xl min-w-0 relative"
+              key={index}
+            >
+              <CategoryCard name={category.translations.name} image={category.image} href="#" />
+            </div>
+          )
+        );
+      })}
     </div>
   );
 };

@@ -49,6 +49,7 @@ const BannerCarousel = ({ slides }) => {
                   alt={slide.link}
                   height={335}
                   width={1200}
+                  priority
                 />
               </Link>
             ))}
