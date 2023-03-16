@@ -12,8 +12,11 @@ import { isIOS, isMacOs } from "react-device-detect";
 import { APP_STORE_LINK, PLAY_STORE_LINK, IOIO_SUPPORT, IOIO_INFO, IOIO_TERMS } from "config";
 import { sliceCategory } from "@/utils/sliceCategory";
 import AvatarEmpty from "./icons/AvatarEmpty";
+import { useUser } from "@auth0/nextjs-auth0/client";
 
 const Navbar = () => {
+  const { user } = useUser();
+  console.log(user);
   const downloadlink = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
 
   return (
@@ -26,7 +29,7 @@ const Navbar = () => {
               <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" alt="isotipo ioio" src="/isotipo.svg" width={33} height={23} />
             </Link>
             <SearchBox />
-            {false
+            {!user
               ? <div className="hidden items-center gap-8 lg:flex">
                 <Link href="/api/auth/login" className="font-semibold shrink-0 text-sm text-[#323BD9] hover:text-[#0D16B0]">Iniciar sesión</Link>
                 <Link
@@ -41,15 +44,18 @@ const Navbar = () => {
                       className="inline-flex items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
                       aria-label="Customise options"
                     >
-                      <AvatarEmpty />
-                      <span>Mariana</span>
+                      {user.picture ? <Image className="rounded-full" src={user.picture} alt={"avatar: " + user.name} height={40} width={40} /> : <AvatarEmpty />}
+                      <span>{user.name}</span>
                       <Chevron />
                     </button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
                     <DropdownMenu.Content className="bg-white overflow-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade" sideOffset={5}>
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="" className="w-full h-full" >Mi perfil</Link>
+                        <Link href="/my-profile" className="w-full h-full" >Mi perfil</Link>
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href="/my-profile/edit" className="w-full h-full" >Editar perfil</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">

@@ -106,7 +106,7 @@
     "@algolia/logger-common" "4.15.0"
     "@algolia/requester-common" "4.15.0"
 
-"@auth0/nextjs-auth0@1.2.1":
+"@auth0/nextjs-auth0@2.2.3":
   version "2.2.3"
   resolved "https://registry.yarnpkg.com/@auth0/nextjs-auth0/-/nextjs-auth0-2.2.3.tgz#bade4d8105e4d62a2cbd3dde21aa9af27096dcb0"
   integrity sha512-zR9fTonDgSjq5XPnwV/CNBx5pIfb9GPPFBCh21mFImjXovcqWptKnb61xctqXJERbM3zfxC9PfKoew/tPNfBTw==
