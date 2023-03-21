@@ -9,6 +9,7 @@ import ButtonFilter from "@/components/buttonFilter";
 import Paginator from "@/components/Paginator";
 import ModalMap from "@/components/ModalMap";
 import { currencyToSpanish } from "@/utils/transformPrice";
+import CategorySelect from "@/components/CategorySelect";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -68,7 +69,10 @@ const Search = ({ categories }) => {
       page: pageNumber - 1
     };
 
-    if (locationToSearch) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
+    if (locationToSearch) {
+      options.aroundLatLng = `${locationToSearch.position.latitude}, 
+        ${locationToSearch.position.longitude}`;
+    }
 
     index.search(q, options).then((result) => {
       setResults({
@@ -83,23 +87,26 @@ const Search = ({ categories }) => {
     <main className="bg-[#FBFBFB] pb-16">
       <div className="xl:container mx-auto px-6 pt-8">
         <div className="flex flex-col">
-          <div className="pb-[34px] flex flex-row gap-4">
-            {location.position && <ButtonFilter
-              text="Cerca de mí"
-              selected={isSelectedNearMeFilter}
-              onClick={selectNearMeFilter}
-            />}
-            <ModalMap
-              location={location}
-              selectLocation={selectLocation}
-              trigger={
-                <ButtonFilter
-                  text="Por ubicación"
-                  selected={isSelectedLocationFilter}
-                  onClick={selectLocationFilter}
-                />
-              }
-            />
+          <div className="pb-[34px] flex flex-row gap-3 md:gap-4 flex-wrap justify-between">
+            <div className="flex flex-row gap-2 md:gap-4">
+              {location.position && <ButtonFilter
+                text="Cerca de mí"
+                selected={isSelectedNearMeFilter}
+                onClick={selectNearMeFilter}
+              />}
+              <ModalMap
+                location={location}
+                selectLocation={selectLocation}
+                trigger={
+                  <ButtonFilter
+                    text="Por ubicación"
+                    selected={isSelectedLocationFilter}
+                    onClick={selectLocationFilter}
+                  />
+                }
+              />
+            </div>
+            <CategorySelect categories={categories} />
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
             {results.hits?.map((hit) => (
@@ -114,7 +121,13 @@ const Search = ({ categories }) => {
             ))}
           </div>
         </div>
-        <Paginator currentPage={results.page + 1} totalPages={results.nbPages} onChangePage={onChangePage} url={"http://localhost:3000/search?page="}/>
+        {results.nbPages > 1 && (
+          <Paginator
+            currentPage={results.page + 1}
+            totalPages={results.nbPages}
+            onChangePage={onChangePage}
+          />
+        )}
       </div>
     </main>
   );
