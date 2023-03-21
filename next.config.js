@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  i18n: {
+    locales: ["es"],
+    defaultLocale: "es"
+  },
   images: {
     remotePatterns: [
       {
@@ -14,6 +18,12 @@ const nextConfig = {
         hostname: "storage.googleapis.com",
         port: "",
         pathname: "/storage.ioio.mx/images/**"
+      },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+        pathname: "/a/**"
       }]
   }
 };

@@ -15,6 +15,7 @@ export const IOIO_LINKED_IN = "https://www.linkedin.com/company/ioiomx";
 export const IOIO_INSTAGRAM = "https://www.instagram.com/ioiomexico/";
 export const IOIO_WHATSAPP = "https://wa.me/525584628336";
 
+// externs
 export const IOIO_INFO = "https://info.ioio.mx";
 export const IOIO_BLOG = "https://blog.ioio.mx";
 export const IOIO_SUPPORT = "https://support.ioio.mx/";
@@ -39,6 +40,9 @@ export const BRANCH_KEY = process.env.NEXT_PUBLIC_BRANCH_KEY || "";
 export const ALGOLIA_APP_ID = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || "";
 export const ALGOLIA_API_KEY = process.env.NEXT_PUBLIC_ALGOLIA_API_KEY || "";
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_TRACKING_ID || "";
+
+// googleMaps
+export const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 
 export const apiItemsHomePaths = {
   newest: "/collections2/newest",

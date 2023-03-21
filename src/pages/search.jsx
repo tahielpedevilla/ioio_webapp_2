@@ -5,7 +5,7 @@ import algoliasearch from "algoliasearch/lite";
 import { useLocationContext } from "@/context/location";
 import { getCategories } from "@/services/categories";
 import ItemCard from "@/components/ItemCard";
-import ButtonFilter from "@/components/buttonFilter";
+import ButtonFilter from "@/components/ButtonFilter";
 import Paginator from "@/components/Paginator";
 import ModalMap from "@/components/ModalMap";
 import { currencyToSpanish } from "@/utils/transformPrice";
