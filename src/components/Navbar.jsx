@@ -16,7 +16,6 @@ import { useUser } from "@auth0/nextjs-auth0/client";
 
 const Navbar = () => {
   const { user } = useUser();
-  console.log(user);
   const downloadlink = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
 
   return (
