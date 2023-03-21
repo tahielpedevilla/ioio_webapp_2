@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const ItemCard = ({ title, image, price, seller = "", href, key }) => {
   const [isLoading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   return (
     <Link href={href} key={key} className="group">
@@ -12,10 +13,11 @@ const ItemCard = ({ title, image, price, seller = "", href, key }) => {
           className={`${
             isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
           } object-cover group-hover:opacity-75 duration-700 ease-in-out aspect-square w-full`}
-          src={image || "/default.png"}
+          src={error ? "/default.png" : image || "/default.png"}
           alt={title}
           width={200}
           height={200}
+          onError={() => setError(true)}
           onLoadingComplete={() => setLoading(false)}
         />
       </div>
