@@ -11,9 +11,11 @@ import { useCategoriesContext } from "@/context/categories";
 import { isIOS, isHuawei } from "react-device-detect";
 import { APP_STORE_LINK, HUAWEI_STORE_LINK, PLAY_STORE_LINK, IOIO_SUPPORT } from "config";
 import { sliceCategory } from "@/utils/sliceCategory";
+import Isotipo from "../../public/isotipo.svg";
+import Logo from "../../public/logo.svg";
 
 const Navbar = () => {
-  const downloadlink = isIOS ? APP_STORE_LINK : isHuawei ? HUAWEI_STORE_LINK : PLAY_STORE_LINK;
+  const DOWNLOAD_LINK = isIOS ? APP_STORE_LINK : isHuawei ? HUAWEI_STORE_LINK : PLAY_STORE_LINK;
 
   return (
     <header className="bg-white shadow-[0px_1px_0px_0px_rgba(0,0,0,10%)] relative">
@@ -21,8 +23,8 @@ const Navbar = () => {
         <div className="xl:container mx-auto px-6">
           <div className="h-[72px] lg:h-[84px] flex items-center justify-between">
             <Link href="/">
-              <Image priority className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
-              <Image priority className="max-w-full h-auto object-contain lg:hidden" src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
+              <Image priority className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src={Logo} width={142} height={90} />
+              <Image priority className="max-w-full h-auto object-contain lg:hidden" src={Isotipo} alt="isotipo ioio" width={33} height={23} />
             </Link>
             <SearchBox />
             <div className="hidden items-center gap-8 lg:flex">
@@ -32,7 +34,7 @@ const Navbar = () => {
                 className="font-semibold shrink-0 text-sm bg-[#323BD9] hover:bg-[#0D16B0] px-4 py-[9px] text-white rounded-full"
               >Crear cuenta</Link>
             </div>
-            <MenuMobile downloadlink={downloadlink} />
+            <MenuMobile DOWNLOAD_LINK={DOWNLOAD_LINK} />
           </div>
         </div>
       </div>
@@ -44,7 +46,7 @@ const Navbar = () => {
             <Link href="#" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Bienes Raíces</Link>
             <Dropdown />
             <Link href={IOIO_SUPPORT} target={"_blank"} className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Ayuda</Link>
-            <Link href={downloadlink} target={"_blank"} className="text-[#323BD9] hover:text-[#0D16B0] font-semibold text-sm">Descargar la app</Link>
+            <Link href={DOWNLOAD_LINK} target={"_blank"} className="text-[#323BD9] hover:text-[#0D16B0] font-semibold text-sm">Descargar la app</Link>
           </ul>
         </div>
       </nav>
@@ -161,7 +163,7 @@ const SearchBox = () => {
 
   const handleOnSubmit = (e) => {
     e.preventDefault();
-    router.push(`/search?q=${encodeURIComponent(e.target.search.value)}`);
+    router.push(`/search?q=${encodeURIComponent(e.target.search.value)}&page=1`);
   };
 
   return (

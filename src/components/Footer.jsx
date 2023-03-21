@@ -3,6 +3,7 @@ import Link from "next/link";
 import Facebook from "./icons/Facebook";
 import Instagram from "./icons/Instagram";
 import Twitter from "./icons/Twitter";
+import Isotipo from "../../public/isotipo.svg";
 
 import {
   IOIO_TWITTER,
@@ -24,7 +25,7 @@ const Footer = () => {
         <div className="flex flex-col-reverse lg:flex-row justify-between py-20">
           <div className="flex flex-col mt-11 lg:mt-0">
             <Link href="/">
-              <Image src="/isotipo.svg" alt="isotipo ioio" width={33} height={23} />
+              <Image src={Isotipo} alt="isotipo ioio" width={33} height={23} />
             </Link>
             <p className="text-[#666666] text-lg font-bold mt-4">
               ¡Síguenos, no te pierdas lo más nuevo!

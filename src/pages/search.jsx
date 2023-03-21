@@ -34,10 +34,13 @@ const Search = ({ categories }) => {
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
   const [pageNumber, setPageNumber] = useState(1);
+  const [isOpenModal, setIsOpenModal] = useState(false);
 
   useEffect(() => {
     if (page) setPageNumber(Number(page));
   }, []);
+
+  const toggleModal = () => setIsOpenModal(!isOpenModal);
 
   const selectNearMeFilter = () => {
     setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
@@ -55,6 +58,7 @@ const Search = ({ categories }) => {
 
     setIsSelectedNearMeFilter(false);
     setPageNumber(1);
+    toggleModal();
   };
 
   const selectLocation = ({ lat, lng }) => {
@@ -89,22 +93,25 @@ const Search = ({ categories }) => {
         <div className="flex flex-col">
           <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
             <div className="flex flex-row items-center gap-2 md:gap-4">
-              {location.position && <ButtonFilter
-                text="Cerca de mí"
-                selected={isSelectedNearMeFilter}
-                onClick={selectNearMeFilter}
-              />}
-              <ModalMap
-                location={location}
-                selectLocation={selectLocation}
-                trigger={
-                  <ButtonFilter
-                    text="Por ubicación"
-                    selected={isSelectedLocationFilter}
-                    onClick={selectLocationFilter}
-                  />
-                }
+              {location.position && (
+                <ButtonFilter
+                  text="Cerca de mí"
+                  selected={isSelectedNearMeFilter}
+                  onClick={selectNearMeFilter}
+                />
+              )}
+              <ButtonFilter
+                text="Por ubicación"
+                selected={isSelectedLocationFilter}
+                onClick={selectLocationFilter}
               />
+              {isOpenModal && (
+                <ModalMap
+                  location={location}
+                  selectLocation={selectLocation}
+                  toggleModal={toggleModal}
+                />
+              )}
             </div>
             <CategorySelect categories={categories} />
           </div>

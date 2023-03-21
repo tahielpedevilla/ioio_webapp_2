@@ -7,6 +7,7 @@ import { LocationWrapper } from "@/context/location";
 import { CategoriesWrapper } from "@/context/categories";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import DownloadApp from "@/components/DownloadApp";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
@@ -34,6 +35,7 @@ export default function App ({ Component, pageProps }) {
             <Navbar />
             <Component {...pageProps} />
             <Footer />
+            <DownloadApp />
           </CategoriesWrapper>
         </LoadScript>
       </LocationWrapper>
