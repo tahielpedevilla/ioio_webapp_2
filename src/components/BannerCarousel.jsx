@@ -44,11 +44,27 @@ const BannerCarousel = ({ slides }) => {
             {slides.map((slide, index) => (
               <Link href={`/search?q=${slide.link}`} className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
                 <Image
-                  className="block h-[335px] rounded-3xl w-full object-cover"
-                  src={slide.image}
+                  className="rounded-3xl block sm:hidden object-cover w-full"
+                  src="/banner-mobile.jpeg"
                   alt={slide.link}
-                  height={335}
-                  width={1200}
+                  width={690}
+                  height={240}
+                  priority
+                />
+                <Image
+                  className="rounded-3xl hidden sm:block lg:hidden object-cover w-full"
+                  src="/banner-tablet.jpeg"
+                  alt={slide.link}
+                  width={900}
+                  height={340}
+                  priority
+                />
+                <Image
+                  className="rounded-3xl hidden lg:block object-cover w-full"
+                  src="/banner-desktop.jpeg"
+                  alt={slide.link}
+                  width={1490}
+                  height={340}
                   priority
                 />
               </Link>
