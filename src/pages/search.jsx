@@ -87,8 +87,8 @@ const Search = ({ categories }) => {
     <main className="bg-[#FBFBFB] pb-16">
       <div className="xl:container mx-auto px-6 pt-8">
         <div className="flex flex-col">
-          <div className="pb-[34px] flex flex-row gap-3 md:gap-4 flex-wrap justify-between">
-            <div className="flex flex-row gap-2 md:gap-4">
+          <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
+            <div className="flex flex-row items-center gap-2 md:gap-4">
               {location.position && <ButtonFilter
                 text="Cerca de mí"
                 selected={isSelectedNearMeFilter}
