@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { ALGOLIA_API_KEY, ALGOLIA_APP_ID } from "config";
 import algoliasearch from "algoliasearch/lite";
@@ -9,6 +9,7 @@ import ButtonFilter from "@/components/ButtonFilter";
 import Paginator from "@/components/Paginator";
 import ModalMap from "@/components/ModalMap";
 import { currencyToSpanish } from "@/utils/transformPrice";
+import { URLToCategory } from "@/utils/transformCategoryURL";
 import CategorySelect from "@/components/CategorySelect";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
@@ -26,13 +27,14 @@ export const getServerSideProps = async () => {
 
 const Search = ({ categories }) => {
   const router = useRouter();
-  const { location } = useLocationContext();
-  const { q, page } = router.query;
+  const { location, requestLocation } = useLocationContext();
+  const { q, page, category } = router.query;
 
   const [results, setResults] = useState([]);
   const [locationToSearch, setLocationToSearch] = useState(false);
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
   const [isOpenModal, setIsOpenModal] = useState(false);
 
@@ -42,10 +44,17 @@ const Search = ({ categories }) => {
 
   const toggleModal = () => setIsOpenModal(!isOpenModal);
 
+  const changeCategoryFilter = (category) => setCategoryFilter(category);
+
   const selectNearMeFilter = () => {
+    if (location.state !== "accept") {
+      requestLocation();
+      alert("ACTIVA LA UBICACION PARA PODER UTILIZAR EL FILTRO (Near Me)");
+      return;
+    }
+    setLocationToSearch(isSelectedNearMeFilter && location ? { position: undefined } : location);
     setIsSelectedNearMeFilter(!isSelectedNearMeFilter);
     setIsSelectedLocationFilter(false);
-    setLocationToSearch(!isSelectedNearMeFilter && location ? undefined : location);
     setPageNumber(1);
   };
 
@@ -73,9 +82,11 @@ const Search = ({ categories }) => {
       page: pageNumber - 1
     };
 
-    if (locationToSearch) {
-      options.aroundLatLng = `${locationToSearch.position.latitude}, 
-        ${locationToSearch.position.longitude}`;
+    if (locationToSearch.position) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
+    if (categoryFilter) { options.facetFilters = [`all_categories:${categoryFilter}`]; }
+    if (category && !categoryFilter) {
+      const indexableFilter = URLToCategory(category);
+      options.facetFilters = [`all_categories:${indexableFilter}`];
     }
 
     index.search(q, options).then((result) => {
@@ -85,7 +96,7 @@ const Search = ({ categories }) => {
         nbPages: result.nbPages
       });
     });
-  }, [q, pageNumber, locationToSearch]);
+  }, [q, pageNumber, locationToSearch, categoryFilter]);
 
   return (
     <main className="bg-[#FBFBFB] pb-16">
@@ -93,13 +104,11 @@ const Search = ({ categories }) => {
         <div className="flex flex-col">
           <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
             <div className="flex flex-row items-center gap-2 md:gap-4">
-              {location.position && (
-                <ButtonFilter
-                  text="Cerca de mí"
-                  selected={isSelectedNearMeFilter}
-                  onClick={selectNearMeFilter}
-                />
-              )}
+              <ButtonFilter
+                text="Cerca de mí"
+                selected={isSelectedNearMeFilter}
+                onClick={selectNearMeFilter}
+              />
               <ButtonFilter
                 text="Por ubicación"
                 selected={isSelectedLocationFilter}
@@ -113,7 +122,7 @@ const Search = ({ categories }) => {
                 />
               )}
             </div>
-            <CategorySelect categories={categories} />
+            <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
             {results.hits?.map((hit) => (
