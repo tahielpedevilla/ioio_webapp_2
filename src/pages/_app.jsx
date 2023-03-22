@@ -5,14 +5,15 @@ import { Open_Sans } from "@next/font/google";
 import { LoadScript } from "@react-google-maps/api";
 import { LocationWrapper } from "@/context/location";
 import { CategoriesWrapper } from "@/context/categories";
+import { UserProvider } from "@auth0/nextjs-auth0/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import DownloadApp from "@/components/DownloadApp";
+import { GOOGLE_API_KEY } from "config";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
 });
-
-const lib = ["places"];
 
 export default function App ({ Component, pageProps }) {
   return (
@@ -28,15 +29,18 @@ export default function App ({ Component, pageProps }) {
           font-family: ${openSans.style.fontFamily};
         }
       `}</style>
-      <LocationWrapper>
-        <LoadScript googleMapsApiKey={"AIzaSyDDOOu2LtNXx2rptvrKnIEHIh8gLUy83Hs"} libraries={lib}>
-          <CategoriesWrapper>
-            <Navbar />
-            <Component {...pageProps} />
-            <Footer />
-          </CategoriesWrapper>
-        </LoadScript>
-      </LocationWrapper>
+      <UserProvider>
+        <LocationWrapper>
+          <LoadScript googleMapsApiKey={GOOGLE_API_KEY} libraries={["places"]}>
+            <CategoriesWrapper>
+              <Navbar />
+              <Component {...pageProps} />
+              <Footer />
+              <DownloadApp />
+            </CategoriesWrapper>
+          </LoadScript>
+        </LocationWrapper>
+      </UserProvider>
     </>
   );
 }
