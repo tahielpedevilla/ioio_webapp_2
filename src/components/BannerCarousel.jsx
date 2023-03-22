@@ -45,7 +45,7 @@ const BannerCarousel = ({ slides }) => {
               <Link href={`/search?q=${slide.link}`} className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
                 <Image
                   className="rounded-3xl block sm:hidden object-cover w-full h-[240px]"
-                  src="/banner-mobile.jpeg"
+                  src={slide.images.small}
                   alt={slide.link}
                   width={690}
                   height={240}
@@ -53,7 +53,7 @@ const BannerCarousel = ({ slides }) => {
                 />
                 <Image
                   className="rounded-3xl hidden sm:block lg:hidden object-cover w-full h-[340px]"
-                  src="/banner-tablet.jpeg"
+                  src={slide.images.medium}
                   alt={slide.link}
                   width={900}
                   height={340}
@@ -61,7 +61,7 @@ const BannerCarousel = ({ slides }) => {
                 />
                 <Image
                   className="rounded-3xl hidden lg:block object-cover w-full h-[340px]"
-                  src="/banner-desktop.jpeg"
+                  src={slide.images.large}
                   alt={slide.link}
                   width={1490}
                   height={340}

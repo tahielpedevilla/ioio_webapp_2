@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import DefaultImage from "../../public/default.png";
 
 const ItemCard = ({ title, image, price, seller = "", href, key }) => {
   const [isLoading, setLoading] = useState(true);
@@ -13,7 +14,7 @@ const ItemCard = ({ title, image, price, seller = "", href, key }) => {
           className={`${
             isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
           } object-cover group-hover:opacity-75 duration-700 ease-in-out aspect-square w-full`}
-          src={error ? "/default.png" : image || "/default.png"}
+          src={error ? DefaultImage : image || DefaultImage}
           alt={title}
           width={200}
           height={200}
