@@ -9,7 +9,6 @@ export const LocationContext = createContext({
 
 export const LocationWrapper = ({ children }) => {
   const [location, setLocation] = useState({});
-  console.log(location);
 
   const getLocation = () => {
     navigator.geolocation.getCurrentPosition((position) => {

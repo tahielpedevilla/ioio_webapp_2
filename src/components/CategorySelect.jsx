@@ -1,17 +1,24 @@
 import * as Select from "@radix-ui/react-select";
 import classnames from "classnames";
 import Chevron from "./icons/Chevron";
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 
-const CategorySelect = ({ categories }) => {
+const CategorySelect = ({ categories, changeCategoryFilter }) => {
+  const [selected, setSelected] = useState(false);
+  const onValueChange = (value) => {
+    changeCategoryFilter(value);
+    setSelected(true);
+  };
   return (
-    <Select.Root>
+    <Select.Root onValueChange={onValueChange} >
       <Select.Trigger
-        className="inline-flex items-center justify-center rounded-full text-[#111111] bg-[#1B146414] px-4 text-sm leading-none h-[35px] gap-[5px] focus:shadow-black data-[placeholder]:text-[#111111]/70 outline-none"
+        className={`inline-flex items-center justify-center rounded-full ${selected
+          ? "text-[#FFFFFF] bg-[#1B1464]"
+          : "text-[#111111] bg-[#1B146414]"} px-4 text-sm leading-none h-[35px] gap-[5px] focus:shadow-black data-[placeholder]:text-[#111111]/70 outline-none`}
         aria-label="Categorias"
       >
         <Select.Value placeholder="Categorías" />
-        <Select.Icon className="text-[#111111]">
+        <Select.Icon >
           <Chevron />
         </Select.Icon>
       </Select.Trigger>
@@ -22,8 +29,8 @@ const CategorySelect = ({ categories }) => {
           </Select.ScrollUpButton>
           <Select.Viewport className="p-[5px]">
             <Select.Group>
-              {categories.map((category) => (
-                <SelectItem value={category.translations.name} key={category.translations.name}>
+              {categories.map((category, index) => (
+                <SelectItem value={category.indexable_filter} key={index}>
                   {category.translations.name}
                 </SelectItem>
               ))}

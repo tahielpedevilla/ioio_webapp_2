@@ -34,6 +34,7 @@ const Search = ({ categories }) => {
   const [locationToSearch, setLocationToSearch] = useState(false);
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
   const [isOpenModal, setIsOpenModal] = useState(false);
 
@@ -42,6 +43,8 @@ const Search = ({ categories }) => {
   }, []);
 
   const toggleModal = () => setIsOpenModal(!isOpenModal);
+
+  const changeCategoryFilter = (category) => setCategoryFilter(category);
 
   const selectNearMeFilter = () => {
     if (location.state !== "accept") {
@@ -80,7 +83,8 @@ const Search = ({ categories }) => {
     };
 
     if (locationToSearch.position) options.aroundLatLng = `${locationToSearch.position.latitude}, ${locationToSearch.position.longitude}`;
-    if (category) {
+    if (categoryFilter) { options.facetFilters = [`all_categories:${categoryFilter}`]; }
+    if (category && !categoryFilter) {
       const indexableFilter = URLToCategory(category);
       options.facetFilters = [`all_categories:${indexableFilter}`];
     }
@@ -92,7 +96,7 @@ const Search = ({ categories }) => {
         nbPages: result.nbPages
       });
     });
-  }, [q, pageNumber, locationToSearch]);
+  }, [q, pageNumber, locationToSearch, categoryFilter]);
 
   return (
     <main className="bg-[#FBFBFB] pb-16">
@@ -118,7 +122,7 @@ const Search = ({ categories }) => {
                 />
               )}
             </div>
-            <CategorySelect categories={categories} />
+            <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
             {results.hits?.map((hit) => (
