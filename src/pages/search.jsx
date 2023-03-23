@@ -31,7 +31,7 @@ const Search = ({ categories }) => {
   const { q, page, category } = router.query;
 
   const [results, setResults] = useState([]);
-  const [locationToSearch, setLocationToSearch] = useState(false);
+  const [locationToSearch, setLocationToSearch] = useState({ position: undefined });
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState("");
@@ -60,7 +60,7 @@ const Search = ({ categories }) => {
 
   const selectLocationFilter = () => {
     if (isSelectedLocationFilter) {
-      setLocationToSearch(undefined);
+      setLocationToSearch({ position: undefined });
       setIsSelectedLocationFilter(false);
       return;
     }

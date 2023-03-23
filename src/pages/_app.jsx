@@ -9,7 +9,7 @@ import { UserProvider } from "@auth0/nextjs-auth0/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadApp from "@/components/DownloadApp";
-import { GOOGLE_API_KEY } from "config";
+import { GOOGLE_API_KEY } from "../../config";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
