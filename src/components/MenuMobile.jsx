@@ -10,7 +10,7 @@ import AvatarEmpty from "./icons/AvatarEmpty";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import Image from "next/image";
 
-const MenuMobile = ({ DOWNLOAD_LINK }) => {
+const MenuMobile = ({ downloadlink }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
   const { user } = useUser();
@@ -59,7 +59,7 @@ const MenuMobile = ({ DOWNLOAD_LINK }) => {
             <AccordionComponent />
             <Link target={"_blank"} className="px-6 py-4 flex items-center font-bold leading-none" href={IOIO_INFO}>Ayuda</Link>
           </ul>
-          <Link target={"_blank"} href={DOWNLOAD_LINK} className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]">
+          <Link target={"_blank"} href={downloadlink} className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]">
             <span className="px-6">Descarga la app</span>
           </Link>
         </nav>
