@@ -8,7 +8,7 @@ import {
 } from "@stripe/react-stripe-js";
 import Link from "next/link";
 
-function PaymentForm () {
+const PaymentForm = () => {
   const stripe = useStripe();
   const elements = useElements();
 
@@ -85,6 +85,6 @@ function PaymentForm () {
       </div>
     </form>
   );
-}
+};
 
 export default PaymentForm;

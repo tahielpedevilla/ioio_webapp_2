@@ -27,7 +27,7 @@ export default async function handler (req, res) {
           price_data: {
             currency: "USD",
             product: product.id,
-            unit_amount: "100",
+            unit_amount: process.env.STRIPE_SUBSCRIPTION_PRICE,
             recurring: {
               interval: "month"
             }
@@ -44,8 +44,7 @@ export default async function handler (req, res) {
     // Send back the client secret for payment
     res.json({
       message: "Subscription successfully initiated",
-      clientSecret: subscription.latest_invoice.payment_intent.client_secret,
-      subscription
+      clientSecret: subscription.latest_invoice.payment_intent.client_secret
     });
   } catch (err) {
     console.error(err);
