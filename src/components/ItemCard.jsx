@@ -6,7 +6,7 @@ const ItemCard = ({ title, image, price, seller = "", href, key }) => {
     <Link href={href} key={key}>
       <Image
         className="object-cover rounded-xl aspect-square w-full"
-        src={image || "/default.png"}
+        src={image || "/product-fallback.png"}
         alt={title}
         width={200}
         height={200}

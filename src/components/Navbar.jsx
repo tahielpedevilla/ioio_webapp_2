@@ -11,7 +11,7 @@ import { useCategoriesContext } from "@/context/categories";
 import { isIOS, isMacOs } from "react-device-detect";
 import { APP_STORE_LINK, PLAY_STORE_LINK, IOIO_SUPPORT, IOIO_INFO, IOIO_TERMS } from "config";
 import { sliceCategory } from "@/utils/sliceCategory";
-import AvatarEmpty from "./icons/AvatarEmpty";
+import AvatarFallback from "../../public/avatar-fallback.png";
 import { useUser } from "@auth0/nextjs-auth0/client";
 
 const Navbar = () => {
@@ -43,7 +43,13 @@ const Navbar = () => {
                       className="inline-flex items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
                       aria-label="Customise options"
                     >
-                      {user.picture ? <Image className="rounded-full" src={user.picture} alt={"avatar: " + user.name} height={40} width={40} /> : <AvatarEmpty />}
+                      <Image
+                        className="rounded-full"
+                        src={user.picture || AvatarFallback}
+                        alt={"avatar " + user.name}
+                        height={40}
+                        width={40}
+                      />
                       <span>{user.name}</span>
                       <Chevron />
                     </button>
