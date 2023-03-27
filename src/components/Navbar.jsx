@@ -56,27 +56,27 @@ const Navbar = () => {
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
                     <DropdownMenu.Content className="bg-white overflow-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade" sideOffset={5}>
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/my-profile" className="w-full h-full" >Mi perfil</Link>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href="/my-profile" className="py-4 px-5 w-full h-full" >Mi perfil</Link>
                       </DropdownMenu.Item>
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/my-profile/edit" className="w-full h-full" >Editar perfil</Link>
-                      </DropdownMenu.Item>
-                      <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_INFO} className="w-full h-full" >Acerca de IOIO</Link>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href="/my-profile/edit" className="py-4 px-5 w-full h-full" >Editar perfil</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_TERMS} className="w-full h-full" >Términos y condiciones</Link>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href={IOIO_INFO} className="py-4 px-5 w-full h-full" >Acerca de IOIO</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_SUPPORT} className="w-full h-full" >Ayuda</Link>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href={IOIO_TERMS} className="py-4 px-5 w-full h-full" >Términos y condiciones</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center py-4 relative font-normal px-5 select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/api/auth/logout" className="w-full h-full" >Cerrar sesion</Link>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href={IOIO_SUPPORT} className="py-4 px-5 w-full h-full" >Ayuda</Link>
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link href="/api/auth/logout" className="py-4 px-5 w-full h-full" >Cerrar sesion</Link>
                       </DropdownMenu.Item>
                     </DropdownMenu.Content>
                   </DropdownMenu.Portal>
