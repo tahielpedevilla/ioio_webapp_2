@@ -60,9 +60,9 @@ const MyProfile = () => {
             </div>
             {userData.subscriptions.length === 0 && <BannerMas />}
           </div>
-          <MisListas />
-          <MisItems items={items} suscribed={userData.subscriptions} />
-          <MisCalificaciones reviews={reviews} />
+          <MyLists />
+          <MyItems items={items} suscribed={userData.subscriptions} />
+          <Reviews reviews={reviews} />
         </div>
       </main>
     </>
@@ -99,7 +99,7 @@ const BannerMas = () => {
   );
 };
 
-const MisListas = () => {
+const MyLists = () => {
   const lists = ["Favoritos", "Guardados", "Me gusta", "Herramientas", "Otro mas", "Abreviaturas"];
   return (
     <div className="flex flex-col gap-4 mt-6">
@@ -117,7 +117,7 @@ const MisListas = () => {
   );
 };
 
-const MisItems = ({ items, suscribed }) => {
+const MyItems = ({ items, suscribed }) => {
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Mis Items</h2>
@@ -151,7 +151,7 @@ const MisItems = ({ items, suscribed }) => {
   );
 };
 
-const MisCalificaciones = ({ reviews }) => {
+const Reviews = ({ reviews }) => {
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Calificación y comentarios</h2>
