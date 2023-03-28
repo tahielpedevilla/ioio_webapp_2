@@ -12,6 +12,8 @@ import { isIOS, isMacOs } from "react-device-detect";
 import { APP_STORE_LINK, PLAY_STORE_LINK, IOIO_SUPPORT, IOIO_INFO, IOIO_TERMS } from "config";
 import { sliceCategory } from "@/utils/sliceCategory";
 import AvatarFallback from "../../public/avatar-fallback.png";
+import Isotipo from "../../public/isotipo.svg";
+import Logo from "../../public/logo.svg";
 import { useUser } from "@auth0/nextjs-auth0/client";
 
 const Navbar = () => {
@@ -24,8 +26,8 @@ const Navbar = () => {
         <div className="xl:container mx-auto px-6">
           <div className="h-[72px] lg:h-[84px] flex items-center justify-between">
             <Link href="/">
-              <Image priority="true" className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src="/logo.svg" width={142} height={90} />
-              <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" alt="isotipo ioio" src="/isotipo.svg" width={33} height={23} />
+              <Image priority="true" className="max-w-full h-auto object-contain hidden lg:inline" alt="ioio logo" src={Logo} width={142} height={90} />
+              <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" alt="isotipo ioio" src={Isotipo} width={33} height={23} />
             </Link>
             <SearchBox />
             {!user
@@ -153,7 +155,7 @@ const Dropdown = () => {
             </DropdownMenu.SubTrigger>
             <DropdownMenu.Portal>
               <DropdownMenu.SubContent
-                className="min-w-[280px] overflow-x-hidden overflow-y-scroll bg-white rounded-[0px_0px_12px_12px] overflow-hidden shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade"
+                className="min-w-[280px] max-h-screen bg-white rounded-[0px_0px_12px_12px] overflow-x-hidden overflow-y-scroll shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade"
               >
                 {categories && categories.map((category, index) => {
                   const subCategory = sliceCategory(category.indexable_filter);
@@ -176,7 +178,7 @@ const Dropdown = () => {
             </DropdownMenu.SubTrigger>
             <DropdownMenu.Portal>
               <DropdownMenu.SubContent
-                className="min-w-[280px] overflow-x-hidden overflow-y-scroll bg-white rounded-[0px_0px_12px_12px] overflow-hidden shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade"
+                className="min-w-[280px] overflow-x-hidden overflow-y-scroll bg-white rounded-[0px_0px_12px_12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade"
               >
                 {categories && categories.map((category, index) => {
                   const subCategory = sliceCategory(category.indexable_filter);
@@ -211,8 +213,7 @@ const SearchBox = () => {
 
   const handleOnSubmit = (e) => {
     e.preventDefault();
-    router.push(`/search?q=${encodeURIComponent(e.target.search.value)}`);
-    console.log(e);
+    router.push(`/search?q=${encodeURIComponent(e.target.search.value)}&page=1`);
   };
 
   return (

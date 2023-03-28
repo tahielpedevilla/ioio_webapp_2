@@ -8,7 +8,8 @@ import { CategoriesWrapper } from "@/context/categories";
 import { UserProvider } from "@auth0/nextjs-auth0/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { GOOGLE_API_KEY } from "config";
+import DownloadApp from "@/components/DownloadApp";
+import { GOOGLE_API_KEY } from "../../config";
 
 const openSans = Open_Sans({
   subsets: ["latin"]
@@ -35,6 +36,7 @@ export default function App ({ Component, pageProps }) {
               <Navbar />
               <Component {...pageProps} />
               <Footer />
+              <DownloadApp />
             </CategoriesWrapper>
           </LoadScript>
         </LocationWrapper>
