@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import DefaultImage from "../../public/default.png";
+import DefaultImage from "../../public/product-fallback.png";
 
 const ItemCard = ({ title, image, price, seller = "", href, key }) => {
   const [isLoading, setLoading] = useState(true);

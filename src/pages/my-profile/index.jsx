@@ -11,7 +11,6 @@ import ListCard from "@/components/ListCard";
 import ReviewCard from "@/components/ReviewCard";
 import AvatarFallback from "../../../public/avatar-fallback.png";
 import Modal from "@/components/Modal";
-import * as Dialog from "@radix-ui/react-dialog";
 
 const MyProfile = () => {
   const [reviews, setReviews] = useState([]);
@@ -111,7 +110,7 @@ const BannerMas = () => {
 };
 
 const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
-  const [open, setOpen] = useState();
+  const [open, setOpen] = useState(false);
 
   const handleOnSubmit = (e) => {
     e.preventDefault();
@@ -132,17 +131,17 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
       .then(() => setOpen(false));
   };
 
+  const toggleModal = () => setOpen(!open);
+
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Mis listas</h2>
-      <Modal
-        open={open}
-        trigger={
-          <button className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
-            <PlusCircle />
-            <span className="font-semibold">Agregar una nueva lista</span>
-          </button>
-        }
+      <button onClick={toggleModal} className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
+        <PlusCircle />
+        <span className="font-semibold">Agregar una nueva lista</span>
+      </button>
+      {open && <Modal
+        toggleModal={toggleModal}
       >
         <form className="flex flex-col py-6 px-10 justify-center" onSubmit={handleOnSubmit}>
           <span className="text-black font-bold text-2xl">Nueva lista</span>
@@ -151,21 +150,20 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
           </label>
           <button
             type="submit"
-            className="relative h-[40px] px-14 mb-6 mt-8 rounded-full font-semibold
+            className="relative h-[40px] w-[400px] px-14 mb-6 mt-8 rounded-full font-semibold
              bg-[#323BD9] text-white"
           >
            Crear lista
           </button>
-          <Dialog.Close asChild>
-            <button
-              className="bg-white items-center p-3 justify-center font-semibold text-base text-[#323BD9]"
-              aria-label="Close"
-            >
+          <button
+            onClick={toggleModal}
+            className="bg-white items-center p-3 justify-center font-semibold text-base text-[#323BD9]"
+            aria-label="Close"
+          >
               Cancelar
-            </button>
-          </Dialog.Close>
+          </button>
         </form>
-      </Modal>
+      </Modal>}
       <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6 px-1">
         {baskets.map((basket, index) => (
           <ListCard

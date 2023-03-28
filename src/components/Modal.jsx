@@ -1,27 +1,19 @@
 import Close from "./icons/Close";
-import * as Dialog from "@radix-ui/react-dialog";
 
-const Modal = ({ trigger, children, open }) => {
+const Modal = ({ children, toggleModal }) => {
   return (
-    <Dialog.Root open={open}>
-      <Dialog.Trigger asChild>
-        {trigger}
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="bg-[#111111]/60 data-[state=open]:animate-overlayShow fixed inset-0" />
-        <Dialog.Content className="data-[state=open]:animate-contentShow fixed top-[50%] left-[50%] h-screen w-fit  md:h-[85vh] md:w-[90vw] md:max-h-[640px] md:max-w-[768px] translate-x-[-50%] translate-y-[-50%] md:rounded-xl overflow-hidden bg-white shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] focus:outline-none">
-          {children}
-          <Dialog.Close asChild>
-            <button
-              className="bg-white absolute top-[16px] right-[16px] inline-flex appearance-none items-center p-3 justify-center"
-              aria-label="Close"
-            >
-              <Close className="w-[14px] h-[14px]" />
-            </button>
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <div className="fixed top-0 z-10 left-0 w-full h-full flex justify-center items-center">
+      <div className="fixed z-20 top-[50%] left-[50%] h-screen w-full  md:h-fit md:w-fit md:max-h-[640px] md:max-w-[768px] translate-x-[-50%] translate-y-[-50%] md:rounded-xl overflow-hidden bg-white shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] focus:outline-none">
+        <button
+          className="bg-white absolute top-[16px] right-[16px] inline-flex appearance-none items-center p-3 justify-center rounded-full focus:outline-none"
+          onClick={toggleModal}
+        >
+          <Close />
+        </button>
+        {children}
+      </div>
+      <div className="fixed z-0 w-full h-full bg-black opacity-50" onClick={toggleModal} />
+    </div>
   );
 };
 
