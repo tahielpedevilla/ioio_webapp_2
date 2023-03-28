@@ -1,28 +1,39 @@
+/* eslint-disable camelcase */
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getUserData, getUserItems, getUserReviews } from "@/services/myProfile";
+import { createBasket, getUserBaskets, getUserData, getUserItems, getUserReviews } from "@/services/myProfile";
 import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import PlusCircle from "@/components/icons/PlusCircle";
 import ItemCard from "@/components/ItemCard";
 import ListCard from "@/components/ListCard";
 import ReviewCard from "@/components/ReviewCard";
 import AvatarFallback from "../../../public/avatar-fallback.png";
+import Modal from "@/components/Modal";
+import * as Dialog from "@radix-ui/react-dialog";
 
 const MyProfile = () => {
   const [reviews, setReviews] = useState([]);
   const [items, setItems] = useState([]);
   const [userData, setUserData] = useState({});
+  const [userBaskets, setUserBaskets] = useState([]);
+  const [accessToken, setAccessToken] = useState("");
+
+  const updateWithNewBasket = (basket) => setUserBaskets([basket]);
 
   useEffect(() => {
-    getUserData().then((result) => setUserData(result.userData));
+    getUserData().then((result) => {
+      setUserData(result.userData);
+      setAccessToken(result.accessToken);
+    });
   }, []);
 
   useEffect(() => {
-    if (userData) {
+    if (userData.id) {
       getUserItems(userData.uuid).then((result) => setItems(result));
-      getUserReviews(userData.id).then((result) => setReviews(result));
+      getUserReviews(userData.uuid).then((result) => setReviews(result));
+      getUserBaskets(userData.uuid, accessToken).then((result) => setUserBaskets(result)).catch(() => console.log("something went wrong"));
     }
   }, [userData]);
 
@@ -60,7 +71,7 @@ const MyProfile = () => {
             </div>
             {userData.subscriptions.length === 0 && <BannerMas />}
           </div>
-          <MyLists />
+          <MyLists baskets={userBaskets} userId={userData.id} accessToken={accessToken} updateWithNewBasket={updateWithNewBasket} />
           <MyItems items={items} suscribed={userData.subscriptions} />
           <Reviews reviews={reviews} />
         </div>
@@ -99,18 +110,70 @@ const BannerMas = () => {
   );
 };
 
-const MyLists = () => {
-  const lists = ["Favoritos", "Guardados", "Me gusta", "Herramientas", "Otro mas", "Abreviaturas"];
+const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
+  const [open, setOpen] = useState();
+
+  const handleOnSubmit = (e) => {
+    e.preventDefault();
+    if (!e.target.name.value) return;
+
+    const body = {
+      owner_id: userId,
+      name: e.target.name.value,
+      public: false,
+      kind: "CUSTOM"
+    };
+
+    createBasket({ body, accessToken })
+      .then(response => response.json())
+      .then(response => {
+        baskets.unshift(response);
+      })
+      .then(() => setOpen(false));
+  };
+
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Mis listas</h2>
-      <Link href="#" className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
-        <PlusCircle />
-        <span className="font-semibold">Agregar una nueva lista</span>
-      </Link>
-      <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-        {lists.map((list, index) => (
-          <ListCard key={index} name={list} />
+      <Modal
+        open={open}
+        trigger={
+          <button className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
+            <PlusCircle />
+            <span className="font-semibold">Agregar una nueva lista</span>
+          </button>
+        }
+      >
+        <form className="flex flex-col py-6 px-10 justify-center" onSubmit={handleOnSubmit}>
+          <span className="text-black font-bold text-2xl">Nueva lista</span>
+          <label className="flex flex-col w-full mt-7"> Nombre de lista
+            <input type="text" name="name" id="name" className="p-5 mt-1 border border-[#BBBBBB] rounded" placeholder="Nombre de lista" />
+          </label>
+          <button
+            type="submit"
+            className="relative h-[40px] px-14 mb-6 mt-8 rounded-full font-semibold
+             bg-[#323BD9] text-white"
+          >
+           Crear lista
+          </button>
+          <Dialog.Close asChild>
+            <button
+              className="bg-white items-center p-3 justify-center font-semibold text-base text-[#323BD9]"
+              aria-label="Close"
+            >
+              Cancelar
+            </button>
+          </Dialog.Close>
+        </form>
+      </Modal>
+      <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6 px-1">
+        {baskets.map((basket, index) => (
+          <ListCard
+            key={index}
+            name={basket.name}
+            items={basket?.items.length}
+            kind={basket.kind}
+            image={basket.image} />
         ))}
       </div>
     </div>
@@ -123,7 +186,7 @@ const MyItems = ({ items, suscribed }) => {
       <h2 className="font-bold text-lg">Mis Items</h2>
       {suscribed.length === 0
         ? (
-          <div className="flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
+          <div className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
             <Image src="/isotipo.svg" width={55} height={41} />
             <span className="leading-[21px] ml-6 font-semibold text-[#666666] text-lg">
               <b>¡Suscríbete</b> ahora y comienza a publicar!

@@ -212,6 +212,7 @@ const SearchBox = () => {
   const handleOnSubmit = (e) => {
     e.preventDefault();
     router.push(`/search?q=${encodeURIComponent(e.target.search.value)}`);
+    console.log(e);
   };
 
   return (
