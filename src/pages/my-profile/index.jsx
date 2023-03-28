@@ -32,7 +32,7 @@ const MyProfile = () => {
     if (userData.id) {
       getUserItems(userData.uuid).then((result) => setItems(result));
       getUserReviews(userData.uuid).then((result) => setReviews(result));
-      getUserBaskets(userData.uuid, accessToken).then((result) => setUserBaskets(result)).catch(() => console.log("something went wrong"));
+      getUserBaskets(userData.uuid, accessToken).then((result) => setUserBaskets(result));
     }
   }, [userData]);
 

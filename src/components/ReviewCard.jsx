@@ -1,4 +1,4 @@
-import Star from "./icons/Star";
+import RateStar from "./icons/RateStar";
 
 const ReviewCard = () => {
   const stars = [1, 2, 3, 4, 5];
@@ -8,7 +8,7 @@ const ReviewCard = () => {
         <span className="text-[#666666] text-sm">Calificación</span>
         <div className="flex h-6 items-center my-1">
           {stars.map((_, index) => (
-            <Star width="24" height="24" key={index} />
+            <RateStar width="24" height="24" key={index} />
           ))}
         </div>
         <span className="text-[#111111] font-bold text-sm">Autor</span>

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import AvatarFallback from "../../../public/avatar-fallback.png";
@@ -7,16 +6,24 @@ import UserIcon from "@/components/icons/UserIcon";
 import Fingerprint from "@/components/icons/Fingerprint";
 import Smartphone from "@/components/icons/Smartphone";
 import Location from "@/components/icons/Location";
-import Star from "@/components/icons/Star";
+import { getUserData, getUserDocuments } from "@/services/user";
+import { getUserItems, getUserReviews } from "@/services/myProfile";
+import ItemCard from "@/components/ItemCard";
+import { currencyToSpanish } from "@/utils/transformPrice";
+import RateStar from "@/components/icons/RateStar";
 
-const User = () => {
-  const [reviews] = useState([]);
+const User = ({ userData, userDocuments, reviews, publicItems }) => {
   const stars = [1, 2, 3, 4, 5];
+
+  const identityVerified = userDocuments.find((element) => element.family === "SELFIE" && element.verified);
+  const fingerprintVerified = userDocuments.find((element) => element.family === "ID" && element.verified);
+  const phoneVerified = userDocuments.find((element) => element.family === "" && element.verified);
+  const addressVerified = userDocuments.find((element) => element.family === "RESIDENCY_PROOF" && element.verified);
 
   return (
     <>
       <Head>
-        <title>ioio | Mi Perfil</title>
+        <title>ioio | user {userData.user.first_name}</title>
       </Head>
       <main className="bg-[#FBFBFB] py-16">
         <div className="xl:container px-6 mx-auto custom-scrollbar">
@@ -26,72 +33,85 @@ const User = () => {
                 <div className="flex items-center h-fit gap-3 w-fit">
                   <Image
                     className="rounded-full overflow-hidden w-[70px] lg:w-[100px] h-[70px] lg:h-[100px]"
-                    src={AvatarFallback}
+                    src={userData.images.small || AvatarFallback}
                     alt={"avatar " + "here the name"}
                     height={100}
                     width={100}
                   />
                   <span className="font-bold text-[#000000] text-lg lg:text-2xl">
-                    Marcos Zapata
+                    {userData.user.first_name + " " + userData.user.last_name}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 mt-8">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g clipPath="url(#clip0_675_26527)">
-                      <path d="M11.4177 23.7404C11.0865 23.3715 3.30811 14.6398 3.30811 8.69184C3.30815 3.89916 7.20731 0 12 0C16.7928 0 20.6919 3.89916 20.6919 8.69184C20.6919 14.6397 12.9135 23.3715 12.5823 23.7404C12.2712 24.0869 11.7281 24.0862 11.4177 23.7404Z" fill="#FF5752"/>
-                      <path d="M20.6918 8.69184C20.6918 3.89916 16.7926 0 12 0V24C12.2134 24 12.4268 23.9136 12.5823 23.7404C12.9134 23.3716 20.6918 14.6398 20.6918 8.69184Z" fill="#DB3A3C"/>
-                      <path d="M12 13.0646C9.58862 13.0646 7.62695 11.1028 7.62695 8.69147C7.62695 6.28012 9.58872 4.31836 12 4.31836C14.4112 4.31836 16.373 6.28012 16.373 8.69147C16.373 11.1028 14.4112 13.0646 12 13.0646Z" fill="#EFEFEF"/>
-                      <path d="M12 4.31836V13.0645C14.4113 13.0645 16.373 11.1028 16.373 8.69142C16.373 6.28008 14.4113 4.31836 12 4.31836Z" fill="#C5D8DF"/>
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_675_26527">
-                        <rect width="24" height="24" fill="white"/>
-                      </clipPath>
-                    </defs>
-                  </svg>
-                  <span className="text-[#111111] text-sm lg:text-base">San Juan 1870, Ciudad de México</span>
+                  <Location />
+                  <span className="text-[#111111] text-sm lg:text-base">{userData.location}</span>
                 </div>
                 <div className="flex gap-3 items-center mt-3">
                   <div className="flex h-6 items-center my-1">
                     {stars.map((_, index) => (
-                      <Star width="24" height="24" key={index} />
+                      <RateStar width="24" height="24" key={index} />
                     ))}
                   </div>
-                  <span className="text-sm lg:text-base text-[#666666]">2 Reseñas</span>
+                  <span className="text-sm lg:text-base text-[#666666]">{reviews.results.length} Reseñas</span>
                 </div>
               </div>
-              <ul className="bg-white flex flex-col items-center justify-center rounded-xl py-3 px-4 text-[#111111] w-fit">
+              <ul className="bg-white flex flex-col items-start justify-center rounded-xl py-3 px-4 text-[#111111] w-fit">
                 <li className="flex gap-5 px-2 py-4 items-center">
                   <UserIcon />
                   <span className="text-sm lg:text-base">
-                      Identify verified
+                    {identityVerified ? "Identidad verificada" : "Identidad no verificada"}
                   </span>
                 </li>
                 <li className="flex gap-5 px-2 py-4 items-center">
                   <Fingerprint />
                   <span className="text-sm lg:text-base">
-                      Identify verified
+                    {fingerprintVerified ? "Huella verificada" : "Huella no verificada"}
                   </span>
                 </li>
                 <li className="flex gap-5 px-2 py-4 items-center">
                   <Smartphone />
                   <span className="text-sm lg:text-base">
-                      Identify verified
+                    {phoneVerified ? "Telefono verificad" : "Telefono no verificado"}
                   </span>
                 </li>
                 <li className="flex gap-5 px-2 py-4 items-center">
                   <Location />
                   <span className="text-sm lg:text-base">
-                      Identify verified
+                    {addressVerified ? "Direccion verificada" : "Direccion no verificada"}
                   </span>
                 </li>
               </ul>
             </div>
           </div>
-          <Reviews reviews={reviews} />
+          <Reviews reviews={reviews.results} />
+          <Items items={publicItems.results} userName={userData.user.first_name}/>
         </div>
       </main>
     </>
+  );
+};
+
+const Items = ({ items, userName }) => {
+  return (
+    <div className="flex flex-col gap-4 mt-6">
+      <h2 className="font-bold text-lg">Productos de {userName}</h2>
+      <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
+        {items.length
+          ? items.map((item) => {
+            const completePrice = `$${item.price}/${item.frame.toLowerCase()} (${item.currency})`;
+            return (
+              <ItemCard
+                href="#"
+                title={item.name}
+                image={item.image}
+                key={item.id}
+                price={currencyToSpanish(completePrice)}
+              />
+            );
+          })
+          : <span>No hay items</span>}
+      </div>
+    </div>
   );
 };
 
@@ -112,6 +132,32 @@ const Reviews = ({ reviews }) => {
         )}
     </div>
   );
+};
+
+export const getServerSideProps = async (context) => {
+  try {
+    const userId = context.params.id;
+
+    const userData = await getUserData(userId);
+    const userDocuments = await getUserDocuments(userId);
+    const reviews = await getUserReviews(userData.uuid);
+    const publicItems = await getUserItems(userData.uuid);
+    return {
+      props: {
+        userDocuments,
+        userData,
+        reviews,
+        publicItems
+      }
+    };
+  } catch (error) {
+    console.error(error);
+    return {
+      props: {
+        error: "Error obteniendo datos"
+      }
+    };
+  }
 };
 
 export default User;

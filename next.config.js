@@ -11,7 +11,7 @@ const nextConfig = {
         protocol: "https",
         hostname: "storage.googleapis.com",
         port: "",
-        pathname: "/public.ioio.mx/256x256/**"
+        pathname: "/public.ioio.mx/**"
       },
       {
         protocol: "https",
