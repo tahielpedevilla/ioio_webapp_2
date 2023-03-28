@@ -7,7 +7,9 @@ const ReviewCard = () => {
       <div className="flex flex-col items-center">
         <span className="text-[#666666] text-sm">Calificación</span>
         <div className="flex h-6 items-center my-1">
-          {stars.map((_, index) => <Star width={"24"} height={"24"} key={index}/>)}
+          {stars.map((_, index) => (
+            <Star width="24" height="24" key={index} />
+          ))}
         </div>
         <span className="text-[#111111] font-bold text-sm">Autor</span>
       </div>
