@@ -6,9 +6,7 @@ import ProductCarousel from "@/components/ProductCarousel";
 import { useLocationContext } from "@/context/location";
 import { useCategoriesContext } from "@/context/categories";
 
-const Home = ({
-  homeSections
-}) => {
+const Home = ({ homeSections }) => {
   const { location } = useLocationContext();
   const { categories } = useCategoriesContext();
 
@@ -23,7 +21,7 @@ const Home = ({
       </Head>
       <>
         <main className="bg-[#FBFBFB] pb-16">
-          <div className="xl:container px-6 mx-auto">
+          <div className="xl:container px-6 mx-auto custom-scrollbar">
             {homeSections.map((section, index) => {
               if (section.groupLayout === "SLIDER") {
                 return (
@@ -32,24 +30,26 @@ const Home = ({
                   </div>
                 );
               }
-              if (section.groupLayout === "HLIST" && section.action === "nearby" && !location.position) return null;
+
+              if (section.groupLayout === "HLIST" && section.action === "nearby" && !location.position
+              ) {
+                return null;
+              }
+
               if (section.groupLayout === "HLIST" && section.action) {
                 return (
                   <div key={index} className="mt-6 lg:mt-11">
                     <h2 className="font-bold text-lg lg:text-2xl text-black">{section.name}</h2>
-                    <div className="relative">
-                      <ProductCarousel action={section.action} location={location} />
-                    </div>
+                    <ProductCarousel action={section.action} location={location} />
                   </div>
                 );
               }
+
               if (section.action === "categories") {
                 return (
                   <div key={index} className="mt-6 lg:mt-11">
                     <h2 className="font-bold text-lg lg:text-2xl text-black">{section.name}</h2>
-                    <div className="relative">
-                      {categories && <CategoryCarousel slides={categories} />}
-                    </div>
+                    <CategoryCarousel slides={categories} />
                   </div>
                 );
               }

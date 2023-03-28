@@ -6,25 +6,20 @@ import { DotButton, NextButton, PrevButton } from "./CarouselArrowsDotsButtons";
 import Link from "next/link";
 
 const BannerCarousel = ({ slides }) => {
-  const options = { loop: true };
+  const options = {
+    loop: true,
+    delay: 5000
+  };
+
   const [emblaRef, emblaApi] = useEmblaCarousel(options, [Autoplay()]);
   const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
   const [nextBtnEnabled, setNextBtnEnabled] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
-  const scrollPrev = useCallback(
-    () => emblaApi && emblaApi.scrollPrev(),
-    [emblaApi]
-  );
-  const scrollNext = useCallback(
-    () => emblaApi && emblaApi.scrollNext(),
-    [emblaApi]
-  );
-  const scrollTo = useCallback(
-    (index) => emblaApi && emblaApi.scrollTo(index),
-    [emblaApi]
-  );
+  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback((index) => emblaApi && emblaApi.scrollTo(index), [emblaApi]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -47,13 +42,30 @@ const BannerCarousel = ({ slides }) => {
         <div className="overflow-hidden rounded-3xl" ref={emblaRef}>
           <div className="flex flex-row h-auto ml-[calc(16px_*_-1)]">
             {slides.map((slide, index) => (
-              <Link href="#" className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
+              <Link href={`/search?q=${slide.link}`} className="flex-[0_0_100%] min-w-0 pl-4 relative" key={index}>
                 <Image
-                  className="block h-[335px] rounded-3xl w-full object-cover"
-                  src={slide.image}
+                  className="rounded-3xl block sm:hidden object-cover w-full h-[240px]"
+                  src={slide.images.small}
                   alt={slide.link}
-                  height={335}
-                  width={1200}
+                  width={690}
+                  height={240}
+                  priority
+                />
+                <Image
+                  className="rounded-3xl hidden sm:block lg:hidden object-cover w-full h-[340px]"
+                  src={slide.images.medium}
+                  alt={slide.link}
+                  width={900}
+                  height={340}
+                  priority
+                />
+                <Image
+                  className="rounded-3xl hidden lg:block object-cover w-full h-[340px]"
+                  src={slide.images.large}
+                  alt={slide.link}
+                  width={1490}
+                  height={340}
+                  priority
                 />
               </Link>
             ))}
