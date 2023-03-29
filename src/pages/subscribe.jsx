@@ -1,4 +1,5 @@
 import Check from "@/components/icons/Check";
+import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import Link from "next/link";
 
 const Subscribe = () => {
@@ -37,4 +38,4 @@ const Subscribe = () => {
   );
 };
 
-export default Subscribe;
+export default withPageAuthRequired(Subscribe);
