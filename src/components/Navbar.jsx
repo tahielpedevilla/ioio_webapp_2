@@ -245,7 +245,7 @@ const SearchBox = () => {
   return (
     <form className="md:max-w-xl xl:max-w-2xl w-full px-4 flex-1" onSubmit={handleOnSubmit}>
       <div className="relative flex items-center text-sm lg:text-base w-full h-[40px] lg:h-[50px] rounded-full border border-[#D9D9D9] focus-within:border-[#323BD9] bg-white overflow-hidden">
-        <div className="grid place-items-center h-full pr-4 pl-4 lg:pl-5 text-gray-300">
+        <div className="grid place-items-center h-full pl-4 lg:pl-5 text-gray-300">
           <Search />
         </div>
         <input
@@ -253,7 +253,7 @@ const SearchBox = () => {
           autoCapitalize="off"
           autoCorrect="off"
           autoComplete="off"
-          className="h-full w-full outline-none placeholder:text-[#666666] text-[#111111] pr-2"
+          className="h-full w-full outline-none focus:ring-0 border-none placeholder:text-[#666666] text-[#111111] pr-2"
           type="text"
           id="search"
           name="search"
