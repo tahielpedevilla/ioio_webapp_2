@@ -7,13 +7,11 @@ import Chevron from "./icons/Chevron";
 import { useCategoriesContext } from "@/context/categories";
 import { sliceCategory } from "@/utils/sliceCategory";
 import { IOIO_INFO } from "config";
-import { useUser } from "@auth0/nextjs-auth0/client";
 import AvatarFallback from "../../public/avatar-fallback.png";
 
-const MenuMobile = ({ downloadlink }) => {
+const MenuMobile = ({ user, downloadlink }) => {
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
-  const { user } = useUser();
 
   useEffect(() => {
     if (isOpen) {
@@ -52,7 +50,7 @@ const MenuMobile = ({ downloadlink }) => {
       {isOpen && (
         <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0 pb-[52px]">
           <ul>
-            {!user && (
+            {!user.uuid && (
               <div className="flex items-center gap-8 px-6 py-4 border-b border-b-[#EEEEEE]">
                 <Link
                   href="/api/auth/login"
@@ -68,7 +66,7 @@ const MenuMobile = ({ downloadlink }) => {
                 </Link>
               </div>
             )}
-            <AccordionComponent />
+            <AccordionComponent user={user} />
             <Link
               target={"_blank"}
               className="px-6 py-4 flex items-center font-bold leading-none"
@@ -90,27 +88,30 @@ const MenuMobile = ({ downloadlink }) => {
   );
 };
 
-const AccordionComponent = () => {
+const AccordionComponent = ({ user }) => {
   const { categories } = useCategoriesContext();
-  const { user } = useUser();
+
   return (
     <Accordion.Root className="w-full" type="single" collapsible>
-      {user && (
+      {user.uuid && (
         <AccordionItem value="user">
           <AccordionTrigger>
-            <button
-              className="inline-flex items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
+            <div
+              className="inline-flex items-center gap-2"
               aria-label="Customise options"
             >
               <Image
-                className="rounded-full"
-                src={user.picture || AvatarFallback}
+                className="rounded-full aspect-square object-cover"
+                src={user.image || AvatarFallback}
                 alt={"avatar " + user.name}
                 height={40}
                 width={40}
               />
-              <span>{user.name}</span>
-            </button>
+              <div className="flex flex-col text-base justify-start items-start outline-none ">
+                <span className="font-semibold text-[#111111] hover:text-[#333333] text-lg">{user.user.first_name + " " + user.user.last_name}</span>
+                {user.subscriptions[0] && <span className="text-[#7A37E6] text-xs font-normal">{"Suscripcion activa a " + user.subscriptions[0].name}</span>}
+              </div>
+            </div>
           </AccordionTrigger>
           <AccordionContent href="/my-profile">Mi perfil</AccordionContent>
           <AccordionContent href="/my-profile/edit">Editar perfil</AccordionContent>
