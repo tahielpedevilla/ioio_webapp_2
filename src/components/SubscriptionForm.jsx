@@ -6,14 +6,19 @@ import {
   useElements,
   useStripe
 } from "@stripe/react-stripe-js";
-import Link from "next/link";
+import { useRouter } from "next/router";
+import { useState } from "react";
 
 const PaymentForm = () => {
   const stripe = useStripe();
   const elements = useElements();
+  const router = useRouter();
+
+  const [loading, setLoading] = useState(false);
 
   const createSubscription = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const paymentMethod = await stripe.createPaymentMethod({
         type: "card",
@@ -30,15 +35,14 @@ const PaymentForm = () => {
           paymentMethod: paymentMethod.paymentMethod.id
         })
       });
-      if (!response.ok) return alert("Payment unsuccessful!");
+      if (!response.ok) return router.push("/checkout-subscription?payment=unsuccessful");
       const data = await response.json();
-      console.log(data);
       const confirm = await stripe.confirmCardPayment(data.clientSecret);
-      if (confirm.error) return alert("Payment unsuccessful!");
-      alert("Payment Successful! Subscription active.");
+      if (confirm.error) return router.push("/checkout-subscription?payment=unsuccessful");
+      router.push("/checkout-subscription?payment=active");
     } catch (err) {
       console.error(err);
-      alert("Payment failed! " + err.message);
+      router.push("/checkout-subscription?payment=unsuccessful");
     }
   };
 
@@ -59,30 +63,34 @@ const PaymentForm = () => {
   };
 
   return (
-    <form className="flex flex-col items-center justify-between w-min h-full">
+    <form className="flex flex-col items-start justify-start w-min h-full bg-white px-4 md:px-[128px] py-6 md:py-[40px] rounded-xl shadow-[0px_4px_8px_-4px_rgba(130,_130,_130,_0.5)]">
+      <span className="text-[#000000] text-lg md:text-2xl font-bold mb-6">Datos de tarjeta</span>
       <div className=" flex flex-col w-min">
-        <label className="font-normal text-sm">Número de tarjeta
+        <label className="font-normal text-sm text-[#666666]">Número de tarjeta
           <div className=" border rounded-md p-4 mt-1 bg-white">
             <CardNumberElement className="w-[250px]" options={options} />
           </div>
         </label>
         <div className="flex w-full justify-between mt-3 ">
-          <label className="font-normal text-sm">CVV
+          <label className="font-normal text-sm text-[#666666]">CVV
             <div className=" border rounded-md p-4 mt-1 bg-white">
               <CardCvcElement className="w-[100px]" options={options}/>
             </div>
           </label>
-          <label className="font-normal text-sm">Vencimiento
+          <label className="font-normal text-sm text-[#666666]">Vencimiento
             <div className=" border rounded-md p-4 mt-1 bg-white">
               <CardExpiryElement className="w-[100px]" options={options} />
             </div>
           </label>
         </div>
       </div>
-      <div className="flex justify-between w-full">
-        <Link href="/suscribe" className="font-semibold shrink-0 w-full md:w-min flex justify-center items-center text-base bg-[#EEEEEE] hover:bg-[#EEEEEE]  md:px-[35px] py-[9px] text-black rounded-full mt-[48px] md:mt-[35px]" >Atrás</Link>
-        <button className="font-semibold shrink-0 w-full md:w-min flex justify-center items-center text-base bg-[#323BD9] hover:bg-[#0D16B0]  md:px-[35px] py-[9px] text-white rounded-full mt-[48px] md:mt-[35px]" onClick={createSubscription}>Suscribirme</button>
-      </div>
+      <button
+        className={`${loading ? "disable" : ""} font-semibold shrink-0 w-full flex justify-center items-center text-base bg-[#323BD9] hover:bg-[#0D16B0]  md:px-[35px] py-[9px] text-white rounded-full mt-[32px]`}
+        onClick={createSubscription}
+        disabled={loading}
+      >
+        {loading ? "Cargando" : "Suscribirme"}
+      </button>
     </form>
   );
 };
