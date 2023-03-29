@@ -21,9 +21,10 @@ const EditProfile = () => {
       <>
         <main className="bg-[#FBFBFB] py-16">
           <div className="xl:container px-6 mx-auto">
-            <div className="flex flex-row items-center gap-6">
-              <button className="bg-[#EEEEEE] p-7 rounded-full text-[#666666]">
+            <div className="flex flex-row items-center gap-3 lg:gap-6">
+              <button className="bg-[#EEEEEE] p-4 lg:p-7 rounded-full text-[#666666]">
                 <svg
+                  className="w-[18px] h-[18px] lg:w-[36px] lg:h-[36px]"
                   width="38"
                   height="40"
                   viewBox="0 0 38 40"
@@ -36,12 +37,12 @@ const EditProfile = () => {
                   />
                 </svg>
               </button>
-              <span className="text-3xl font-bold">¡Hola!</span>
+              <span className="text-2xl lg:text-3xl font-bold">¡Hola!</span>
             </div>
             <form className="flex flex-col mt-8">
               <div className="flex items-center flex-row gap-3 text-black">
                 <UserIcon />
-                <span className="text-2xl font-bold">Información personal</span>
+                <span className="text-lg lg:text-2xl font-bold">Información personal</span>
                 <Interrogation />
               </div>
               <div className="flex flex-col gap-3 mt-6">
@@ -159,7 +160,7 @@ const EditProfile = () => {
               <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
                 <div className="flex items-center gap-2 text-black">
                   <Smartphone />
-                  <span className="text-2xl font-bold">Información de seguridad</span>
+                  <span className="text-lg lg:text-2xl font-bold">Información de seguridad</span>
                 </div>
                 <span className="mt-5 text-black">Texto de prueba</span>
                 <div className="bg-[#FFFCE0] flex mt-4 flex-row items-center justify-between w-full gap-3 text-[#B52217] p-3 rounded-lg">
@@ -206,7 +207,7 @@ const EditProfile = () => {
               <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
                 <div className="flex items-center gap-2">
                   <IdDocument />
-                  <span className="text-black text-2xl font-bold">Documentos de identidad</span>
+                  <span className="text-black text-lg lg:text-2xl font-bold">Documentos de identidad</span>
                 </div>
                 <span className="mt-5 text-black">Texto de prueba</span>
                 <div className="flex items-center mt-2 gap-5">
@@ -220,7 +221,7 @@ const EditProfile = () => {
               <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
                 <div className="flex items-center gap-2 text-black">
                   <Cash />
-                  <span className="text-2xl font-bold">Información de pago</span>
+                  <span className="text-lg lg:text-2xl font-bold">Información de pago</span>
                 </div>
                 <span className="mt-5 text-black">Texto de prueba</span>
                 <div className="flex items-center mt-2 gap-5">
@@ -234,7 +235,7 @@ const EditProfile = () => {
               <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
                 <div className="flex items-center gap-2 text-black">
                   <Fingerprint />
-                  <span className="text-2xl font-bold">Firma electrónica</span>
+                  <span className="text-lg lg:text-2xl font-bold">Firma electrónica</span>
                 </div>
                 <span className="mt-5 text-black">Texto de prueba</span>
                 <div className="flex items-center mt-2 gap-5">
