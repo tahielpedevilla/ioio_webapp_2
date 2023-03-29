@@ -63,7 +63,7 @@ const MyProfile = () => {
                 {userData.location && (
                   <span className="text-[#000000] text-sm lg:mt-1">{userData.location}</span>
                 )}
-                <Link href="#" className="font-semibold text-[#323BD9] hover:text-[#0D16B0] lg:mt-1">
+                <Link href="/my-profile/edit" className="font-semibold text-[#323BD9] hover:text-[#0D16B0] lg:mt-1">
                   Editar perfil
                 </Link>
               </div>
