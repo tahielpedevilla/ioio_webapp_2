@@ -11,7 +11,7 @@ const nextConfig = {
         protocol: "https",
         hostname: "storage.googleapis.com",
         port: "",
-        pathname: "/public.ioio.mx/256x256/**"
+        pathname: "/public.ioio.mx/**"
       },
       {
         protocol: "https",
@@ -28,6 +28,12 @@ const nextConfig = {
         hostname: "lh3.googleusercontent.com",
         port: "",
         pathname: "/a/**"
+      },
+      {
+        protocol: "https",
+        hostname: "s.gravatar.com",
+        port: "",
+        pathname: "/avatar/**"
       }]
   }
 };

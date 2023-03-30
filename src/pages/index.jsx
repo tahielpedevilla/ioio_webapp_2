@@ -1,6 +1,5 @@
-import { getHomeData } from "@/services/homeData";
-
 import Head from "next/head";
+import { getHomeData } from "@/services/homeData";
 import BannerCarousel from "@/components/BannerCarousel";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductCarousel from "@/components/ProductCarousel";
