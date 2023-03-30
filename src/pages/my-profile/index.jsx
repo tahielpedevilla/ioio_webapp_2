@@ -11,6 +11,9 @@ import ListCard from "@/components/ListCard";
 import ReviewCard from "@/components/ReviewCard";
 import AvatarFallback from "../../../public/avatar-fallback.png";
 import Modal from "@/components/Modal";
+import EmptyList from "@/components/icons/EmptyList";
+import { EmptyItems } from "@/components/icons/EmptyItems";
+import EmptyReviews from "@/components/icons/EmptyReviews";
 
 const MyProfile = () => {
   const [reviews, setReviews] = useState([]);
@@ -165,14 +168,19 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
         </form>
       </Modal>}
       <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6 px-1">
-        {baskets.map((basket, index) => (
-          <ListCard
-            key={index}
-            name={basket.name}
-            items={basket?.items.length}
-            kind={basket.kind}
-            image={basket.image} />
-        ))}
+        {baskets.length !== 0
+          ? baskets.map((basket, index) => (
+            <ListCard
+              key={index}
+              name={basket.name}
+              items={basket?.items.length}
+              kind={basket.kind}
+              image={basket.image} />
+          ))
+          : <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] mx-1 ">
+            <EmptyList/>
+            <span className="text-black font-normal text-lg mt-5">Aún no tienes listas</span>
+          </div>}
       </div>
     </div>
   );
@@ -182,7 +190,7 @@ const MyItems = ({ items, suscribed }) => {
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Mis Items</h2>
-      {suscribed.length === 0
+      {suscribed.length !== 0
         ? (
           <div className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
             <Image src="/isotipo.svg" width={55} height={41} />
@@ -203,7 +211,10 @@ const MyItems = ({ items, suscribed }) => {
                   items.map((_, index) => <ItemCard key={index} title="product" href="#" price="250" />)
                 )
                 : (
-                  <span>No hay items</span>
+                  <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] m-1 ">
+                    <EmptyItems/>
+                    <span className="text-black font-normal text-lg mt-5">Aún no tienes items</span>
+                  </div>
                 )}
             </div>
           </div>
@@ -225,7 +236,10 @@ const Reviews = ({ reviews }) => {
           </div>
         )
         : (
-          <span>No hay calificaciones</span>
+          <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] mx-1 ">
+            <EmptyReviews/>
+            <span className="text-black font-normal text-lg mt-5">Aún no tienes comentarios</span>
+          </div>
         )}
     </div>
   );

@@ -11,6 +11,7 @@ import ModalMap from "@/components/ModalMap";
 import { currencyToSpanish } from "@/utils/transformPrice";
 import { URLToCategory } from "@/utils/transformCategoryURL";
 import CategorySelect from "@/components/CategorySelect";
+import EmptyResults from "@/components/icons/EmptyResults";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -98,6 +99,8 @@ const Search = ({ categories }) => {
     });
   }, [q, pageNumber, locationToSearch, categoryFilter]);
 
+  if (!results) return;
+
   return (
     <main className="bg-[#FBFBFB] pb-16">
       <div className="xl:container mx-auto px-6 pt-8">
@@ -124,18 +127,25 @@ const Search = ({ categories }) => {
             </div>
             <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
           </div>
-          <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
-            {results.hits?.map((hit) => (
-              <ItemCard
-                href="#"
-                title={hit.name}
-                image={hit.indexable_thumb}
-                key={hit.id}
-                price={currencyToSpanish(hit.full_price)}
-                seller={hit.brand}
-              />
-            ))}
-          </div>
+          {results.hits.length !== 0
+            ? <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
+              {results.hits.map((hit) => (
+                <ItemCard
+                  href="#"
+                  title={hit.name}
+                  image={hit.indexable_thumb}
+                  key={hit.id}
+                  price={currencyToSpanish(hit.full_price)}
+                  seller={hit.brand}
+                />
+              ))}
+            </div>
+            : <div className="w-full flex flex-col justify-center items-center px-6 py-6 md:py-20">
+              <EmptyResults/>
+              <span className="text-center text-lg mt-8">No hay coincidencias con tu búsqueda,<br/>
+                <b>prueba con otra palabra</b></span>
+            </div>
+          }
         </div>
         {results.nbPages > 1 && (
           <Paginator
