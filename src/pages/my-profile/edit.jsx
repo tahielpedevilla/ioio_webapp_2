@@ -13,7 +13,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocationContext } from "@/context/location";
 import { GOOGLE_API_KEY } from "config";
-import firebase from "firebase.config";
 import CheckToast from "@/components/icons/CheckToast";
 
 const EditProfile = () => {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { APP_STORE_LINK, HUAWEI_STORE_LINK, PLAY_STORE_LINK } from "config";
-import { isIOS, isHuawei } from "react-device-detect";
+import { APP_STORE_LINK, PLAY_STORE_LINK } from "config";
+import { isIOS, isMacOs } from "react-device-detect";
 
 const DownloadApp = () => {
   const [showComponent, setShowComponent] = useState(true);
@@ -17,7 +17,7 @@ const DownloadApp = () => {
     localStorage.setItem("download-app-clicked", true);
   };
 
-  const DOWNLOAD_LINK = isIOS ? APP_STORE_LINK : isHuawei ? HUAWEI_STORE_LINK : PLAY_STORE_LINK;
+  const DOWNLOAD_LINK = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
 
   return (
     <>
