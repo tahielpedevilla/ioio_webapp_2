@@ -31,7 +31,11 @@ const Search = ({ categories }) => {
   const { location, requestLocation } = useLocationContext();
   const { q, page, category } = router.query;
 
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState({
+    hits: [],
+    page: 0,
+    nbPages: 0
+  });
   const [locationToSearch, setLocationToSearch] = useState({ position: undefined });
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
@@ -99,7 +103,7 @@ const Search = ({ categories }) => {
     });
   }, [q, pageNumber, locationToSearch, categoryFilter]);
 
-  if (!results) return;
+  if (!results.hits) return;
 
   return (
     <main className="bg-[#FBFBFB] pb-16">
