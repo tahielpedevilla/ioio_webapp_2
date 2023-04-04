@@ -12,6 +12,7 @@ import { currencyToSpanish } from "@/utils/transformPrice";
 import { URLToCategory } from "@/utils/transformCategoryURL";
 import CategorySelect from "@/components/CategorySelect";
 import EmptyResults from "@/components/icons/EmptyResults";
+import Head from "next/head";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -102,60 +103,67 @@ const Search = ({ categories }) => {
   if (!results) return;
 
   return (
-    <main className="bg-[#FBFBFB] pb-16">
-      <div className="xl:container mx-auto px-6 pt-8">
-        <div className="flex flex-col">
-          <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
-            <div className="flex flex-row items-center gap-2 md:gap-4">
-              <ButtonFilter
-                text="Cerca de mí"
-                selected={isSelectedNearMeFilter}
-                onClick={selectNearMeFilter}
-              />
-              <ButtonFilter
-                text="Por ubicación"
-                selected={isSelectedLocationFilter}
-                onClick={selectLocationFilter}
-              />
-              {isOpenModal && (
-                <ModalMap
-                  location={location}
-                  selectLocation={selectLocation}
-                  toggleModal={toggleModal}
-                />
-              )}
+    <>
+      <Head>
+        <title>Busqueda | ioio</title>
+      </Head>
+      <>
+        <main className="bg-[#FBFBFB] pb-16">
+          <div className="xl:container mx-auto px-6 pt-8">
+            <div className="flex flex-col">
+              <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
+                <div className="flex flex-row items-center gap-2 md:gap-4">
+                  <ButtonFilter
+                    text="Cerca de mí"
+                    selected={isSelectedNearMeFilter}
+                    onClick={selectNearMeFilter}
+                  />
+                  <ButtonFilter
+                    text="Por ubicación"
+                    selected={isSelectedLocationFilter}
+                    onClick={selectLocationFilter}
+                  />
+                  {isOpenModal && (
+                    <ModalMap
+                      location={location}
+                      selectLocation={selectLocation}
+                      toggleModal={toggleModal}
+                    />
+                  )}
+                </div>
+                <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
+              </div>
+              {results.hits.length !== 0
+                ? <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
+                  {results.hits.map((hit) => (
+                    <ItemCard
+                      href="#"
+                      title={hit.name}
+                      image={hit.indexable_thumb}
+                      key={hit.id}
+                      price={currencyToSpanish(hit.full_price)}
+                      seller={hit.brand}
+                    />
+                  ))}
+                </div>
+                : <div className="w-full flex flex-col justify-center items-center px-6 py-6 md:py-20">
+                  <EmptyResults/>
+                  <span className="text-center text-lg mt-8">No hay coincidencias con tu búsqueda,<br/>
+                    <b>prueba con otra palabra</b></span>
+                </div>
+              }
             </div>
-            <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
+            {results.nbPages > 1 && (
+              <Paginator
+                currentPage={results.page + 1}
+                totalPages={results.nbPages}
+                onChangePage={onChangePage}
+              />
+            )}
           </div>
-          {results.hits.length !== 0
-            ? <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
-              {results.hits.map((hit) => (
-                <ItemCard
-                  href="#"
-                  title={hit.name}
-                  image={hit.indexable_thumb}
-                  key={hit.id}
-                  price={currencyToSpanish(hit.full_price)}
-                  seller={hit.brand}
-                />
-              ))}
-            </div>
-            : <div className="w-full flex flex-col justify-center items-center px-6 py-6 md:py-20">
-              <EmptyResults/>
-              <span className="text-center text-lg mt-8">No hay coincidencias con tu búsqueda,<br/>
-                <b>prueba con otra palabra</b></span>
-            </div>
-          }
-        </div>
-        {results.nbPages > 1 && (
-          <Paginator
-            currentPage={results.page + 1}
-            totalPages={results.nbPages}
-            onChangePage={onChangePage}
-          />
-        )}
-      </div>
-    </main>
+        </main>
+      </>
+    </>
   );
 };
 
