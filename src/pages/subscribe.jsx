@@ -64,7 +64,7 @@ const Subscribe = () => {
           </li>
         </ul>
         <Link
-          href="#"
+          href="/checkout-subscription"
           className="font-semibold shrink-0 w-full md:w-fit flex justify-center items-center text-base bg-[#323BD9] hover:bg-[#0D16B0]  md:px-[150px] py-[9px] text-white rounded-full mt-[48px] md:mt-[35px]"
         >
         Suscribirme
