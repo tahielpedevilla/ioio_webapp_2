@@ -1,18 +1,16 @@
-import firebase from "firebase/app";
-import "firebase/auth";
+/* eslint-disable camelcase */
+import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 
-// const firebaseConfig = {
-//   apiKey: "YOUR_API_KEY",
-//   authDomain: "YOUR_AUTH_DOMAIN",
-//   projectId: "YOUR_PROJECT_ID",
-//   storageBucket: "YOUR_STORAGE_BUCKET",
-//   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-//   appId: "YOUR_APP_ID",
-//   measurementId: "YOUR_MEASUREMENT_ID"
-// };
+const firebaseConfig = {
+  apiKey: "AIzaSyCfRYJyf1s-J_HTsjhiyT5I63KLlj5KbVg",
+  authDomain: "ioio-app.firebaseapp.com",
+  projectId: "ioio-app",
+  storageBucket: "ioio-app.appspot.com",
+  messagingSenderId: "661891254216",
+  appId: "1:661891254216:web:35e1cf62552533d680a2fd"
+};
 
-// if (!firebase.apps.length) {
-//   firebase.initializeApp(firebaseConfig);
-// }
+const app = initializeApp(firebaseConfig, "verify-phone");
 
-export default firebase;
+export const auth = getAuth(app);
