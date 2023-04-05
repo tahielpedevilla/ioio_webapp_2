@@ -190,14 +190,14 @@ const MyItems = ({ items, suscribed }) => {
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Mis Items</h2>
-      {suscribed.length !== 0
+      {suscribed.length === 0
         ? (
-          <div className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
+          <Link href="/subscribe" className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
             <Image src="/isotipo.svg" width={55} height={41} />
             <span className="leading-[21px] ml-6 font-semibold text-[#666666] text-lg">
               <b>¡Suscríbete</b> ahora y comienza a publicar!
             </span>
-          </div>
+          </Link>
         )
         : (
           <div className="flex flex-col">
