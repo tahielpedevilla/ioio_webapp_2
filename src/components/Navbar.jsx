@@ -59,7 +59,7 @@ const Navbar = () => {
                         height={40}
                         width={40}
                       />
-                      <span>{userData.user.first_name + " " + userData.user.last_name}</span>
+                      <span>{userData.user.first_name}</span>
                       <Chevron />
                     </button>
                   </DropdownMenu.Trigger>

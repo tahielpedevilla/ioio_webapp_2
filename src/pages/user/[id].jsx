@@ -11,6 +11,8 @@ import { getUserItems, getUserReviews } from "@/services/myProfile";
 import ItemCard from "@/components/ItemCard";
 import { currencyToSpanish } from "@/utils/transformPrice";
 import RateStar from "@/components/icons/RateStar";
+import { EmptyItems } from "@/components/icons/EmptyItems";
+import EmptyReviews from "@/components/icons/EmptyReviews";
 
 const User = ({ userData, userDocuments, reviews, publicItems }) => {
   const stars = [1, 2, 3, 4, 5];
@@ -109,7 +111,10 @@ const Items = ({ items, userName }) => {
               />
             );
           })
-          : <span>No hay items</span>}
+          : <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] m-1 ">
+            <EmptyItems/>
+            <span className="text-black font-normal text-lg mt-5">Aún no tienes items</span>
+          </div>}
       </div>
     </div>
   );
@@ -128,7 +133,10 @@ const Reviews = ({ reviews }) => {
           </div>
         )
         : (
-          <span>No hay calificaciones</span>
+          <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] mx-1 ">
+            <EmptyReviews/>
+            <span className="text-black font-normal text-lg mt-5">Aún no tienes comentarios</span>
+          </div>
         )}
     </div>
   );
