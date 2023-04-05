@@ -46,7 +46,7 @@ const Search = ({ categories }) => {
 
   useEffect(() => {
     if (page) setPageNumber(Number(page));
-  }, []);
+  }, [page]);
 
   const toggleModal = () => setIsOpenModal(!isOpenModal);
 
@@ -102,7 +102,7 @@ const Search = ({ categories }) => {
         nbPages: result.nbPages
       });
     });
-  }, [q, pageNumber, locationToSearch, categoryFilter]);
+  }, [q, pageNumber, locationToSearch, categoryFilter, category]);
 
   if (!results.hits) return;
 
