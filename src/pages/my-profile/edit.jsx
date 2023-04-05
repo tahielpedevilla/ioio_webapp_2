@@ -1,10 +1,8 @@
 /* eslint-disable camelcase */
-import Attention from "@/components/icons/Attention";
 import Cash from "@/components/icons/Cash";
 import IdDocument from "@/components/icons/IdDocument";
-import Smartphone from "@/components/icons/Smartphone";
 import UserIcon from "@/components/icons/UserIcon";
-import { getUserData, updatePersonsData, updateProfileData, updateUserPhone } from "@/services/myProfile";
+import { getUserData, updatePersonsData, updateProfileData } from "@/services/myProfile";
 import { useUser, withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import { Autocomplete } from "@react-google-maps/api";
 import Head from "next/head";
@@ -13,7 +11,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocationContext } from "@/context/location";
 import { GOOGLE_API_KEY } from "config";
-import CheckToast from "@/components/icons/CheckToast";
+import SecurityInformationForm from "@/components/SecurityInformationForm";
 
 const EditProfile = () => {
   const [userData, setUserData] = useState();
@@ -346,96 +344,6 @@ const LocationSelect = ({ handleLocationSelect, selectedLocation }) => {
           {address}
         </button>
       ))}
-    </div>
-  );
-};
-
-const SecurityInformationForm = ({ userData, accessToken }) => {
-  const [verificationId, setVerificationId] = useState("");
-  const [phone, setPhone] = useState(userData.phone);
-
-  const handleOnSubmit = (e) => {
-    e.preventDefault();
-    // const phoneProvider = new firebase.auth.PhoneAuthProvider();
-    // phoneProvider.verifyPhoneNumber(phone, 60)
-    //   .then((verificationId) => {
-    //     setVerificationId(verificationId);
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //   });
-    setVerificationId("1234");
-  };
-
-  const handleOnVerificationCodeSubmit = (e) => {
-    e.preventDefault();
-    // const credential = firebase.auth.PhoneAuthProvider.credential(
-    //   verificationId,
-    //   e.target.verificationCode.value
-    // );
-
-    // firebase.auth().signInWithCredential(credential)
-    //   .then((result) => {
-    //     setVerificationId("");
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //   });
-    updateUserPhone({
-      body: { phone },
-      accessToken,
-      userId: userData.id
-    }).then((res) => { console.log(res); setVerificationId(""); });
-  };
-
-  const onChange = (e) => setPhone(e.target.value);
-
-  return (
-    <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
-      <div className="flex items-center gap-2 text-black">
-        <Smartphone />
-        <span className="text-lg lg:text-2xl font-bold">Información de seguridad</span>
-      </div>
-      <span className="mt-5 text-black">Esta informacion es necesaria para hacer transacciones entre usuarios y sera disponible sólo para la persona con la que hagas la tranasacción</span>
-      {userData.phone !== phone && !verificationId && <div className="bg-[#FFFCE0] flex mt-4 flex-row items-center justify-between w-full gap-3 text-[#B52217] p-3 rounded-lg">
-        <div className="flex items-center gap-3">
-          <Attention />
-          <span>Recueda verificar tu número de celular</span>
-        </div>
-      </div>}
-      {userData.phone === phone && userData.phonever && !verificationId &&
-      <div className="bg-[#DDF9ED] flex mt-4 flex-row items-center justify-between w-full gap-3 text-[#006B4F] p-3 rounded-lg">
-        <div className="flex items-center gap-3">
-          <CheckToast />
-          <span>Número de celular verificado</span>
-        </div>
-      </div>}
-      {!verificationId && <form className="mt-4" onSubmit={handleOnSubmit}>
-        <label htmlFor="phone" className="block text-sm leading-relaxed text-[#666666]">
-                    Número de teléfono móvil
-        </label>
-        <input
-          type="text"
-          id="phone"
-          className="rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB]"
-          placeholder="11 1111 1111"
-          onChange={onChange}
-          value={phone}
-        />
-        {userData.phone !== phone && <button className="text-sm text-[#323BD9] mt-4">Enviar codigo</button>}
-      </form>}
-      {verificationId && <form className="mt-4" onSubmit={handleOnVerificationCodeSubmit}>
-        <label htmlFor="phone" className="block text-sm leading-relaxed text-[#666666]">
-                    Ingresa el codigo que te enviamos al numero {phone}
-        </label>
-        <input
-          type="text"
-          id="verificationCode"
-          className="rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB]"
-          placeholder="xxxx"
-        />
-        <button className="text-sm text-[#323BD9] mt-4">Comprobar codigo</button>
-      </form>}
     </div>
   );
 };

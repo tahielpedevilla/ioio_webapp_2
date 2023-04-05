@@ -23,7 +23,7 @@ const Navbar = () => {
 
   useEffect(() => {
     if (user) getUserData().then((response) => { setUserData(response.userData); });
-  }, []);
+  }, [user]);
 
   const downloadlink = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
 
