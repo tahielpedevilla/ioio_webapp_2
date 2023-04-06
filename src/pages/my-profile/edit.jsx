@@ -104,19 +104,20 @@ const EditProfile = () => {
                       height={92}
                       className="object-cover"
                     />
-                    : <div className="p-4 lg:p-7 text-[#666666]"><svg
-                      className="w-[18px] h-[18px] lg:w-[36px] lg:h-[36px]"
-                      width="38"
-                      height="40"
-                      viewBox="0 0 38 40"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M20.6067 0.71875H17.3924C17.1067 0.71875 16.9639 0.861607 16.9639 1.14732V17.9687H1.00084C0.715123 17.9687 0.572266 18.1116 0.572266 18.3973V21.6116C0.572266 21.8973 0.715123 22.0402 1.00084 22.0402H16.9639V38.8616C16.9639 39.1473 17.1067 39.2902 17.3924 39.2902H20.6067C20.8924 39.2902 21.0353 39.1473 21.0353 38.8616V22.0402H37.0008C37.2866 22.0402 37.4294 21.8973 37.4294 21.6116V18.3973C37.4294 18.1116 37.2866 17.9687 37.0008 17.9687H21.0353V1.14732C21.0353 0.861607 20.8924 0.71875 20.6067 0.71875Z"
-                        fill="currentColor"
-                      />
-                    </svg>
+                    : <div className="p-4 lg:p-7 text-[#666666]">
+                      <svg
+                        className="w-[18px] h-[18px] lg:w-[36px] lg:h-[36px]"
+                        width="38"
+                        height="40"
+                        viewBox="0 0 38 40"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M20.6067 0.71875H17.3924C17.1067 0.71875 16.9639 0.861607 16.9639 1.14732V17.9687H1.00084C0.715123 17.9687 0.572266 18.1116 0.572266 18.3973V21.6116C0.572266 21.8973 0.715123 22.0402 1.00084 22.0402H16.9639V38.8616C16.9639 39.1473 17.1067 39.2902 17.3924 39.2902H20.6067C20.8924 39.2902 21.0353 39.1473 21.0353 38.8616V22.0402H37.0008C37.2866 22.0402 37.4294 21.8973 37.4294 21.6116V18.3973C37.4294 18.1116 37.2866 17.9687 37.0008 17.9687H21.0353V1.14732C21.0353 0.861607 20.8924 0.71875 20.6067 0.71875Z"
+                          fill="currentColor"
+                        />
+                      </svg>
                     </div>}
                 </label>
                 <span className="text-2xl lg:text-3xl font-bold">
@@ -230,7 +231,10 @@ const EditProfile = () => {
                     >
                     Selecciona tu ubicación
                     </label>
-                    <LocationSelect handleLocationSelect={handleLocationSelect} selectedLocation={selectedLocation} />
+                    <LocationSelect
+                      handleLocationSelect={handleLocationSelect}
+                      selectedLocation={selectedLocation}
+                    />
                   </div>
                   <div className="lg:w-1/3">
                     <label
@@ -239,14 +243,17 @@ const EditProfile = () => {
                     >
                     O busca una localidad
                     </label>
-                    <Autocomplete options={{ componentRestrictions: { country: "mx" } }}>
+                    <Autocomplete
+                      options={{ componentRestrictions: { country: "mx" } }}
+                      onSelect={(value) => setSelectedLocation(value)}
+                    >
                       <input
                         type="text"
                         id="location"
                         className="rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB]"
                         placeholder="Selecciona una localidad"
                         defaultValue={userData.location}
-                        onChange={(e) => { setSelectedLocation(e.value); }}
+                        onChange={(e) => setSelectedLocation(e.value)}
                         value={selectedLocation}
                       />
                     </Autocomplete>
