@@ -8,6 +8,7 @@ import { useCategoriesContext } from "@/context/categories";
 import { sliceCategory } from "@/utils/sliceCategory";
 import { IOIO_INFO } from "config";
 import AvatarFallback from "../../public/avatar-fallback.png";
+import { categoryToURL } from "@/utils/transformCategoryURL";
 
 const MenuMobile = ({ user, downloadlink }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -66,7 +67,7 @@ const MenuMobile = ({ user, downloadlink }) => {
                 </Link>
               </div>
             )}
-            <AccordionComponent user={user} />
+            <AccordionComponent user={user} toggleMenu={toggleMenu} />
             <Link
               target={"_blank"}
               className="px-6 py-4 flex items-center font-bold leading-none"
@@ -88,7 +89,7 @@ const MenuMobile = ({ user, downloadlink }) => {
   );
 };
 
-const AccordionComponent = ({ user }) => {
+const AccordionComponent = ({ user, toggleMenu }) => {
   const { categories } = useCategoriesContext();
 
   return (
@@ -113,9 +114,9 @@ const AccordionComponent = ({ user }) => {
               </div>
             </div>
           </AccordionTrigger>
-          <AccordionContent href="/my-profile">Mi perfil</AccordionContent>
-          <AccordionContent href="/my-profile/edit">Editar perfil</AccordionContent>
-          <AccordionContent href="/api/auth/logout">Cerrar sesión</AccordionContent>
+          <AccordionContent onClick={toggleMenu} href="/my-profile">Mi perfil</AccordionContent>
+          <AccordionContent onClick={toggleMenu} href="/my-profile/edit">Editar perfil</AccordionContent>
+          <AccordionContent onClick={toggleMenu} href="/api/auth/logout">Cerrar sesión</AccordionContent>
         </AccordionItem>
       )}
 
@@ -125,8 +126,9 @@ const AccordionComponent = ({ user }) => {
           categories.map((category, index) => {
             const subCategory = sliceCategory(category.indexable_filter);
             if (subCategory[0] === "Items" && subCategory[1]) {
+              const url = categoryToURL(category.indexable_filter);
               return (
-                <AccordionContent key={index} href="#">
+                <AccordionContent key={index} onClick={toggleMenu} href={`/search?category=${url}`} >
                   {category.translations.name}
                 </AccordionContent>
               );
@@ -141,8 +143,9 @@ const AccordionComponent = ({ user }) => {
           categories.map((category, index) => {
             const subCategory = sliceCategory(category.indexable_filter);
             if (subCategory[0] === "Services and Talents" && subCategory[1]) {
+              const url = categoryToURL(category.indexable_filter);
               return (
-                <AccordionContent key={index} href="#">
+                <AccordionContent key={index} onClick={toggleMenu} href={`/search?category=${url}`}>
                   {category.translations.name}
                 </AccordionContent>
               );
@@ -157,8 +160,9 @@ const AccordionComponent = ({ user }) => {
           categories.map((category, index) => {
             const subCategory = sliceCategory(category.indexable_filter);
             if (subCategory[0] === "Real Estate" && subCategory[1]) {
+              const url = categoryToURL(category.indexable_filter);
               return (
-                <AccordionContent key={index} href="#">
+                <AccordionContent key={index} onClick={toggleMenu} href={`/search?category=${url}`}>
                   {category.translations.name}
                 </AccordionContent>
               );

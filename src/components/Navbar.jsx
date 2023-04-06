@@ -16,6 +16,7 @@ import Isotipo from "../../public/isotipo.svg";
 import Logo from "../../public/logo.svg";
 import { getUserData } from "@/services/myProfile";
 import { useUser } from "@auth0/nextjs-auth0/client";
+import { categoryToURL } from "@/utils/transformCategoryURL";
 
 const Navbar = () => {
   const [userData, setUserData] = useState({});
@@ -23,7 +24,7 @@ const Navbar = () => {
 
   useEffect(() => {
     if (user) getUserData().then((response) => { setUserData(response.userData); });
-  }, []);
+  }, [user]);
 
   const downloadlink = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
 
@@ -92,15 +93,15 @@ const Navbar = () => {
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_INFO} className="py-4 px-5 w-full h-full" >Acerca de IOIO</Link>
+                        <Link target="_blank" href={IOIO_INFO} className="py-4 px-5 w-full h-full" >Acerca de IOIO</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_TERMS} className="py-4 px-5 w-full h-full" >Términos y condiciones</Link>
+                        <Link target="_blank" href={IOIO_TERMS} className="py-4 px-5 w-full h-full" >Términos y condiciones</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href={IOIO_SUPPORT} className="py-4 px-5 w-full h-full" >Ayuda</Link>
+                        <Link target="_blank" href={IOIO_SUPPORT} className="py-4 px-5 w-full h-full" >Ayuda</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
@@ -117,9 +118,9 @@ const Navbar = () => {
       <nav className="bg-white hidden lg:block">
         <div className="xl:container mx-auto px-6">
           <ul className="h-[42px] flex items-center justify-center gap-14">
-            <Link href="#" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Artículos</Link>
-            <Link href="#" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Servicios</Link>
-            <Link href="#" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Bienes Raíces</Link>
+            <Link href="/search?category=items" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Artículos</Link>
+            <Link href="/search?category=services%20and%20talents" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Servicios</Link>
+            <Link href="/search?category=real%20estate" className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Bienes Raíces</Link>
             <Dropdown />
             <Link href={IOIO_SUPPORT} target={"_blank"} className="text-[#666666] hover:text-[#333333] font-semibold text-sm">Ayuda</Link>
             <Link href={downloadlink} target={"_blank"} className="text-[#323BD9] hover:text-[#0D16B0] font-semibold text-sm">Descargar la app</Link>
@@ -163,8 +164,9 @@ const Dropdown = () => {
                 {categories && categories.map((category, index) => {
                   const subCategory = sliceCategory(category.indexable_filter);
                   if (subCategory[0] === "Items" && subCategory[1]) {
+                    const url = categoryToURL(category.indexable_filter);
                     return (<DropdownMenu.Item key={index} className="text-sm leading-none text-[#2D2D2D] flex items-center h-[46px] px-[5px] bg-[#F1F1F1] relative pl-[25px] select-none outline-none data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#323BD9]">
-                      <Link className="flex items-center w-full h-full" href="#">{category.translations.name}</Link>
+                      <Link className="flex items-center w-full h-full" href={`/search?category=${url}`}>{category.translations.name}</Link>
                     </DropdownMenu.Item>);
                   }
                   return null;
@@ -186,8 +188,9 @@ const Dropdown = () => {
                 {categories && categories.map((category, index) => {
                   const subCategory = sliceCategory(category.indexable_filter);
                   if (subCategory[0] === "Services and Talents" && subCategory[1]) {
+                    const url = categoryToURL(category.indexable_filter);
                     return (<DropdownMenu.Item key={index} className="text-sm leading-none text-[#2D2D2D] flex items-center h-[46px] px-[5px] bg-[#F1F1F1] relative pl-[25px] select-none outline-none data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#323BD9]">
-                      <Link className="flex items-center w-full h-full" href="#">{category.translations.name}</Link>
+                      <Link className="flex items-center w-full h-full" href={`/search?category=${url}`}>{category.translations.name}</Link>
                     </DropdownMenu.Item>);
                   }
                   return null;
@@ -209,8 +212,9 @@ const Dropdown = () => {
                 {categories && categories.map((category, index) => {
                   const subCategory = sliceCategory(category.indexable_filter);
                   if (subCategory[0] === "Real Estate" && subCategory[1]) {
+                    const url = categoryToURL(category.indexable_filter);
                     return (<DropdownMenu.Item key={index} className="text-sm leading-none text-[#2D2D2D] flex items-center h-[46px] px-[5px] bg-[#F1F1F1] relative pl-[25px] select-none outline-none data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#323BD9]">
-                      <Link className="flex items-center w-full h-full" href="#">{category.translations.name}</Link>
+                      <Link className="flex items-center w-full h-full" href={`/search?category=${url}`} >{category.translations.name}</Link>
                     </DropdownMenu.Item>);
                   }
                   return null;

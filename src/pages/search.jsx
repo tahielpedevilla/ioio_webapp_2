@@ -32,7 +32,11 @@ const Search = ({ categories }) => {
   const { location, requestLocation } = useLocationContext();
   const { q, page, category } = router.query;
 
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState({
+    hits: [],
+    page: 0,
+    nbPages: 0
+  });
   const [locationToSearch, setLocationToSearch] = useState({ position: undefined });
   const [isSelectedNearMeFilter, setIsSelectedNearMeFilter] = useState(false);
   const [isSelectedLocationFilter, setIsSelectedLocationFilter] = useState(false);
@@ -42,7 +46,7 @@ const Search = ({ categories }) => {
 
   useEffect(() => {
     if (page) setPageNumber(Number(page));
-  }, []);
+  }, [page]);
 
   const toggleModal = () => setIsOpenModal(!isOpenModal);
 
@@ -98,9 +102,9 @@ const Search = ({ categories }) => {
         nbPages: result.nbPages
       });
     });
-  }, [q, pageNumber, locationToSearch, categoryFilter]);
+  }, [q, pageNumber, locationToSearch, categoryFilter, category]);
 
-  if (!results) return;
+  if (!results.hits) return;
 
   return (
     <>
