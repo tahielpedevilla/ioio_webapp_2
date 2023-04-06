@@ -19,7 +19,7 @@ const CheckoutSubscription = () => {
         <title>Suscripcion | ioio</title>
       </Head>
       <>
-        <main className="xl:container mx-auto px-6 w-full flex items-center justify-center py-12">
+        <main className="xl:container mx-auto px-6 w-full flex items-center justify-center py-12 bg-[#FBFBFB]">
           {!payment && (
             <Elements stripe={stripePromise}>
               <PaymentForm />

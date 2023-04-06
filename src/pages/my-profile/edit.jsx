@@ -52,7 +52,7 @@ const EditProfile = () => {
                 </div>
               </div>
 
-              <PaymentInformationForm userData={userData}/>
+              <PaymentInformationForm userData={userData} accessToken={accessToken}/>
               {/* <div className="p-4 bg-white rounded-lg flex flex-col shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full lg:max-w-[600px]">
                 <div className="flex items-center gap-2 text-black">
                   <Fingerprint />
