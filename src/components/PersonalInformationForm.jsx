@@ -109,7 +109,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
                 </svg>
               </div>}
           </div>
-          {userData.image && <UpdatePhoto className="w-5 h-5 lg:w-8 lg:h-8 relative left-[70px] lg:left-[70px] bottom-[22px] lg:bottom-[26px]"/>}
+          {userData.image && <UpdatePhoto className="w-5 h-5 lg:w-8 lg:h-8 relative left-[70px] bottom-[22px] lg:bottom-[26px]"/>}
         </label>
         <span className="text-2xl lg:text-3xl font-bold">
                 ¡Hola
