@@ -34,6 +34,41 @@ export const createBasket = ({ body, accessToken }) => {
   );
 };
 
+export const getBasket = ({ id, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/baskets/${id}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  ).then((response) =>
+    response.json()
+  );
+};
+
+export const deleteBasket = ({ id, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/baskets/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const deleteBasketItem = ({ id, body, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/baskets/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  ).then((response) =>
+    response.json()
+  );
+};
+
 export const getUserData = () => fetch(`${APP_URL_BASE}/api/me`).then((result) => result.json());
 
 export const updateProfileData = ({ body, accessToken }) => {

@@ -19,6 +19,7 @@ import Modal from "@/components/Modal";
 import EmptyList from "@/components/icons/EmptyList";
 import { EmptyItems } from "@/components/icons/EmptyItems";
 import EmptyReviews from "@/components/icons/EmptyReviews";
+import { currencyToSpanish } from "@/utils/transformPrice";
 
 const MyProfile = () => {
   const [reviews, setReviews] = useState([]);
@@ -196,6 +197,7 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
           ? (
             baskets.map((basket, index) => (
               <ListCard
+                href={`/my-profile/list/${basket.id}`}
                 key={index}
                 name={basket.name}
                 items={basket?.items.length}
@@ -237,7 +239,17 @@ const MyItems = ({ items, suscribed }) => {
             <div className="flex snap-proximity overflow-visible snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
               {items.length
                 ? (
-                  items.map((_, index) => <ItemCard key={index} title="product" href="#" price="250" />)
+                  items.map((item) => {
+                    const completePrice = `$${item.price}/${item.frame.toLowerCase()} (${item.currency})`;
+                    return (
+                      <ItemCard
+                        href="#"
+                        title={item.name}
+                        image={item.image}
+                        key={item.id}
+                        price={currencyToSpanish(completePrice)}
+                      />);
+                  })
                 )
                 : (
                   <div className="bg-white flex flex-col justify-center items-center p-5 min-h-[160px] w-full rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] m-1 ">
