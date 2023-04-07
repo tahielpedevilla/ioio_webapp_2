@@ -24,11 +24,11 @@ const ItemCard = ({ title, image, price, seller = "", href, key }) => {
       </div>
       <div className="mt-2 flex flex-col">
         <span className="text-[#111111] text-xs lg:text-base font-bold">{price}</span>
-        <span className="text-black text-xs lg:text-sm font-normal mt-[2px] ellipsis-two-lines">
+        <span className="text-black text-xs lg:text-sm font-normal mt-[2px] line-clamp-2">
           {title}
         </span>
         {seller !== "" && (
-          <span className="ellipsis-two-lines text-[#666666] text-xs font-normal mt-[2px]">
+          <span className="line-clamp-2 text-[#666666] text-xs font-normal mt-[2px]">
             {seller}
           </span>
         )}
