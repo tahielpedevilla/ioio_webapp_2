@@ -9,6 +9,7 @@ import { currencyToSpanish } from "@/utils/transformPrice";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Modal from "@/components/Modal";
+import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 
 const List = () => {
   const [accessToken, setAccessToken] = useState("");
@@ -124,4 +125,4 @@ const List = () => {
   );
 };
 
-export default List;
+export default withPageAuthRequired(List);
