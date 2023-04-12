@@ -15,11 +15,11 @@ import ItemCard from "@/components/ItemCard";
 import ListCard from "@/components/ListCard";
 import ReviewCard from "@/components/ReviewCard";
 import AvatarFallback from "../../../public/avatar-fallback.png";
-import Modal from "@/components/Modal";
 import EmptyList from "@/components/icons/EmptyList";
 import { EmptyItems } from "@/components/icons/EmptyItems";
 import EmptyReviews from "@/components/icons/EmptyReviews";
 import { currencyToSpanish } from "@/utils/transformPrice";
+import { ModalFull } from "@/components/Modal";
 
 const MyProfile = () => {
   const [reviews, setReviews] = useState([]);
@@ -159,7 +159,7 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
         <span className="font-semibold">Agregar una nueva lista</span>
       </button>
       {open && (
-        <Modal toggleModal={toggleModal}>
+        <ModalFull toggleModal={toggleModal}>
           <form
             className="flex md:min-w-[500px] w-full flex-col py-6 px-10 justify-center"
             onSubmit={handleOnSubmit}
@@ -175,22 +175,22 @@ const MyLists = ({ baskets, userId, accessToken, updateWithNewBasket }) => {
                 placeholder="Nombre de lista"
               />
             </label>
-            <button
-              type="submit"
-              className="relative h-[40px] px-14 mb-6 mt-8 rounded-full font-semibold
-             bg-[#323BD9] text-white"
-            >
+            <div className="flex flex-col mt-8 gap-2">
+              <button
+                type="submit"
+                className="relative h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+              >
               Crear lista
-            </button>
-            <button
-              onClick={toggleModal}
-              className="bg-white items-center p-3 justify-center font-semibold text-base text-[#323BD9]"
-              aria-label="Close"
-            >
+              </button>
+              <button
+                onClick={toggleModal}
+                className="bg-white items-center p-3 justify-center font-semibold text-base text-[#323BD9] hover:text-[#0D16B0]"
+              >
               Cancelar
-            </button>
+              </button>
+            </div>
           </form>
-        </Modal>
+        </ModalFull>
       )}
       <div className="flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6 px-1">
         {baskets.length !== 0
