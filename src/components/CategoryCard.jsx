@@ -19,7 +19,7 @@ const CategoryCard = ({ name, image, href }) => {
           onLoadingComplete={() => setLoading(false)}
         />
       </div>
-      <span className="ellipsis-two-lines mt-2 text-center text-[#111111] text-xs lg:text-sm">
+      <span className="line-clamp-2 mt-2 text-center text-[#111111] text-xs lg:text-sm">
         {name}
       </span>
     </Link>

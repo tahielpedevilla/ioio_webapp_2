@@ -138,7 +138,7 @@ const Search = ({ categories }) => {
                 <CategorySelect categories={categories} changeCategoryFilter={changeCategoryFilter} />
               </div>
               {results.hits.length !== 0
-                ? <div className="grid grid-cols-[repeat(auto-fit,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fit,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
+                ? <div className="grid grid-cols-[repeat(auto-fill,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
                   {results.hits.map((hit) => (
                     <ItemCard
                       href="#"
