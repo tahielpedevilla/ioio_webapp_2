@@ -34,8 +34,8 @@ export const createBasket = ({ body, accessToken }) => {
   );
 };
 
-export const getBasket = ({ id, accessToken }) => {
-  return fetch(`${BACKEND_URL_BASE}/baskets/${id}`, {
+export const getBasket = ({ id, userUuid, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/baskets/${id}?owner__uuid=${userUuid}`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${accessToken}`
@@ -61,11 +61,14 @@ export const deleteBasketItem = ({ id, body, accessToken }) => {
     method: "PATCH",
     body: JSON.stringify(body),
     headers: {
+      "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`
     }
   }
-  ).then((response) =>
-    response.json()
+  ).then((response) => {
+    console.log(response);
+    response.json();
+  }
   );
 };
 

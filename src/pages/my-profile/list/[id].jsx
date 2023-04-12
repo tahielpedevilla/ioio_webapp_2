@@ -13,6 +13,7 @@ import { Modal } from "@/components/Modal";
 
 const List = () => {
   const [accessToken, setAccessToken] = useState("");
+  const [userData, setUserData] = useState({});
   const [basketData, setBasketData] = useState({});
   const [deleteItems, setDeleteItems] = useState(false);
   const [showDeleteListModal, setShowDeleteListModal] = useState(false);
@@ -28,19 +29,28 @@ const List = () => {
   useEffect(() => {
     getUserData().then((result) => {
       setAccessToken(result.accessToken);
+      setUserData(result.userData);
     });
   }, []);
 
   useEffect(() => {
     if (accessToken) {
-      getBasket({ id, accessToken }).then((result) => {
+      getBasket({ id, userUuid: userData.uuid, accessToken }).then((result) => {
+        if (result?.detail === "No encontrado.") { return router.push("/my-profile"); }
         setBasketData(result);
       });
     }
   }, [accessToken]);
 
   const onDeleteItem = (itemId) => {
-    deleteBasketItem({ id, accessToken, body: { item_delete: itemId } });
+    deleteBasketItem({ id, accessToken, body: { items_remove: itemId } }).then(() => {
+      const index = basketData.items.findIndex(i => i.id === itemId);
+
+      if (index !== -1) {
+        basketData.items.splice(index, 1);
+      }
+      setDeleteItems(false);
+    });
   };
 
   const handleOnDeleteList = () => {
@@ -95,7 +105,7 @@ const List = () => {
             </div>
           </div>
         </div>
-        {basketData.items
+        {basketData.items.length !== 0
           ? (
             <div className="grid grid-cols-[repeat(auto-fill,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6 mt-6">
               {basketData.items.map((item) => {
@@ -106,7 +116,6 @@ const List = () => {
                       href="#"
                       title={item.name}
                       image={item.image}
-                      key={item.id}
                       price={currencyToSpanish(completePrice)}
                       seller={item.brand}
                     />
