@@ -39,7 +39,8 @@ export default async function handler (req, res) {
         payment_method_types: ["card"],
         save_default_payment_method: "on_subscription"
       },
-      expand: ["latest_invoice.payment_intent"]
+      expand: ["latest_invoice.payment_intent"],
+      trial_period_days: 30
     });
     // Send back the client secret for payment
     res.json({

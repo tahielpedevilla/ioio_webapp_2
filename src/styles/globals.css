@@ -2,14 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-.ellipsis-two-lines {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 @media screen and (min-width: 768px) {
   .custom-scrollbar *::-webkit-scrollbar {
     height: 0.5rem;
