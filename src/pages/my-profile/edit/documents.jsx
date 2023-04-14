@@ -1,4 +1,5 @@
 import { Modal } from "@/components/Modal";
+import Notification from "@/components/Notification";
 import UpdatePhoto from "@/components/icons/UpdatePhoto";
 import UploadDocument from "@/components/icons/UploadDocument";
 import { deleteDocument, getUserData, getUserDocuments, uploadDocument } from "@/services/myProfile";
@@ -185,7 +186,7 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
           ? <span>Adjunta aquí tu archivo</span>
           : <span>{docName}</span>
         }
-        {error && <span className="text-red-500">{error}</span>}
+        {error && <Notification type="error" message={error} transparent={true}/>}
         <select
           id="category"
           value={category}
