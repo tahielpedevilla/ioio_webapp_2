@@ -18,8 +18,8 @@ const User = ({ userData, userDocuments, reviews, publicItems }) => {
   const stars = [1, 2, 3, 4, 5];
 
   const identityVerified = userDocuments.find((element) => element.family === "SELFIE" && element.verified);
-  const fingerprintVerified = userDocuments.find((element) => element.family === "ID" && element.verified);
-  const phoneVerified = userDocuments.find((element) => element.family === "" && element.verified);
+  const fingerprintVerified = userData.secret;
+  const phoneVerified = userData.phone && userData.phonever;
   const addressVerified = userDocuments.find((element) => element.family === "RESIDENCY_PROOF" && element.verified);
 
   return (

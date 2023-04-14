@@ -66,7 +66,6 @@ export const deleteBasketItem = ({ id, body, accessToken }) => {
     }
   }
   ).then((response) => {
-    console.log(response);
     response.json();
   }
   );
@@ -92,7 +91,6 @@ export const updatePersonsData = ({ body, accessToken, userId }) => {
       method: "PUT",
       body,
       headers: {
-        "Content-Type": "multipart/form-data",
         Authorization: `Bearer ${accessToken}`
       }
     }
@@ -112,4 +110,31 @@ export const updateUserPhone = ({ body, accessToken, userId }) => {
     }
     );
   } catch (err) { console.log(err); }
+};
+
+export const getUserDocuments = (userId) => {
+  return fetch(`${BACKEND_URL_BASE}/documents?target=person_${userId}`).then((response) =>
+    response.json()
+  );
+};
+
+export const uploadDocument = ({ multipartData, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/document_image`, {
+    method: "POST",
+    body: multipartData,
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  ).then(res => console.log(res));
+};
+
+export const deleteDocument = ({ id, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/documents/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  ).then(res => console.log(res));
 };
