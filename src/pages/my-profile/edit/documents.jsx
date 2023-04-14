@@ -14,6 +14,7 @@ const Documents = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteDocModal, setShowDeleteDocModal] = useState(false);
   const [idToDelete, setIdToDelete] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const toggleModal = () => setShowModal(!showModal);
   const toggleDeleteDocModal = () => setShowDeleteDocModal(!showDeleteDocModal);
@@ -35,13 +36,14 @@ const Documents = () => {
   }, [userData, showModal]);
 
   const handleOnDeleteDocument = () => {
+    setLoading(true);
     deleteDocument({ id: idToDelete, accessToken }).then(() => {
       const index = documents.findIndex(i => i.id === parseInt(idToDelete));
 
       if (index !== -1) {
         documents.splice(index, 1);
       }
-
+      setLoading(false);
       toggleDeleteDocModal();
       setIdToDelete(null);
     });
@@ -76,8 +78,9 @@ const Documents = () => {
               onClick={handleOnDeleteDocument}
               className="relative h-[40px] px-14 rounded-full font-semibold
              bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+              disabled={loading}
             >
-                  Sí, eliminar
+              {loading ? "Cargando" : "Sí, eliminar"}
             </button>
             <button
               onClick={toggleDeleteDocModal}
@@ -97,6 +100,8 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
   const [error, setError] = useState("");
   const [doc, setDoc] = useState(null);
   const [docName, setDocName] = useState("");
+  const [category, setCategory] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];
@@ -106,6 +111,11 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
       file.value = "";
       setDoc(null);
       return setError("El archivo supera el tamaño máximo permitido de 1 MB");
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setDoc(null);
+      return setError("El archivo que intento seleccionar no es una imagen");
     }
 
     setError("");
@@ -122,12 +132,14 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
 
   const createNewDocument = (e) => {
     e.preventDefault();
+    setLoading(true);
     const file = document.getElementById("doc").files[0];
 
     if (file.size > 1000000) {
       file.value = "";
       return setError("El archivo supera el tamaño máximo permitido de 1 MB");
     }
+
     const formData = new FormData();
 
     if (file) {
@@ -139,6 +151,7 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
     formData.append("data", JSON.stringify(body));
     uploadDocument({ accessToken, multipartData: formData }).then(() => {
       toggleModal();
+      setLoading(false);
     });
   };
 
@@ -149,7 +162,7 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
           <input
             id="doc"
             type="file"
-            accept="image/jpeg,image/png,application/pdf"
+            accept="image/jpeg,image/png"
             max={1000000} multiple={false}
             onChange={(e) => handleFileChange(e)}
             className="hidden"/>
@@ -174,7 +187,9 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
         }
         {error && <span className="text-red-500">{error}</span>}
         <select
-          id="pronoun"
+          id="category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
           className="rounded border-[#BBBBBB] w-full text-[#666666] focus:ring-[#323BD9] focus:border-[#323BD9]"
         >
           <option value="" disabled >Selecciona una categoria</option>
@@ -188,10 +203,11 @@ const AddDocumumentModal = ({ toggleModal, accessToken, userData, documents }) =
         </select>
         <button
           className={`relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
-              text-white ${doc ? "bg-[#323BD9]" : "bg-[#F5F5F5] text-[#D9D9D9] border border-[#D9D9D9]"}`}
+               ${doc && category ? "bg-[#323BD9] text-white" : "disabled bg-[#F5F5F5] text-[#D9D9D9] border border-[#D9D9D9]"}`}
           onClick={createNewDocument}
+          disabled={loading || (!doc && !category) }
         >
-            Enviar
+          {loading ? "Cargando" : "Enviar"}
         </button>
         <button
           onClick={toggleModal}
