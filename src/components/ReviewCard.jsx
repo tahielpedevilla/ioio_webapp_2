@@ -14,7 +14,7 @@ const ReviewCard = ({ comments, rating, author }) => {
         onClick={toggleModal}
       >
         <div className="flex flex-col items-center">
-          <span className="text-[#111111] line-clamp-1 break-all">{comments}</span>
+          <span className="text-[#111111] line-clamp-1 break-all">“{comments}“</span>
           <span className="text-[#111111] font-bold text-sm">{rating}</span>
           <div className="flex h-6 items-center my-1">
             <StarRating rating={rating} />

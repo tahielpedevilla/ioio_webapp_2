@@ -66,7 +66,6 @@ export const deleteBasketItem = ({ id, body, accessToken }) => {
     }
   }
   ).then((response) => {
-    console.log(response);
     response.json();
   }
   );

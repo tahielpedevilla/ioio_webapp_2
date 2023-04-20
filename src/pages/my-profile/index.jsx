@@ -268,23 +268,14 @@ const Reviews = ({ reviews }) => {
   return (
     <div className="flex flex-col gap-4 mt-6">
       <h2 className="font-bold text-lg">Calificación y comentarios</h2>
-      <ReviewCard
-        comments="Una de las cosas que más me impresionó del Smartwatch UltraX es su amplia gama de
-        características y funcionalidades. Este reloj inteligente es realmente completo en
-        términos de sus capacidades. Tiene seguimiento de actividad física, lo que me permite
-        monitorizar mi ritmo cardíaco, contar los pasos, medir la distancia recorrida y las
-        calorías quemadas durante mis entrenamientos."
-        author="Juan Perez"
-        rating={4.6}
-      />
       {reviews.length
         ? (
           <div className="w-full flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-            {reviews.map((_, index) => (
+            {reviews.map((review, index) => (
               <ReviewCard
-                comments="Comentarios"
-                author="Juan Perez"
-                rating={4.6}
+                comments={review.comment}
+                author={review.reviewer.user.first_name}
+                rating={review.rate}
                 key={index}
               />
             ))}
