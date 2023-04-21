@@ -17,25 +17,30 @@ const Breadcrumb = ({ categoryFilter, categories }) => {
     return result.translations.name;
   };
 
+  if (!categories) return;
+
   useEffect(() => {
     if (category) {
-      const r = category.split(" > ").forEach((section, i) => {
+      const r = category.split(" > ").map((section, i) => {
         const decodeSting = decodeURIComponent(category);
         let redeablestring;
         if (i === 0) {
           redeablestring = getRedeableCategory(section, i);
+          console.log("redeable:   " + redeablestring);
           return { name: redeablestring, link: `/search?category=${encodeURIComponent(section)}` };
         }
         if (i === 1) {
           redeablestring = getRedeableCategory(decodeSting, i);
           return { name: redeablestring, link: `/search?category=${encodeURIComponent(categoryFilter)}` };
         }
+        return null;
       }
       );
       return setSections(r);
     }
+
     if (categoryFilter) {
-      const r = categoryFilter.split(" > ").forEach((section, i) => {
+      const r = categoryFilter.split(" > ").map((section, i) => {
         let redeablestring;
         if (i === 0) {
           redeablestring = getRedeableCategory(section, i);
@@ -45,6 +50,7 @@ const Breadcrumb = ({ categoryFilter, categories }) => {
           redeablestring = getRedeableCategory(categoryFilter, i);
           return { name: redeablestring, link: `/search?category=${encodeURIComponent(categoryFilter)}` };
         }
+        return null;
       }
       );
       setSections(r);
@@ -55,12 +61,13 @@ const Breadcrumb = ({ categoryFilter, categories }) => {
     if (q) {
       const redeablestring = decodeURIComponent(q);
       const exist = sections.find((elem) => (elem.name === redeablestring));
-      console.log(exist);
       if (!exist) {
         setSections([...sections, { name: redeablestring, link: "#" }]);
       }
     }
   }, [q, sections]);
+
+  if (!sections) return;
 
   return (
     <nav>
