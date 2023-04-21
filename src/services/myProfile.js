@@ -138,3 +138,13 @@ export const deleteDocument = ({ id, accessToken }) => {
   }
   );
 };
+
+export const getUserNotifications = (accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/notifications`, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }).then((response) =>
+    response.json()
+  );
+};

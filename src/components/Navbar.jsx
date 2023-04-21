@@ -14,19 +14,26 @@ import { sliceCategory } from "@/utils/sliceCategory";
 import AvatarFallback from "../../public/avatar-fallback.png";
 import Isotipo from "../../public/isotipo.svg";
 import Logo from "../../public/logo.svg";
-import { getUserData } from "@/services/myProfile";
+import { getUserData, getUserNotifications } from "@/services/myProfile";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { categoryToURL } from "@/utils/transformCategoryURL";
+import Notifications from "./icons/Notifications";
 
 const Navbar = () => {
-  const [userData, setUserData] = useState({});
+  const [userData, setUserData] = useState(undefined);
+  const [accessToken, setAccesstoken] = useState(undefined);
   const { user } = useUser();
 
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
 
   useEffect(() => {
-    if (user) getUserData().then((response) => { setUserData(response.userData); });
+    if (user) {
+      getUserData().then((response) => {
+        setUserData(response.userData);
+        setAccesstoken(response.accessToken);
+      });
+    }
   }, [user]);
 
   const downloadlink = isIOS || isMacOs ? APP_STORE_LINK : PLAY_STORE_LINK;
@@ -41,7 +48,8 @@ const Navbar = () => {
               <Image priority="true" className="max-w-full h-auto object-contain lg:hidden" alt="isotipo ioio" src={Isotipo} width={33} height={23} />
             </Link>
             <SearchBox />
-            {!userData.uuid
+            {userData && <NotificationsMenu accessToken={accessToken} />}
+            {!userData
               ? <div className="hidden items-center gap-8 lg:flex">
                 <Link href="/api/auth/login" className="font-semibold shrink-0 text-sm text-[#323BD9] hover:text-[#0D16B0]">Iniciar sesión</Link>
                 <Link
@@ -272,6 +280,75 @@ const SearchBox = () => {
         />
       </div>
     </form>
+  );
+};
+
+const NotificationsMenu = ({ accessToken }) => {
+  const [notifications, setNotifications] = useState(undefined);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [unreadQuantity, setUnreadQuantity] = useState(undefined);
+  const toggleNotificationsMenu = () => setIsNotificationsOpen(!isNotificationsOpen);
+
+  useEffect(() => {
+    getUserNotifications(accessToken).then(res => setNotifications(res.results));
+  }, []);
+
+  useEffect(() => {
+    if (notifications) {
+      const count = notifications.filter(n => !n.is_read).length;
+      setUnreadQuantity(count);
+    }
+  }, [notifications]);
+
+  if (!notifications) return null;
+
+  return (
+    <DropdownMenu.Root className="font-sans" open={isNotificationsOpen}>
+      <DropdownMenu.Trigger asChild onClick={toggleNotificationsMenu}>
+        <button
+          className="relative inline-flex w-fit items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
+          aria-label="Notifications"
+        >
+          <Notifications className="w-6 h-6"/>
+          {unreadQuantity > 0 && <div className="absolute left-3 bottom-3 border border-white bg-[#EB5757] flex items-center justify-center min-w-[20px] min-h-[20px] rounded-full">
+            <span className=" text-[10px] font-bold leading-[10px] text-[#FFFFFF]">{unreadQuantity}</span>
+          </div>}
+        </button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content onPointerDownOutside={toggleNotificationsMenu} onEscapeKeyDown={toggleNotificationsMenu} className="bg-white w-full overflow-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade" sideOffset={5}>
+          {notifications.map((notification, index) => {
+            return (
+              <div key={index}>
+                <DropdownMenu.Item className={`text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none ${notification.is_read ? "data-[state=open]:bg-[#ffffff] hover:bg-[#F1F1F1] bg-[#ffffff]" : "data-[state=open]:bg-[#F1F6FC] bg-[#F1F6FC] hover:bg-[#e2ecf8]"} data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D]`}>
+                  <Link onClick={toggleNotificationsMenu} href="/my-profile/rentals" className="flex py-4 px-5 w-full h-full" >
+                    {!notification.is_read && <div className="bg-[#EB5757] rounded-full w-2 h-2 mr-4 mt-1"></div>}
+                    <div className="flex flex-col h-full w-full">
+                      <span className="text-sm font-bold max-w-[350px] line-clamp-1 break-all">{notification.title}</span>
+                      <span className="text-sm font-normal max-w-[350px] line-clamp-2 break-all mt-1">{notification.message}</span>
+                      <div
+                        className="inline-flex items-center gap-3 mt-3 w-full h-full"
+                      >
+                        <Image
+                          className="rounded-full aspect-square object-cover"
+                          src={notification.trigger.images.thumb || AvatarFallback}
+                          alt={"avatar " + notification.trigger.user.first_name}
+                          height={24}
+                          width={24}
+                        />
+                        <span className="font-normal text-[#111111] hover:text-[#333333] text-sm">{notification.trigger.user.first_name}</span>
+                        <span className="font-normal text-[#BBBBBB] text-sm">Hace 2 minutos</span>
+                      </div>
+                    </div>
+                  </Link>
+                </DropdownMenu.Item>
+                <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
+              </div>
+            );
+          })}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 };
 
