@@ -126,7 +126,7 @@ export const uploadDocument = ({ multipartData, accessToken }) => {
       Authorization: `Bearer ${accessToken}`
     }
   }
-  ).then(res => console.log(res));
+  );
 };
 
 export const deleteDocument = ({ id, accessToken }) => {
@@ -136,5 +136,5 @@ export const deleteDocument = ({ id, accessToken }) => {
       Authorization: `Bearer ${accessToken}`
     }
   }
-  ).then(res => console.log(res));
+  );
 };

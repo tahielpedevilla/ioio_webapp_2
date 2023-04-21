@@ -107,7 +107,7 @@ export const Selfie = () => {
 export const File = () => {
   return (
     <svg className="h-fit w-[40px] lg:w-[80px]" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g clip-path="url(#clip0_1027_34714)">
+      <g clipPath="url(#clip0_1027_34714)">
         <path
           d="M74.4315 17.2166C74.4315 13.8748 71.6973 11.1406 68.3556 11.1406H22.784C19.4422 11.1406 16.708 13.8748 16.708 17.2166V73.9254C16.708 77.2672 19.4422 80.0014 22.784 80.0014H57.2114L74.4266 63.7989L74.4315 17.2166Z"
           fill="#DADEE0"
@@ -137,7 +137,7 @@ export const File = () => {
 export const Location = () => {
   return (
     <svg className="h-fit w-[40px] lg:w-[80px]" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g clip-path="url(#clip0_1027_34640)">
+      <g clipPath="url(#clip0_1027_34640)">
         <path
           d="M38.0592 79.1345C36.9553 77.9052 11.0273 48.7992 11.0273 28.9728C11.0275 12.9972 24.0247 0 40.0005 0C55.9763 0 68.9733 12.9972 68.9733 28.9728C68.9733 48.7991 43.0453 77.9052 41.9414 79.1345C40.9044 80.2897 39.0939 80.2873 38.0592 79.1345Z"
           fill="#FF5752"
@@ -167,7 +167,7 @@ export const Location = () => {
 export const RealState = () => {
   return (
     <svg className="h-fit w-[40px] lg:w-[80px]" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g clip-path="url(#clip0_1027_34605)">
+      <g clipPath="url(#clip0_1027_34605)">
         <path
           d="M73.3371 25.9258V72.0305H6.66211V25.9258L39.9996 6.30078L73.3371 25.9258Z"
           fill="#E6F3FF"

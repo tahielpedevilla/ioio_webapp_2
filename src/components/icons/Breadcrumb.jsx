@@ -26,7 +26,6 @@ const Breadcrumb = ({ categoryFilter, categories }) => {
         let redeablestring;
         if (i === 0) {
           redeablestring = getRedeableCategory(section, i);
-          console.log("redeable:   " + redeablestring);
           return { name: redeablestring, link: `/search?category=${encodeURIComponent(section)}` };
         }
         if (i === 1) {
