@@ -23,32 +23,36 @@ const RentCard = ({
   const endDateFormat = transformDate(endDate);
 
   return (
-    <Link href="#" className="flex items-start justify-between w-fit">
-      <div className="flex items-center">
+    <Link href="#" className="flex items-start group justify-between shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-xl p-4 lg:p-6">
+      <div className="flex items-center gap-3 w-full h-full">
         <Image
           className={`${
             isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
-          } object-cover group-hover:opacity-75 duration-700 ease-in-out aspect-square w-full max-w-[150px]`}
+          } object-cover group-hover:opacity-75 duration-700 ease-in-out w-full max-w-[90px] h-full lg:max-w-[150px] rounded-lg `}
           src={error ? DefaultImage : itemImage || DefaultImage}
-          alt={"imagen " + itemName}
-          width={200}
-          height={200}
+          alt={itemName}
+          width={127}
+          height={156}
           onError={() => setError(true)}
           onLoadingComplete={() => setLoading(false)}
         />
-        <div className="flex flex-col">
-          <span>{endDateFormat === startDateFormat ? startDateFormat : startDateFormat + " - " + endDateFormat}</span>
-          <span>{itemPrice}</span>
-          <span>{itemName}</span>
-          <div className="flex">
+        <div className="flex flex-col justify-center h-full w-full">
+          <span className="text-sm lg:text-lg text-[#111111]">
+            {endDateFormat === startDateFormat ? startDateFormat : startDateFormat + " - " + endDateFormat}
+          </span>
+          <div className="flex flex-col">
+            <span className="text-lg lg:text-2xl text-[#111111] font-semibold">{itemPrice}</span>
+            <span className="text-sm lg:text-xl text-[#111111] capitalize line-clamp-1">{itemName}</span>
+          </div>
+          <div className="flex items-center gap-3 mt-2">
             <Image
-              className="rounded-full overflow-hidden w-[24px] lg:w-[24px] h-[24px] lg:h-[24px]"
+              className="rounded-full shrink-0 overflow-hidden w-[24px] lg:w-[24px] h-[24px] lg:h-[24px]"
               src={anotherPersonImage || AvatarFallback}
-              alt={"avatar " + "here the name"}
+              alt={anotherPersonCompleteName}
               height={24}
               width={24}
             />
-            <span>{anotherPersonCompleteName}</span>
+            <span className="text-[#666666] text-sm lg:text-base">{anotherPersonCompleteName}</span>
           </div>
         </div>
       </div>
