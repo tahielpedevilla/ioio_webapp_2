@@ -19,6 +19,8 @@ const AddDocumentModal = ({ userData, toggleModal, accessToken }) => {
     const file = event.target.files[0];
     const reader = new FileReader();
 
+    if (!file) return setDoc(null);
+
     if (file.size > MAX_FILE_SIZE) {
       file.value = "";
       setDoc(null);
@@ -38,10 +40,8 @@ const AddDocumentModal = ({ userData, toggleModal, accessToken }) => {
       setDoc(reader.result);
     };
 
-    if (file) {
-      reader.readAsDataURL(file);
-      setDocName(file.name);
-    }
+    reader.readAsDataURL(file);
+    setDocName(file.name);
   };
 
   const createNewDocument = async (e) => {
