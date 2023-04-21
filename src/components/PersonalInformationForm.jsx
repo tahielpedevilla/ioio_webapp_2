@@ -86,12 +86,14 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
           })} className="hidden"/>
           <div className="cursor-pointer bg-[#EEEEEE] overflow-hidden aspect-square flex items-center justify-center rounded-full">
             {userData.image
-              ? <div className=""><Image src={userData.image}
-                alt={"Foto de perfil de " + userData.user.fist_name}
-                width={92}
-                height={92}
-                className="object-cover aspect-square"
-              />
+              ? <div>
+                <Image
+                  src={userData.image}
+                  alt={"Foto de perfil de " + userData.user.fist_name}
+                  width={92}
+                  height={92}
+                  className="object-cover aspect-square"
+                />
               </div>
               : <div className="p-4 lg:p-7 text-[#666666]">
                 <svg
