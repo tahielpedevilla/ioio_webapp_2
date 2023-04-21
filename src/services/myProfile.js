@@ -150,3 +150,23 @@ export const deleteDocument = ({ id, accessToken }) => {
   }
   );
 };
+
+export const getUserNotifications = (accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/notifications`, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }).then((response) =>
+    response.json()
+  );
+};
+
+export const readNotification = ({ notificationId, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/notifications/${notificationId}/read`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
