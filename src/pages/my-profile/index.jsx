@@ -224,7 +224,7 @@ const MyItems = ({ items, suscribed }) => {
       {suscribed.length === 0
         ? (
           <Link href="/subscribe" className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
-            <Image src="/isotipo.svg" width={55} height={41} />
+            <Image src="/isotipo.svg" width={55} height={41} alt="isotipo ioio" />
             <span className="leading-[21px] ml-6 font-semibold text-[#666666] text-lg">
               <b>¡Suscríbete</b> ahora y comienza a publicar!
             </span>

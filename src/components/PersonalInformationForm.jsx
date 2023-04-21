@@ -88,6 +88,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
             {userData.image
               ? <div>
                 <Image
+                  priority
                   src={userData.image}
                   alt={"Foto de perfil de " + userData.user.fist_name}
                   width={92}

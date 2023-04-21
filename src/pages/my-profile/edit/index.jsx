@@ -10,8 +10,8 @@ import PaymentInformationForm from "@/components/PaymentInformationForm";
 import PersonalInformationForm from "@/components/PersonalInformationForm";
 
 const EditProfile = () => {
-  const [userData, setUserData] = useState();
-  const [accessToken, setAccessToken] = useState();
+  const [userData, setUserData] = useState(undefined);
+  const [accessToken, setAccessToken] = useState("");
   const { user } = useUser();
 
   useEffect(() => {
