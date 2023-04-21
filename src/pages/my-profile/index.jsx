@@ -224,7 +224,7 @@ const MyItems = ({ items, suscribed }) => {
       {suscribed.length === 0
         ? (
           <Link href="/subscribe" className="bg-[#ffffff] flex items-center w-fit justify-center lg:px-10 px-4 py-5 lg:py-8 shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-3xl">
-            <Image src="/isotipo.svg" width={55} height={41} />
+            <Image src="/isotipo.svg" width={55} height={41} alt="isotipo ioio" />
             <span className="leading-[21px] ml-6 font-semibold text-[#666666] text-lg">
               <b>¡Suscríbete</b> ahora y comienza a publicar!
             </span>
@@ -271,11 +271,11 @@ const Reviews = ({ reviews }) => {
       {reviews.length
         ? (
           <div className="w-full flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-            {reviews.map((_, index) => (
+            {reviews.map((review, index) => (
               <ReviewCard
-                comments="Comentarios"
-                author="Juan Perez"
-                rating={4.6}
+                comments={review.comment}
+                author={review.reviewer.user.first_name}
+                rating={review.rate}
                 key={index}
               />
             ))}

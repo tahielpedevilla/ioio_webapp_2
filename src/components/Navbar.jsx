@@ -22,6 +22,9 @@ const Navbar = () => {
   const [userData, setUserData] = useState({});
   const { user } = useUser();
 
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleMenu = () => setIsOpen(!isOpen);
+
   useEffect(() => {
     if (user) getUserData().then((response) => { setUserData(response.userData); });
   }, [user]);
@@ -47,8 +50,8 @@ const Navbar = () => {
                 >Crear cuenta</Link>
               </div>
               : <div className="hidden items-center gap-8 lg:flex">
-                <DropdownMenu.Root className="font-sans ">
-                  <DropdownMenu.Trigger asChild>
+                <DropdownMenu.Root className="font-sans" open={isOpen}>
+                  <DropdownMenu.Trigger asChild onClick={toggleMenu}>
                     <button
                       className="inline-flex items-center text-base justify-center outline-none gap-2 font-semibold text-[#111111] hover:text-[#333333]"
                       aria-label="Customise options"
@@ -65,7 +68,7 @@ const Navbar = () => {
                     </button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
-                    <DropdownMenu.Content className="bg-white w-full overflow-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade" sideOffset={5}>
+                    <DropdownMenu.Content onPointerDownOutside={toggleMenu} onEscapeKeyDown={toggleMenu} className="bg-white w-full overflow-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade" sideOffset={5}>
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D]">
                         <div
                           className="inline-flex items-center gap-2 py-3 px-5 w-full h-full"
@@ -85,27 +88,30 @@ const Navbar = () => {
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/my-profile" className="py-4 px-5 w-full h-full" >Mi perfil</Link>
+                        <Link onClick={toggleMenu} href="/my-profile" className="py-4 px-5 w-full h-full" >Mi perfil</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/my-profile/edit" className="py-4 px-5 w-full h-full" >Editar perfil</Link>
+                        <Link onClick={toggleMenu} href="/my-profile/edit" className="py-4 px-5 w-full h-full" >Editar perfil</Link>
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
+                        <Link onClick={toggleMenu} href="/my-profile/rentals" className="py-4 px-5 w-full h-full" >Mis rentas</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link target="_blank" href={IOIO_INFO} className="py-4 px-5 w-full h-full" >Acerca de IOIO</Link>
+                        <Link onClick={toggleMenu} target="_blank" href={IOIO_INFO} className="py-4 px-5 w-full h-full" >Acerca de IOIO</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link target="_blank" href={IOIO_TERMS} className="py-4 px-5 w-full h-full" >Términos y condiciones</Link>
+                        <Link onClick={toggleMenu} target="_blank" href={IOIO_TERMS} className="py-4 px-5 w-full h-full" >Términos y condiciones</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link target="_blank" href={IOIO_SUPPORT} className="py-4 px-5 w-full h-full" >Ayuda</Link>
+                        <Link onClick={toggleMenu} target="_blank" href={IOIO_SUPPORT} className="py-4 px-5 w-full h-full" >Ayuda</Link>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                       <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
-                        <Link href="/api/auth/logout" className="py-4 px-5 w-full h-full" >Cerrar sesion</Link>
+                        <Link onClick={toggleMenu} href="/api/auth/logout" className="py-4 px-5 w-full h-full" >Cerrar sesion</Link>
                       </DropdownMenu.Item>
                     </DropdownMenu.Content>
                   </DropdownMenu.Portal>

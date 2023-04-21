@@ -13,6 +13,7 @@ import { URLToCategory } from "@/utils/transformCategoryURL";
 import CategorySelect from "@/components/CategorySelect";
 import EmptyResults from "@/components/icons/EmptyResults";
 import Head from "next/head";
+import Breadcrumb from "@/components/icons/Breadcrumb";
 
 const searchClient = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_API_KEY);
 const index = searchClient.initIndex("item_index");
@@ -47,6 +48,10 @@ const Search = ({ categories }) => {
   useEffect(() => {
     if (page) setPageNumber(Number(page));
   }, [page]);
+
+  useEffect(() => {
+    setCategoryFilter("");
+  }, []);
 
   const toggleModal = () => setIsOpenModal(!isOpenModal);
 
@@ -115,7 +120,8 @@ const Search = ({ categories }) => {
         <main className="bg-[#FBFBFB] pb-16">
           <div className="xl:container mx-auto px-6 pt-8">
             <div className="flex flex-col">
-              <div className="pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
+              <Breadcrumb categoryFilter={categoryFilter} categories={categories} />
+              <div className="mt-6 pb-[34px] flex flex-row gap-3 items-center md:gap-4 flex-wrap justify-between">
                 <div className="flex flex-row items-center gap-2 md:gap-4">
                   <ButtonFilter
                     text="Cerca de mí"

@@ -7,7 +7,7 @@ import Notification from "./Notification";
 
 const SecurityInformationForm = ({ userData, accessToken }) => {
   const [verificationId, setVerificationId] = useState("");
-  const [phone, setPhone] = useState(userData.phone);
+  const [phone, setPhone] = useState(userData.phone ?? undefined);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -91,7 +91,7 @@ const SecurityInformationForm = ({ userData, accessToken }) => {
         <span className="text-lg lg:text-2xl font-bold">Información de seguridad</span>
       </div>
       <span className="mt-5 text-black">Esta informacion es necesaria para hacer transacciones entre usuarios y sera disponible sólo para la persona con la que hagas la tranasacción</span>
-      {!error && isVerify && !hasPhoneChanged && !verificationId && <Notification type="warning" message="Recueda verificar tu número de celular"/>}
+      {!error && !isVerify && !hasPhoneChanged && !verificationId && <Notification type="warning" message="Recueda verificar tu número de celular"/>}
       {!error && hasPhoneChanged && !verificationId && <Notification type="success" message="Número de celular verificado" />}
       {error && <Notification type="error" message={error} />}
 

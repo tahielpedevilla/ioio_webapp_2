@@ -6,20 +6,18 @@ import UserIcon from "@/components/icons/UserIcon";
 import Fingerprint from "@/components/icons/Fingerprint";
 import Smartphone from "@/components/icons/Smartphone";
 import Location from "@/components/icons/Location";
-import { getUserData, getUserDocuments } from "@/services/user";
-import { getUserItems, getUserReviews } from "@/services/myProfile";
+import { getUserData, getUserDocuments, getUserReviews, getUserReviewsAverage, getUserReviewsCout } from "@/services/user";
+import { getUserItems } from "@/services/myProfile";
 import ItemCard from "@/components/ItemCard";
 import { currencyToSpanish } from "@/utils/transformPrice";
-import RateStar from "@/components/icons/RateStar";
 import { EmptyItems } from "@/components/icons/EmptyItems";
 import EmptyReviews from "@/components/icons/EmptyReviews";
+import StarRating from "@/components/StarRating";
 
-const User = ({ userData, userDocuments, reviews, publicItems }) => {
-  const stars = [1, 2, 3, 4, 5];
-
+const User = ({ userData, userDocuments, reviews, publicItems, reviewAverage, reviewCount }) => {
   const identityVerified = userDocuments.find((element) => element.family === "SELFIE" && element.verified);
-  const fingerprintVerified = userDocuments.find((element) => element.family === "ID" && element.verified);
-  const phoneVerified = userDocuments.find((element) => element.family === "" && element.verified);
+  const fingerprintVerified = userData.secret;
+  const phoneVerified = userData.phone && userData.phonever;
   const addressVerified = userDocuments.find((element) => element.family === "RESIDENCY_PROOF" && element.verified);
 
   return (
@@ -34,7 +32,7 @@ const User = ({ userData, userDocuments, reviews, publicItems }) => {
               <div className="flex flex-col">
                 <div className="flex items-center h-fit gap-3 w-fit">
                   <Image
-                    className="rounded-full overflow-hidden w-[70px] lg:w-[100px] h-[70px] lg:h-[100px]"
+                    className="rounded-full overflow-hidden object-cover w-[70px] lg:w-[100px] h-[70px] lg:h-[100px]"
                     src={userData.images.small || AvatarFallback}
                     alt={"avatar " + "here the name"}
                     height={100}
@@ -49,12 +47,8 @@ const User = ({ userData, userDocuments, reviews, publicItems }) => {
                   <span className="text-[#111111] text-sm lg:text-base">{userData.location}</span>
                 </div>
                 <div className="flex gap-3 items-center mt-3">
-                  <div className="flex h-6 items-center my-1">
-                    {stars.map((_, index) => (
-                      <RateStar width="24" height="24" key={index} />
-                    ))}
-                  </div>
-                  <span className="text-sm lg:text-base text-[#666666]">{reviews.results.length} Reseñas</span>
+                  <StarRating rating={reviewAverage} />
+                  <span className="text-sm lg:text-base text-[#666666]">{reviewCount} Reseñas</span>
                 </div>
               </div>
               <ul className="bg-white flex flex-col items-start justify-center rounded-xl py-3 px-4 text-[#111111] w-fit">
@@ -127,8 +121,13 @@ const Reviews = ({ reviews }) => {
       {reviews.length
         ? (
           <div className="w-full flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-            {reviews.map((_, index) => (
-              <ReviewCard key={index} />
+            {reviews.map((review, index) => (
+              <ReviewCard
+                comments={review.comment}
+                author={review.reviewer.user.first_name}
+                rating={review.rate}
+                key={index}
+              />
             ))}
           </div>
         )
@@ -144,17 +143,22 @@ const Reviews = ({ reviews }) => {
 
 export const getServerSideProps = async (context) => {
   try {
-    const userId = context.params.id;
+    const userUuid = context.params.id;
+    const userId = 2;
 
-    const userData = await getUserData(userId);
-    const userDocuments = await getUserDocuments(userId);
-    const reviews = await getUserReviews(userData.uuid);
-    const publicItems = await getUserItems(userData.uuid);
+    const userData = await getUserData(userUuid);
+    const userDocuments = await getUserDocuments(userUuid);
+    const reviews = await getUserReviews(userId);
+    const reviewAverage = await getUserReviewsAverage(userId);
+    const reviewCount = await getUserReviewsCout(userId);
+    const publicItems = await getUserItems(userUuid);
     return {
       props: {
         userDocuments,
         userData,
         reviews,
+        reviewAverage: reviewAverage.average,
+        reviewCount: reviewCount.count,
         publicItems
       }
     };

@@ -10,8 +10,8 @@ import PaymentInformationForm from "@/components/PaymentInformationForm";
 import PersonalInformationForm from "@/components/PersonalInformationForm";
 
 const EditProfile = () => {
-  const [userData, setUserData] = useState();
-  const [accessToken, setAccessToken] = useState();
+  const [userData, setUserData] = useState(undefined);
+  const [accessToken, setAccessToken] = useState("");
   const { user } = useUser();
 
   useEffect(() => {
@@ -47,8 +47,7 @@ const EditProfile = () => {
                 </div>
                 <span className="mt-5 text-black">Estos documentos son necesarios para verificar tu identidad y dar certeza a las transacciones. Tus documentos son confidenciales a menos que sea presentado un requerimiento legal.</span>
                 <div className="flex items-center mt-2 gap-5">
-                  <Link href="my-profile/documents" className="text-sm text-[#323BD9]">Editar Documentos</Link>
-                  <button className="text-sm text-[#323BD9]">Agregar</button>
+                  <Link href="/my-profile/edit/documents" className="text-sm text-[#323BD9]">Editar Documentos</Link>
                 </div>
               </div>
 

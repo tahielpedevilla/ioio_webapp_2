@@ -29,6 +29,9 @@ const CategorySelect = ({ categories, changeCategoryFilter }) => {
           </Select.ScrollUpButton>
           <Select.Viewport className="p-[5px]">
             <Select.Group>
+              <SelectItem value="">
+                 Ninguna
+              </SelectItem>
               {categories.map((category, index) => (
                 <SelectItem value={category.indexable_filter} key={index}>
                   {category.translations.name}

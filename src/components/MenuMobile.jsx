@@ -72,6 +72,7 @@ const MenuMobile = ({ user, downloadlink }) => {
               target={"_blank"}
               className="px-6 py-4 flex items-center font-bold leading-none"
               href={IOIO_INFO}
+              onClick={toggleMenu}
             >
               Ayuda
             </Link>
@@ -79,6 +80,7 @@ const MenuMobile = ({ user, downloadlink }) => {
           <Link
             target={"_blank"}
             href={downloadlink}
+            onClick={toggleMenu}
             className="text-white flex justify-center rounded-t-xl fixed bottom-0 left-0 right-0 font-semibold w-full py-[14px] bg-[#323BD9] z-[2100]"
           >
             <span className="px-6">Descarga la app</span>
@@ -116,6 +118,7 @@ const AccordionComponent = ({ user, toggleMenu }) => {
           </AccordionTrigger>
           <AccordionContent onClick={toggleMenu} href="/my-profile">Mi perfil</AccordionContent>
           <AccordionContent onClick={toggleMenu} href="/my-profile/edit">Editar perfil</AccordionContent>
+          <AccordionContent onClick={toggleMenu} href="/my-profile/rentals">Mis rentas</AccordionContent>
           <AccordionContent onClick={toggleMenu} href="/api/auth/logout">Cerrar sesión</AccordionContent>
         </AccordionItem>
       )}

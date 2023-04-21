@@ -3,12 +3,12 @@ import Link from "next/link";
 import { useState } from "react";
 import DefaultImage from "../../public/product-fallback.png";
 
-const ItemCard = ({ title, image, price, seller = "", href, key }) => {
+const ItemCard = ({ title, image, price, seller = "", href }) => {
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   return (
-    <Link href={href} key={key} className="group">
+    <Link href={href} className="group">
       <div className="overflow-hidden rounded-xl">
         <Image
           className={`${
