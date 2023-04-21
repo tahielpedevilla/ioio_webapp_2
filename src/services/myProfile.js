@@ -112,6 +112,18 @@ export const updateUserPhone = ({ body, accessToken, userId }) => {
   } catch (err) { console.log(err); }
 };
 
+export const getFilteredRentals = ({ step, direction, page = "1", accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/public_operations/filtered?${step ? `step=${step}&` : ""}${direction ? `direction=${direction}&` : ""}page=${page}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  ).then((response) =>
+    response.json()
+  );
+};
+
 export const getUserDocuments = (userId) => {
   return fetch(`${BACKEND_URL_BASE}/documents?target=person_${userId}`).then((response) =>
     response.json()
