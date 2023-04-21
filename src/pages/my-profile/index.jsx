@@ -271,11 +271,11 @@ const Reviews = ({ reviews }) => {
       {reviews.length
         ? (
           <div className="w-full flex snap-proximity snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-            {reviews.map((_, index) => (
+            {reviews.map((review, index) => (
               <ReviewCard
-                comments="Comentarios"
-                author="Juan Perez"
-                rating={4.6}
+                comments={review.comment}
+                author={review.reviewer.user.first_name}
+                rating={review.rate}
                 key={index}
               />
             ))}
