@@ -57,7 +57,7 @@ const MyProfile = () => {
           <div className="flex flex-col lg:flex-row lg:gap-12">
             <div className="flex items-center justify-center h-full gap-3 w-fit">
               <Image
-                className="rounded-full overflow-hidden w-[70px] lg:w-[100px] h-[70px] lg:h-[100px]"
+                className="rounded-full overflow-hidden object-cover w-[70px] lg:w-[100px] h-[70px] lg:h-[100px]"
                 src={userData.image || AvatarFallback}
                 alt={"avatar " + userData.user.first_name}
                 height={100}
