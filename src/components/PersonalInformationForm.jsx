@@ -290,7 +290,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
           <button
             type="submit"
             className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
-             bg-[#323BD9] text-white"
+             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
           >
             {isNewUser ? "Crear cuenta" : "Guardar"}
           </button>
