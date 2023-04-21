@@ -65,7 +65,7 @@ const AddDocumentModal = ({ userData, toggleModal, accessToken }) => {
     const body = {
       kindId: -1,
       target: `person_${userData.id}`,
-      family: "ID",
+      family: category,
       ownerId: userData.id,
       category
     };
