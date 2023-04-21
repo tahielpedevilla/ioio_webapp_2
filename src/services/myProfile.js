@@ -148,3 +148,13 @@ export const getUserNotifications = (accessToken) => {
     response.json()
   );
 };
+
+export const readNotification = ({ notificationId, accessToken }) => {
+  return fetch(`${BACKEND_URL_BASE}/notifications/${notificationId}/read`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
