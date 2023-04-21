@@ -2,30 +2,39 @@ import AttencionDown from "./icons/AttencionDown";
 import Attention from "./icons/Attention";
 import CheckToast from "./icons/CheckToast";
 
-const Notification = ({ type, message, transparent }) => {
-  switch (type) {
-  case "warning":
-    return (
-      <div className={`flex items-center gap-3 ${transparent ? "" : "bg-[#FFFCE0]"} mt-4 flex-row justify-start w-full text-[#B52217] p-3 rounded-lg`}>
-        <Attention />
-        <span>{message}</span>
-      </div>
-    );
-  case "success":
-    return (
-      <div className={`${transparent ? "" : "bg-[#DDF9ED]"} flex mt-4 flex-row items-center justify-start w-full gap-3 text-[#006B4F] p-3 rounded-lg`}>
-        <CheckToast />
-        <span>{message}</span>
-      </div>
-    );
-  case "error":
-    return (
-      <div className={`${transparent ? "" : "bg-[#FFE3E3]"} flex mt-4 flex-row items-center justify-start w-full gap-3 text-[#B52217] p-3 rounded-lg`}>
-        <AttencionDown />
-        <span>{message}</span>
-      </div>
-    );
+const Notification = ({ type, message, transparent, className }) => {
+  const backgroundColors = {
+    warning: transparent ? "" : "bg-[#FFFCE0]",
+    success: transparent ? "" : "bg-[#DDF9ED]",
+    error: transparent ? "" : "bg-[#FFE3E]"
   };
+
+  const textColors = {
+    warning: "text-[#B52217]",
+    success: "text-[#006B4F]",
+    error: "text-[#B52217]"
+  };
+
+  const icons = {
+    warning: <Attention />,
+    success: <CheckToast />,
+    error: <AttencionDown />
+  };
+
+  const backgroundColor = backgroundColors[type];
+  const textColor = textColors[type];
+  const icon = icons[type];
+
+  return (
+    <div
+      className={`p-3 flex items-center gap-3 ${backgroundColor} mt-4 flex-row justify-start w-full ${textColor} rounded-lg ${className}`}
+    >
+      <div className="shrink-0">
+        {icon}
+      </div>
+      <span className="text-sm lg:text-base">{message}</span>
+    </div>
+  );
 };
 
 export default Notification;
