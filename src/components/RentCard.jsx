@@ -28,7 +28,7 @@ const RentCard = ({
         <Image
           className={`${
             isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
-          } object-cover group-hover:opacity-75 duration-700 ease-in-out w-full max-w-[90px] h-full lg:max-w-[150px] rounded-lg `}
+          } object-cover group-hover:opacity-75 duration-700 ease-in-out w-full max-w-[90px] h-full lg:max-w-[150px] rounded-lg`}
           src={error ? DefaultImage : itemImage || DefaultImage}
           alt={itemName}
           width={127}
