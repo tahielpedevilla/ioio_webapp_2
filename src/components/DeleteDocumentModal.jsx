@@ -15,7 +15,7 @@ const DeleteDocumentModal = ({
             className="relative h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
             disabled={loading}
           >
-            {loading ? "Cargando..." : "Sí, eliminar"}
+            {loading ? "Eliminando..." : "Sí, eliminar"}
           </button>
           <button
             onClick={toggleDeleteDocModal}
