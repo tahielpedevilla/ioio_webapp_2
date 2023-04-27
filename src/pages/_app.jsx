@@ -5,6 +5,7 @@ import { Open_Sans } from "@next/font/google";
 import { LoadScript } from "@react-google-maps/api";
 import { LocationWrapper } from "@/context/location";
 import { CategoriesWrapper } from "@/context/categories";
+import { UserDataWrapper } from "@/context/userData";
 import { UserProvider } from "@auth0/nextjs-auth0/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -32,16 +33,18 @@ export default function App ({ Component, pageProps }) {
         }
       `}</style>
       <UserProvider>
-        <LocationWrapper>
-          <LoadScript googleMapsApiKey={GOOGLE_API_KEY} libraries={libraries}>
-            <CategoriesWrapper>
-              <Navbar />
-              <Component {...pageProps} />
-              <Footer />
-              <DownloadApp />
-            </CategoriesWrapper>
-          </LoadScript>
-        </LocationWrapper>
+        <UserDataWrapper>
+          <LocationWrapper>
+            <LoadScript googleMapsApiKey={GOOGLE_API_KEY} libraries={libraries}>
+              <CategoriesWrapper>
+                <Navbar />
+                <Component {...pageProps} />
+                <Footer />
+                <DownloadApp />
+              </CategoriesWrapper>
+            </LoadScript>
+          </LocationWrapper>
+        </UserDataWrapper>
       </UserProvider>
     </>
   );
