@@ -67,7 +67,7 @@ const Item = () => {
         </div>
         <span>{redeablePrice}</span>
         <span>{item.name}</span>
-        <Link href={`/items/${uuid}/reviews`} className="flex flex-row items-center">
+        <Link href={`/item/${uuid}/reviews`} className="flex flex-row items-center">
           <StarRating rating={item.reviews.average}/>
           <span>{item.reviews.count + " reseñas"}</span>
         </Link>

@@ -15,3 +15,19 @@ export const addItemToBasket = (basketId, itemUuid, accessToken) => {
   }
   );
 };
+
+export const createItemReview = (body, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/reviews`, {
+    method: "POST",
+    body: JSON.stringify(body),
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const getItemReviews = (itemUuid) => {
+  return fetch(`${BACKEND_URL_BASE}/reviews?target=item_${itemUuid.replaceAll("[^a-zA-Z]", "")}&page=1`);
+};
