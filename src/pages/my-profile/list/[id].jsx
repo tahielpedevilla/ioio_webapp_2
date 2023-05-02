@@ -113,7 +113,7 @@ const List = () => {
                 return (
                   <div className="flex" key={item.id}>
                     <ItemCard
-                      href="#"
+                      href={`/item/${item.uuid}`}
                       title={item.name}
                       image={item.image}
                       price={currencyToSpanish(completePrice)}

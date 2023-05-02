@@ -243,7 +243,7 @@ const MyItems = ({ items, suscribed }) => {
                     const completePrice = `$${item.price}/${item.frame.toLowerCase()} (${item.currency})`;
                     return (
                       <ItemCard
-                        href="#"
+                        href={`/item/${item.uuid}`}
                         title={item.name}
                         image={item.image}
                         key={item.id}

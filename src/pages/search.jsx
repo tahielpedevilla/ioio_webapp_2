@@ -147,7 +147,7 @@ const Search = ({ categories }) => {
                 ? <div className="grid grid-cols-[repeat(auto-fill,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">
                   {results.hits.map((hit) => (
                     <ItemCard
-                      href="#"
+                      href={`/item/${hit.uuid}`}
                       title={hit.name}
                       image={hit.indexable_thumb}
                       key={hit.id}

@@ -37,7 +37,7 @@ const ProductCarousel = ({ action, location }) => {
             title={item.name}
             image={item.image}
             price={currencyToSpanish(item.extras.price)}
-            href="#"
+            href={`/item/${item.link}`}
           />
         </div>
       ))}
