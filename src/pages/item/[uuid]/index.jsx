@@ -42,6 +42,7 @@ const Item = () => {
   const completePrice = `$${item.price}/${item.frame.toLowerCase()} (${item.currency})`;
   const redeablePrice = currencyToSpanish(completePrice);
 
+  console.log(item);
   return (<>
     <Head>
       <title>{item.name || "ioio"}</title>

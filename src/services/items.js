@@ -31,3 +31,14 @@ export const createItemReview = (body, accessToken) => {
 export const getItemReviews = (itemUuid) => {
   return fetch(`${BACKEND_URL_BASE}/reviews?target=item_${itemUuid.replaceAll("[^a-zA-Z]", "")}&page=1`);
 };
+
+export const createItem = (formData, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/item_image`, {
+    method: "POST",
+    body: formData,
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};

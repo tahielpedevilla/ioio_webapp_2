@@ -1,25 +1,29 @@
 import ModalMap from "@/components/ModalMap";
-import UpdatePhoto from "@/components/icons/UpdatePhoto";
+import Notification from "@/components/Notification";
 import { useCategoriesContext } from "@/context/categories";
 import { useLocationContext } from "@/context/location";
+import { useUserDataContext } from "@/context/userData";
+import { createItem } from "@/services/items";
 import { changeArticleType } from "@/utils/changeArticleByType";
+import { sliceCategory } from "@/utils/sliceCategory";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 const initialState = {
-  ownerId: "",
+  ownerId: undefined,
   valuation: "0f",
   value: undefined,
   price: undefined,
-  display: false,
+  display: true,
+  activity: "ACTIVE",
   currency: "MXN",
   kind: "PHYSICAL",
   automation: "REQUEST",
   fee: "VENDOR",
   payment: "VENDOR",
-  transfer: null
+  transfer: undefined
 };
 
 const time = [
@@ -30,35 +34,44 @@ const time = [
 ];
 
 const renta = [
-  { value: "", label: "Mano a mano" },
-  { value: "", label: "Entrega a domicilio" },
-  { value: "", label: "Locación a convenir" },
-  { value: "", label: "Pick up" }
+  { value: "OUTPLACE", label: "Mano a mano" },
+  { value: "DELIVERY", label: "Entrega a domicilio" },
+  { value: "ATPLACE", label: "Retiro en el lugar" },
+  { value: "", label: "Ninguno" }
 ];
 
 const Create = () => {
   const [step, setStep] = useState(2);
   const [item, setItem] = useState(initialState);
+  const [mainCategory, setMainCategory] = useState(undefined);
   const [operation, setOperation] = useState(undefined);
+
+  const nextStep = () => {
+    if (step < 2)setStep(step + 1);
+  };
+
+  const prevStep = () => {
+    if (step > 0)setStep(step - 1);
+  };
 
   const steps = [
     {
       number: 1,
       title: "Elige un típo de artículo",
       subtitle: "Así será ubicado correctamente",
-      view: <Step1 item={item} setItem={setItem} />
+      view: <Step1 item={item} setItem={setItem} setMainCategory={setMainCategory} nextStep={nextStep}/>
     },
     {
       number: 2,
       title: "Elige un tipo de operacion",
       subtitle: "Así será ubicado correctamente",
-      view: <Step2 setOperation={setOperation} />
+      view: <Step2 setOperation={setOperation} prevStep={prevStep} nextStep={nextStep} />
     },
     {
       number: 3,
       title: "Información general",
       subtitle: "Llena los siguientes campos",
-      view: <Step3 item={item} setItem={setItem} operation={operation} />
+      view: <Step3 item={item} setItem={setItem} operation={operation} mainCategory={mainCategory} prevStep={prevStep} />
     }
   ];
 
@@ -66,104 +79,105 @@ const Create = () => {
     <div className="min-h-screen">
       <div className="min-h-screen flex flex-col justify-around">
         {steps[step].view}
-        <div className="">
-          <button
-            className=""
-            onClick={() => { setStep(step - 1); }}
-
-          >
-                Atrás
-          </button>
-          {step === 5
-            ? (
-              <button
-                className=""
-              >
-                Guardar y continuar
-              </button>
-            )
-            : (
-              <button
-                className=""
-                onClick={() => { setStep(step + 1); }}
-              >
-                Siguiente
-              </button>
-            )}
-        </div>
       </div>
     </div>
   );
 };
 
-const Step1 = ({ item, setItem }) => {
+const Step1 = ({ item, setItem, setMainCategory, nextStep }) => {
   const titles = [
-    { label: "Producto o ítem", value: "Article" },
-    { label: "Servicio o Talento", value: "Service" },
-    { label: "Bienes Raíces", value: "Real_Estate" },
-    { label: "Licencia y Derechos", value: "Rights" }
+    { label: "Producto o ítem", value: "Article", indexable_filter: "Items" },
+    { label: "Servicio o Talento", value: "Service", indexable_filter: "Services and Talents" },
+    { label: "Bienes Raíces", value: "Real_Estate", indexable_filter: "Real Estate" }
   ];
 
-  const handleOnClick = (type) => {
+  const handleOnClick = (type, indexable_filter) => {
     const valuesByTypes = changeArticleType(type);
+    setMainCategory(indexable_filter);
     setItem({ ...item, ...valuesByTypes });
+    nextStep();
   };
 
   return (
-    <div>
-      {titles.map((title, index) => {
-        return (
-          <button
-            key={index}
-            onClick={() => handleOnClick(title.value)}
-          >
-            {title.label}
-          </button>
-        );
-      })}
+    <div className="">
+      <div className="flex flex-col gap-3">
+        {titles.map((title, index) => {
+          return (
+            <button
+              key={index}
+              onClick={() => handleOnClick(title.value, title.indexable_filter)}
+            >
+              {title.label}
+            </button>
+          );
+        })}
+      </div>
+      <button
+
+        onClick={nextStep}
+      >
+                Siguiente
+      </button>
     </div>
   );
 };
 
-const Step2 = ({ setOperation }) => {
+const Step2 = ({ setOperation, nextStep, prevStep }) => {
   const handleOnClick = (op) => {
     setOperation(op);
+    nextStep();
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <button
-        onClick={() => handleOnClick("rent")}
-      >
+    <div className="">
+      <div className="flex flex-col gap-3">
+        <button
+          onClick={() => handleOnClick("rent")}
+        >
             Renta
+        </button>
+        <button
+          onClick={() => handleOnClick("vent")}
+        >
+            Venta
+        </button>
+      </div>
+      <button
+
+        onClick={prevStep}
+
+      >
+                Atrás
       </button>
       <button
-        onClick={() => handleOnClick("vent")}
+
+        onClick={nextStep}
       >
-            Venta
+                Siguiente
       </button>
     </div>
   );
 };
 
-const Step3 = ({ item, setItem, operation }) => {
+const Step3 = ({ item, setItem, operation, mainCategory, prevStep }) => {
   const [showModalMap, setShowModalMap] = useState(false);
   const [formattedAddress, setFormattedAddress] = useState(undefined);
+  const [point, setPoint] = useState(null);
 
   const router = useRouter();
 
   const { location } = useLocationContext();
   const { categories } = useCategoriesContext();
+  const { userData, accessToken } = useUserDataContext();
 
-  const selectLocation = ({ lat, lang }) => { };
+  const selectLocation = ({ lat, lng }) => setPoint(`SRID=4326;POINT (${lng} ${lat})`);
 
   const toggleModalMap = () => setShowModalMap(!showModalMap);
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
-    setValue
+    formState: { errors }
   } = useForm();
 
   const handleFileChange = (event) => {
@@ -187,18 +201,18 @@ const Step3 = ({ item, setItem, operation }) => {
       formData.append("image", file, file.name);
     }
 
-    const { first_name, last_name, birthday, pronoun, location } = data;
+    formData.append("data", { ...item, ...data, userId: userData.id });
 
-    // updateProfileData({
-    //   body: {
-    //     first_name,
-    //     last_name
-    //   },
-    //   accessToken
-    // });
-
-    formData.append("data", data);
-
+    console.log({
+      ...item,
+      ...data,
+      ownerId: userData.id,
+      point
+    });
+    createItem(formData, accessToken)
+      .then(response => response.json())
+      .then(json => console.log(json))
+      .catch(() => {});
     router.push("/my-profile");
   };
 
@@ -235,124 +249,227 @@ const Step3 = ({ item, setItem, operation }) => {
               </svg>
             </div>}
         </div>
+        {errors.image && <Notification type="error" message={errors.image.message} transparent={true}/>}
         <label htmlFor="image">
           <input type="file" id="image" accept=".jpg" multiple={false} {...register("image", {
             required: {
-              value: !item.image,
-              message: "Es necesario colocar una foto de perfil."
+              value: true,
+              message: "Es necesario colocar una imagen."
             },
             onChange: (e) => handleFileChange(e)
           })} className="hidden"/>
-          <button type="none">Subir foto</button>
+          <div>Subir foto</div>
         </label>
-        <div className="">
+        <div >
           <span className="font-bold text-lg">Información general</span>
         </div>
-        <label className="flex flex-col w-full">Nombre de el item
-          <input
-            name="name"
-            type="text"
-            placeholder="Ingresa nombre del item"
+        <label className="flex flex-col w-full">Nombre de {mainCategory}
+          <input className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+            errors.name ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+          }`}
+          name="name"
+          type="text"
+          placeholder="Ingresa nombre del item"
+          {...register("name", {
+            required: true
+          })}
           />
         </label>
         <label className="flex flex-col w-full">Marca
-          <input className="" type="text" placeholder="Ingresa marca" />
+          <input className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+            errors.brand ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+          }`}
+          name="brand" type="text" placeholder="Ingresa marca" {...register("brand", {
+            required: true
+          })} />
         </label>
         <label className="flex flex-col w-full">Categoría
-          <select name="" id="">
+          <select
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.category_id ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="category_id"
+            {...register("category_id", {
+              required: true
+            })}>
             <option disabled selected value="">Selecciona una categoria</option>
-            {categories && categories.map((cat, i) => <option key={i} value="">{cat.name}</option>)}
+            {categories && categories.map((cat, i) => {
+              const subCategory = sliceCategory(cat.indexable_filter);
+              if (subCategory[0] === mainCategory && subCategory[1]) {
+                return (
+                  <option key={i} value={cat.id}>{cat.name}</option>
+                );
+              }
+              return null;
+            })}
           </select>
         </label>
         <label className="flex flex-col w-full">Palabras clave
-          <input
-            className=""
-            type="text"
-            placeholder="Ingresa palabras clave separadas por comas"
+          <input className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+            errors.keywords2 ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+          }`}
+          name="keywords2"
+          type="text"
+          placeholder="Ingresa palabras clave separadas por comas"
+          {...register("keywords2", {
+            required: false
+          })}
           /></label>
         <label className="flex flex-col w-full">
           Ubicación
-          <input type="text" value={formattedAddress} onClick={toggleModalMap} placeholder="Ubicación"/>
+          <input className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+            errors.location ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+          }`}
+
+          type="text"
+          name="location"
+          value={formattedAddress}
+          onFocus={toggleModalMap}
+          placeholder="Ubicación"
+          {...register("location", {
+            required: true
+          })}/>
         </label>
         <label className="flex flex-col w-full">Descripción
           <textarea
-            className=""
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.description ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="description"
             placeholder="Agrega una breve descripción sobre tu artículo"
             maxLength={100}
+            {...register("description", {
+              required: true
+            })}
           />
         </label>
-        <div className="">
-          <span className="font-bold text-lg">Precio de{operationName}</span>
+        <div >
+          <span className="font-bold text-lg">Precio de {operationName}</span>
         </div>
         <label className="flex flex-col w-full">Precio de {operationName} {operation === "rent" ? "en un periodo de tiempo" : ""}
-          <span className="">$</span>
           <input
-            className=""
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.price ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
             type="number"
+            name="price"
             placeholder="Precio"
+            {...register("price", {
+              required: true
+            })}
           /></label>
         {operation === "rent" && <label className="flex flex-col w-full">Unidad de tiempo
-          <select name="" id="">
+          <select
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.frame ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="frame"
+            {...register("frame", {
+              required: true
+            })}>
             {time.map((time, i) => <option key={i} value={time.value}>{time.label}</option>)}
           </select>
         </label>}
         <label className="flex flex-col w-full">Moneda
-          <select name="" id="">
-            <option >MXN</option>
+          <select
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.currency ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="currency"
+            {...register("currency", {
+              required: true
+            })}>
+            <option selected >MXN</option>
           </select>
         </label>
-        <div className="">
+        <div >
           <span className="font-bold text-lg">Ganancia</span>
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex">
-            <span className="">Precio al publico</span>
-            <span className="">$10.00 / día</span>
+            <span >Precio al publico</span>
+            <span >$10.00 / día</span>
           </div>
           <div className="flex">
-            <span className="">Comisiones</span>
-            <span className="">-$2.5.00 / día</span>
+            <span >Comisiones</span>
+            <span >-$2.5.00 / día</span>
           </div>
           <div className="flex">
-            <span className="">Tu ganancia</span>
-            <span className="">$7.5.00 / día</span>
+            <span >Tu ganancia</span>
+            <span >$7.5.00 / día</span>
           </div>
         </div>
-        <div className="">
+        <div >
           <span className="font-bold text-lg">Seguro</span>
         </div>
-        <div className="">
+        <div >
           <span className="font-bold text-lg">Opciones de pago</span>
         </div>
         <label className="flex flex-col w-full">Cuenta de referencia para recibir pago
           <input
-            className=""
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.accounts ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="accounts"
             type="text"
             placeholder="99999999999"
+            {...register("accounts", {
+              required: false
+            })}
           /></label>
         <label className="flex flex-col w-full">descripcion o instrucciones para que tus clientes realicen el pago
           <input
-            className=""
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.payment_info ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
             type="text"
+            name="payment_info"
             placeholder="descripcion o instrucciones para que tus clientes realicen el pagos"
+            {...register("payment_info", {
+              required: false
+            })}
           /></label>
-        <div className="">
+        <div >
           <span className="font-bold text-lg">Condiciones</span>
         </div>
-        <label className="flex flex-col w-full">Forma de entrega
-          <select name="" id="">
+        {mainCategory !== "Real Estate" &&
+        <label className="flex flex-col w-full">
+          Forma de entrega
+          <select
+            className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+              errors.transfer ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+            }`}
+            name="transfer"
+            {...register("transfer", {
+              required: true
+            })}>
             {renta.map((r, i) => <option key={i} value={r.value}>{r.label}</option>)}
           </select>
-        </label>
+        </label>}
         {operation === "rent" && <label className="flex flex-col w-full">Tiempo maximo de renta
-          <input type="number" />
+          <input className={`rounded border-[#BBBBBB] w-full placeholder:text-[#BBBBBB] ${
+            errors.maxtime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+          }`}
+          type="number"
+          name="maxtime"
+          {...register("maxtime", {
+            required: false
+          })} />
         </label>}
-        {operation === "rent" && <label className="flex flex-col w-full">unidad de tiempo renta
-          <select name="" id="">
-            {time.map((time, i) => <option key={i} value={time.value}>{time.label}</option>)}
-          </select>
-        </label>}
+
+        <button
+          type="submit"
+          className="relative h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+        >
+              Guardar y publicar
+        </button>
       </form>
+      <button
+
+        onClick={prevStep}
+      >
+                Atrás
+      </button>
       {showModalMap && <ModalMap toggleModal={toggleModalMap} selectLocation={selectLocation} location={location} setFormattedAddress={setFormattedAddress}/>}
     </>);
 };
