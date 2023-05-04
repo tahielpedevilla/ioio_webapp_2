@@ -476,10 +476,10 @@ const NotificationsMenu = ({ accessToken }) => {
         <DropdownMenu.Content
           onPointerDownOutside={toggleNotifications}
           onEscapeKeyDown={toggleNotifications}
-          className="bg-white w-full overflow-y-scroll max-h-[450px] overflow-x-hidden lg:rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade"
-          sideOffset={5}
+          className="bg-white w-full overflow-y-scroll max-h-[450px] overflow-x-hidden rounded-[12px] shadow-[0px_10px_38px_-10px_rgba(22,_23,_24,_0.35),_0px_10px_20px_-15px_rgba(22,_23,_24,_0.2)] will-change-[opacity,transform] data-[side=top]:animate-slideDownAndFade data-[side=right]:animate-slideLeftAndFade data-[side=bottom]:animate-slideUpAndFade data-[side=left]:animate-slideRightAndFade z-[2500]"
+          sideOffset={10}
         >
-          {notifications
+          {!notifications
             ? (
               <DropdownMenu.Item
                 className={"text-sm w-full text-[#2D2D2D] bg-white flex items-center relative outline-none"}
@@ -492,10 +492,7 @@ const NotificationsMenu = ({ accessToken }) => {
             : (notifications.map((notification, index) => {
               return (
                 <>
-                  <DropdownMenu.Item
-                    key={index}
-                    className="fixed"
-                  >
+                  <DropdownMenu.Item key={index} className="max-w-[100vw]">
                     <Link
                       onClick={() => {
                         markNotificationAsRead(notification.id);
