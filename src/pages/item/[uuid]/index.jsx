@@ -26,16 +26,15 @@ const Item = () => {
   const toggleAddItemDropdown = () => setShowAddItemDropdown(!showAddItemDropdown);
 
   useEffect(() => {
-    if (accessToken) {
-      getItemByUuid(uuid, accessToken)
-        .then((response) => response.json())
-        .then((json) => {
-          if (!json.uuid) { return router.push("/"); };
-          setItem(json);
-        })
-        .catch(() => {});
-    }
-  }, [accessToken]);
+    getItemByUuid(uuid)
+      .then((response) => response.json())
+      .then((json) => {
+        if (!json.uuid) { return router.push("/"); };
+        console.log(json);
+        setItem(json);
+      })
+      .catch(() => {});
+  }, []);
 
   if (!item) return;
 
@@ -82,13 +81,13 @@ const Item = () => {
         >
               Rentar
         </Link>
-        <AddListDropdown
+        {userData && <AddListDropdown
           accessToken={accessToken}
           toggleAddItemDropdown={toggleAddItemDropdown}
           showAddItemDropdown={showAddItemDropdown}
           userData={userData}
           itemId={item.id}
-          userId={userData.id}/>
+          userId={userData.id}/>}
         <span className="text-lg font-bold mb-6 mt-10">Quizás te pueda interesar...</span>
         {item.related.results.length !== 0
           ? <div className="grid grid-cols-[repeat(auto-fill,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">

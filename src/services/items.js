@@ -1,6 +1,6 @@
 import { BACKEND_URL_BASE } from "config";
 
-export const getItemByUuid = (uuid, accesstoken) => {
+export const getItemByUuid = (uuid) => {
   return fetch(`${BACKEND_URL_BASE}/public_items/${uuid}`);
 };
 
