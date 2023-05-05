@@ -117,7 +117,7 @@ const Reviews = () => {
                   className="flex md:min-w-[500px] w-full flex-col py-6 px-10 justify-center"
                   onSubmit={handleOnSubmit}
                 >
-                  <span className="text-black font-bold text-2xl">Escribe tu reseña</span>
+                  <span className="text-black font-bold text-base lg:text-xl">Escribe tu reseña</span>
                   <textarea
                     type="text-area"
                     name="comment"
@@ -135,11 +135,7 @@ const Reviews = () => {
                     <button
                       disabled={!rating || !comment}
                       type="submit"
-                      className={`relative h-[40px] w-full max-w-[300px] px-14 rounded-full font-semibold ${
-                        !rating || !comment
-                          ? "bg-[#F5F5F5] text-[#D9D9D9]"
-                          : "bg-[#323BD9] hover:bg-[#0D16B0] text-white"
-                      }`}
+                      className="relative bg-[#323BD9] hover:bg-[#0D16B0] text-white h-[40px] w-full max-w-[300px] px-14 rounded-full font-semibold disabled:bg-[#F5F5F5] disabled:text-[#00000040] disabled:border disabled:border-[#D9D9D9]"
                     >
                       Enviar
                     </button>
