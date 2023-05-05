@@ -30,7 +30,6 @@ const Item = () => {
       .then((response) => response.json())
       .then((json) => {
         if (!json.uuid) { return router.push("/"); };
-        console.log(json);
         setItem(json);
       })
       .catch(() => {});
