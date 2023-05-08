@@ -17,8 +17,7 @@ const InputRating = ({ rating, setRating }) => {
   };
 
   return (
-
-    <div className="flex items-center" onMouseLeave={handleStarLeave} >
+    <div className="flex items-center" onMouseLeave={handleStarLeave}>
       {[...Array(5)].map((_, i) => (
         <span
           key={i}
@@ -26,7 +25,7 @@ const InputRating = ({ rating, setRating }) => {
           onMouseEnter={() => handleStarHover(i)}
           className={`mx-1 cursor-pointer ${i < rating ? "text-yellow-400" : "text-gray-200"} ${i < hoverRating ? "text-yellow-400" : "text-gray-200"}`}
         >
-          <RateStar width="24" height="24" />
+          <RateStar className="w-6 h-6" />
         </span>
       ))}
     </div>
