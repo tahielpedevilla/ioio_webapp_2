@@ -1,22 +1,39 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { transformDate } from "@/utils/transformDate";
 import DefaultImage from "../../public/product-fallback.png";
-import Edit from "./icons/Edit";
 
 const ItemCardReview = ({
-  startDate,
-  endDate,
   itemPrice,
   itemName,
-  itemImage
+  itemImage,
+  seller
 }) => {
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const startDateFormat = transformDate(startDate);
-  const endDateFormat = transformDate(endDate);
+  if (!itemName || !itemPrice) {
+    return (
+      (<div
+        className="flex bg-gray-100 animate-pulse flex-row h-fit w-full items-center rounded-xl p-2 lg:p-3"
+      >
+        <div className="flex justify-between w-full flex-row">
+          <div className="flex flex-row gap-1 w-full">
+            <div className="w-full shrink-0 max-w-[90px] aspect-square flex lg:max-w-[100px] rounded-lg bg-gray-200 animate-pulse" />
+            <div className="flex flex-col justify-center w-full">
+              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[90%] md:max-w-[80%] w-full h-2 lg:h-3" />
+              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[95%] lg:max-w-[60%] w-full h-2 lg:h-3" />
+              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-3 max-w-[80%] lg:max-w-[40%] w-full h-2 lg:h-3" />
+              <div className="flex flex-row items-center mt-2 lg:mt-4 gap-2">
+                <div className="bg-gray-200 animate-pulse rounded-full w-6 h-7 shrink-0" />
+                <div className="bg-gray-200 animate-pulse max-w-[65%] w-full h-3 lg:h-5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>)
+    );
+  };
 
   return (
     <Link href="#" className="flex items-start group lg:max-w-[560px] justify-between bg-white rounded-xl p-4 lg:p-6">
@@ -33,21 +50,23 @@ const ItemCardReview = ({
           onLoadingComplete={() => setLoading(false)}
         />
         <div className="flex flex-col justify-center h-full w-full">
-          <span className="text-sm lg:text-lg text-[#111111]">
-            {endDateFormat === startDateFormat ? startDateFormat : startDateFormat + " - " + endDateFormat}
-          </span>
           <div className="flex flex-col mt-1 lg:mt-2">
             <span className="text-lg lg:text-2xl text-[#111111] font-semibold">{itemPrice}</span>
             <span className="text-sm lg:text-xl text-[#111111] capitalize line-clamp-1">
-              {itemName} Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam, saepe.
+              {itemName}
             </span>
+            {seller !== "" && (
+              <span className="line-clamp-2 text-[#666666] text-xs font-normal mt-[2px]">
+                {seller}
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-2 mt-2 lg:mt-4 text-[#323BD9] hover:text-[#0D16B0]">
+          {/* <div className="flex items-center gap-2 mt-2 lg:mt-4 text-[#323BD9] hover:text-[#0D16B0]">
             <Edit />
             <span className="text-sm lg:text-base font-semibold">
               Editar item
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </Link>

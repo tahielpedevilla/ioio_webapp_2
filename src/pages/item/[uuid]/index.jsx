@@ -13,7 +13,6 @@ import { ModalFull } from "@/components/Modal";
 import StarRating from "@/components/StarRating";
 import EmptyResults from "@/components/icons/EmptyResults";
 import Location from "@/components/icons/Location";
-import ButtonFilter from "@/components/ButtonFilter";
 
 const Item = () => {
   const [item, setItem] = useState(undefined);
@@ -88,16 +87,16 @@ const Item = () => {
             >
               Rentar
             </Link>
-            <AddListDropdown
+            {accessToken && <AddListDropdown
               accessToken={accessToken}
               toggleAddItemDropdown={toggleAddItemDropdown}
               showAddItemDropdown={showAddItemDropdown}
               userData={userData}
               itemId={item.id}
               userId={userData.id}
-            />
+            />}
             <span className="text-lg font-bold mb-4 mt-10">Quizás te pueda interesar...</span>
-            <div className="flex flex-row items-center gap-2 md:gap-4 mb-5">
+            {/* <div className="flex flex-row items-center gap-2 md:gap-4 mb-5">
               <ButtonFilter
                 text="Relojes"
                 selected={""}
@@ -113,7 +112,7 @@ const Item = () => {
                 selected={""}
                 onClick={""}
               />
-            </div>
+            </div> */}
             {item.related.results.length > 0
               ? (
                 <div className="grid grid-cols-[repeat(auto-fill,_minmax(160px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] justify-center gap-x-4 gap-y-6">

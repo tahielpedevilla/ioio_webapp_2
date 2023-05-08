@@ -28,6 +28,6 @@ export const createItemReview = (body, accessToken) => {
   );
 };
 
-export const getItemReviews = (itemUuid) => {
-  return fetch(`${BACKEND_URL_BASE}/reviews?target=item_${itemUuid.replaceAll("[^a-zA-Z]", "")}&page=1`);
+export const getItemReviews = (itemUuid, page) => {
+  return fetch(`${BACKEND_URL_BASE}/reviews?target=item_${itemUuid.replaceAll("[^a-zA-Z]", "")}&page=${page ?? "1"}`);
 };

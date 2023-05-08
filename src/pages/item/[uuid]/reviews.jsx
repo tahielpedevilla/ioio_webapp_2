@@ -8,6 +8,7 @@ import { Modal } from "@/components/Modal";
 import ReviewCard from "@/components/ReviewCard";
 import PlusCircle from "@/components/icons/PlusCircle";
 import ItemCardReview from "@/components/ItemCardReview";
+import { currencyToSpanish } from "@/utils/transformPrice";
 
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);
@@ -15,6 +16,8 @@ const Reviews = () => {
   const [comment, setComment] = useState("");
   const [rating, setRating] = useState(0);
   const [item, setItem] = useState({});
+  const [nextPage, setNextPage] = useState(null);
+  const [loadingMoreResults, setLoadingMoreResults] = useState(false);
 
   const router = useRouter();
   const { uuid } = router.query;
@@ -32,26 +35,21 @@ const Reviews = () => {
   };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const reviewsResponse = await getItemReviews(uuid);
-        const reviewsJson = await reviewsResponse.json();
-        setReviews(reviewsJson);
+    getItemReviews(uuid)
+      .then(res => res.json())
+      .then(json => setReviews(json))
+      .catch(() => {});
 
-        const itemResponse = await getItemByUuid(uuid, accessToken);
-        const itemJson = await itemResponse.json();
-        if (!itemJson.uuid) {
-          router.push("/");
+    getItemByUuid(uuid)
+      .then(res => res.json())
+      .then(json => {
+        if (!json.uuid) {
+          return router.push("/");
         }
-        setItem(itemJson);
-      } catch (error) {
-        console.error(error);
+        setItem(json);
       }
-    };
-
-    if (accessToken) {
-      fetchData();
-    }
+      )
+      .catch(() => {});
   }, [accessToken, uuid]);
 
   const handleOnSubmit = async (e) => {
@@ -61,14 +59,12 @@ const Reviews = () => {
     const body = {
       comment,
       rate: rating,
-      target: `item_${item.id}`,
+      target: `item_${item.uuid}`,
       reviewer_id: userData.id
     };
 
     try {
-      const response = await createItemReview(body, accessToken);
-      const json = await response.json();
-      console.log(json);
+      await createItemReview(body, accessToken);
       setIsOpen(false);
     } catch (error) {
       console.error(error);
@@ -80,6 +76,21 @@ const Reviews = () => {
     e.target.style.height = "auto";
     e.target.style.height = e.target.scrollHeight + "px";
   };
+
+  const getMoreReviews = () => {
+    setLoadingMoreResults(true);
+    getItemReviews(uuid, nextPage)
+      .then(res => res.json())
+      .then((res) => {
+        setNextPage(res.next);
+        setReviews([...reviews, ...res.results]);
+        setLoadingMoreResults(false);
+      })
+      .catch((error) => console.error("Error message:", error));
+  };
+
+  const completePrice = `$${item.price}${item.frame ? "/" + item.frame.toLowerCase() : ""} (${item.currency})`;
+  const redeablePrice = currencyToSpanish(completePrice);
 
   return (
     <>
@@ -95,22 +106,19 @@ const Reviews = () => {
               </h1>
             </div>
             <ItemCardReview
-              startDate="20 de enero"
-              endDate="27 de enero"
-              itemPrice="$600 MXN"
-              itemName="Smart Watch Negro"
-              anotherPersonCompleteName="hola"
-              anotherPersonImage="/product-fallback.png"
-              itemImage="/product-fallback.png"
+              itemPrice={redeablePrice}
+              itemName={item.name}
+              itemImage={item.image}
+              seller={item.brand}
             />
-            <button
+            {userData && <button
               onClick={toggleModal}
               className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0] mt-8"
             >
               <PlusCircle />
               <span className="font-semibold">Escribir una reseña</span>
-            </button>
-            <ListOfReviews reviews={reviews} />
+            </button>}
+            <ListOfReviews reviews={reviews} nextPage={nextPage} getMoreReviews={getMoreReviews} loadingMoreResults={loadingMoreResults} />
             {isOpen && (
               <Modal toggleModal={toggleModal}>
                 <form
@@ -156,7 +164,7 @@ const Reviews = () => {
   );
 };
 
-const ListOfReviews = ({ reviews }) => {
+const ListOfReviews = ({ reviews, nextPage, getMoreReviews, loadingMoreResults }) => {
   return (
     <div className="flex flex-col justify-center">
       <div className="mt-8 grid grid-cols-[repeat(auto-fill,_minmax(246px,1fr))] justify-center gap-x-4 gap-y-6">
@@ -169,11 +177,13 @@ const ListOfReviews = ({ reviews }) => {
           author={"Elias"}
         />
       </div>
-      <button
+      {nextPage && <button
+        onClick={getMoreReviews}
+        disabled={loadingMoreResults}
         className="w-full rounded-full px-6 py-2 mx-auto max-w-sm border-2 border-[#323BD9] text-[#323BD9] hover:text-[#0D16B0] font-semibold mt-12"
       >
-        Ver más reseñas
-      </button>
+        {loadingMoreResults ? "Cargando" : "Ver más reseñas"}
+      </button>}
     </div>
   );
 };
