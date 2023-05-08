@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Modal } from "./Modal";
 import StarRating from "./StarRating";
 
-const ReviewCard = ({ comments, rating, author }) => {
+const ReviewCard = ({ comments, rating, author, className = "" }) => {
   const [showCompleteReviewModal, setShowCompleteReviewModal] = useState();
 
   const toggleModal = () => setShowCompleteReviewModal(!showCompleteReviewModal);
@@ -10,7 +10,7 @@ const ReviewCard = ({ comments, rating, author }) => {
   return (
     <>
       <div
-        className="flex-none snap-start w-fit min-w-0 max-w-[246px] max-h-[178px] relative flex-col justify-center items-center py-7 px-4 lg:py-10 lg:px-12 gap-8 h-fit rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] hover:cursor-pointer"
+        className={`flex-none snap-start w-fit min-w-0 max-w-[246px] max-h-[178px] relative flex-col justify-center items-center py-7 px-4 lg:py-10 lg:px-12 gap-8 h-fit rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] hover:cursor-pointer ${className}`}
         onClick={toggleModal}
       >
         <div className="flex flex-col items-center">

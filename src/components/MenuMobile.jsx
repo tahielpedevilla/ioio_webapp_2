@@ -51,7 +51,7 @@ const MenuMobile = ({ user, downloadlink }) => {
       {isOpen && (
         <nav className="bg-white flex flex-col max-w-[100vw] w-full overflow-y-scroll lg:hidden h-[calc(100vh_-_73px)] bottom-0 fixed z-[2000] left-0 right-0 pb-[52px]">
           <ul>
-            {!user.uuid && (
+            {!user?.uuid && (
               <div className="flex items-center gap-8 px-6 py-4 border-b border-b-[#EEEEEE]">
                 <Link
                   href="/api/auth/login"
@@ -96,7 +96,7 @@ const AccordionComponent = ({ user, toggleMenu }) => {
 
   return (
     <Accordion.Root className="w-full" type="single" collapsible>
-      {user.uuid && (
+      {user?.uuid && (
         <AccordionItem value="user">
           <AccordionTrigger>
             <div
