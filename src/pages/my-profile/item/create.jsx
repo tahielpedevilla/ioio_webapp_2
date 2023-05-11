@@ -14,6 +14,7 @@ import Notification from "@/components/Notification";
 import Camera from "@/components/icons/Camera";
 import DefaultIconForm from "@/components/icons/DefaultIconForm";
 import Cards from "@/components/icons/Cards";
+import ArrowRightDropdown from "@/components/icons/ArrowRightDropdown";
 
 const initialState = {
   ownerId: undefined,
@@ -45,13 +46,13 @@ const renta = [
 ];
 
 const Create = () => {
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(0);
   const [item, setItem] = useState(initialState);
   const [mainCategory, setMainCategory] = useState(undefined);
   const [operation, setOperation] = useState(undefined);
 
   const nextStep = () => {
-    if (step < 2) setStep(step + 1);
+    if (step < 1) setStep(step + 1);
   };
 
   const prevStep = () => {
@@ -69,21 +70,18 @@ const Create = () => {
           setItem={setItem}
           setMainCategory={setMainCategory}
           nextStep={nextStep}
+          setOperation={setOperation}
+          operation={operation}
+          prevStep={prevStep}
         />
       )
     },
     {
       number: 2,
-      title: "Elige un tipo de operacion",
-      subtitle: "Así será ubicado correctamente",
-      view: <Step2 setOperation={setOperation} prevStep={prevStep} nextStep={nextStep} />
-    },
-    {
-      number: 3,
       title: "Información general",
       subtitle: "Llena los siguientes campos",
       view: (
-        <Step3
+        <Step2
           item={item}
           setItem={setItem}
           operation={operation}
@@ -102,7 +100,7 @@ const Create = () => {
       <>
         <main className="bg-[#FBFBFB] py-16">
           <div className="xl:container px-6 mx-auto custom-scrollbar">
-            <div className="min-h-screen flex flex-col justify-around">
+            <div className="flex flex-col justify-around">
               {steps[step].view}
             </div>
           </div>
@@ -112,58 +110,70 @@ const Create = () => {
   );
 };
 
-const Step1 = memo(({ item, setItem, setMainCategory, nextStep }) => {
+const Step1 = memo(({ item, setItem, setOperation, setMainCategory, nextStep, operation }) => {
   const titles = [
-    { label: "Producto o ítem", value: "Article", indexable_filter: "Items" },
-    { label: "Servicio o Talento", value: "Service", indexable_filter: "Services and Talents" },
-    { label: "Bienes Raíces", value: "Real_Estate", indexable_filter: "Real Estate" }
+    { label: "Producto o ítem", value: "Article", indexable_filter: "Items", image: "/coche.png" },
+    { label: "Servicio o Talento", value: "Service", indexable_filter: "Services and Talents", image: "/coche.png" },
+    { label: "Bienes Raíces", value: "Real_Estate", indexable_filter: "Real Estate", image: "/coche.png" }
   ];
 
-  const handleOnClick = (type, indexable_filter) => {
+  const handleOnClick = (type, indexable_filter, op) => {
     const valuesByTypes = changeArticleType(type);
     setMainCategory(indexable_filter);
     setItem({ ...item, ...valuesByTypes });
     nextStep();
+    setOperation(op);
   };
 
+  const [isLoading, setLoading] = useState(true);
+
   return (
-    <div>
-      <div className="flex flex-col gap-3">
+    <div className="flex flex-col">
+      <h1 className="text-2xl lg:text-[28px] font-bold">¿Que quieres publicar?</h1>
+      <div className="flex flex-col gap-6 mt-6">
+        <button
+          className={`flex items-center justify-between lg:max-w-[400px] bg-white shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "rent" ? "bg-[#EBF6FF]" : ""}`}
+          onClick={() => handleOnClick("rent")}
+        >
+          <span className="text-lg lg:text-2xl font-semibold text-black">Renta</span>
+          <ArrowRightDropdown />
+        </button>
+        <button
+          className={`flex items-center justify-between lg:max-w-[400px] bg-white shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "vent" ? "bg-[#EBF6FF]" : ""}`}
+          onClick={() => handleOnClick("vent")}
+        >
+          <span className="text-lg lg:text-2xl font-semibold text-black">Venta</span>
+          <ArrowRightDropdown />
+        </button>
+      </div>
+      <h1 className="mt-10 text-2xl lg:text-[28px] font-bold">Selecciona un tipo de item</h1>
+      <div className="flex flex-row gap-7 mt-6">
         {titles.map((title, index) => {
           return (
-            <button key={index} onClick={() => handleOnClick(title.value, title.indexable_filter)}>
-              {title.label}
+            <button key={index} onClick={() => handleOnClick(title.value, title.indexable_filter)} className="w-[80px] lg:w-[140px] flex flex-col justify-between items-center">
+              <div className="w-[80px] lg:w-[140px] h-[80px] lg:h-[140px] shadow-[0px_0px_4px_0px_rgba(0,0,0,25%)] flex items-center justify-center rounded-full overflow-hidden">
+                <Image
+                  className={`${
+                    isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
+                  } object-cover w-[42px] h-[42px] lg:w-[73px] lg:h-[73px]`}
+                  src={title.image}
+                  alt={title.label}
+                  width={73}
+                  height={73}
+                  onLoadingComplete={() => setLoading(false)}
+                />
+              </div>
+              <span className="line-clamp-2 mt-2 text-center text-[#111111] text-xs lg:text-sm">
+                {title.label}
+              </span>
             </button>
           );
         })}
       </div>
-      <button onClick={nextStep}>Siguiente</button>
-    </div>
-  );
-});
-
-const Step2 = memo(({ setOperation, nextStep, prevStep }) => {
-  const handleOnClick = (op) => {
-    setOperation(op);
-    nextStep();
-  };
-
-  return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col gap-3">
-        <button onClick={() => handleOnClick("rent")}>Renta</button>
-        <button onClick={() => handleOnClick("vent")}>Venta</button>
-      </div>
-      <div className="flex flex-col gap-4 mt-8">
+      <div className="flex flex-col items-center gap-4 mt-12">
         <button
-          className="font-semibold text-sm text-[#323BD9] hover:text-[#0D16B0]"
-          onClick={prevStep}
-        >
-          Atrás
-        </button>
-        <button
-          type="submit"
-          className="relative h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+          onClick={() => nextStep()}
+          className="relative h-[40px] px-14 w-full rounded-full lg:max-w-[400px] font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
         >
           Siguiente
         </button>
@@ -172,7 +182,7 @@ const Step2 = memo(({ setOperation, nextStep, prevStep }) => {
   );
 });
 
-const Step3 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
+const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
   const [showModalMap, setShowModalMap] = useState(false);
   const [formattedAddress, setFormattedAddress] = useState(undefined);
   const [point, setPoint] = useState(null);
@@ -600,7 +610,7 @@ const Step3 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
             />
           </label>
         )}
-        <div className="flex flex-col gap-4 mt-8 self-center">
+        <div className="flex items-center flex-col gap-4 mt-8">
           <button
             className="font-semibold text-sm text-[#323BD9] hover:text-[#0D16B0]"
             onClick={prevStep}
@@ -609,7 +619,7 @@ const Step3 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
           </button>
           <button
             type="submit"
-            className="relative h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+            className="h-[40px] px-8 lg:max-w-[400px] w-full rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
           >
             Guardar y publicar
           </button>
