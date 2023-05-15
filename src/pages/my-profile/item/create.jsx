@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { createItem } from "@/services/items";
 import { useCategoriesContext } from "@/context/categories";
@@ -15,10 +15,12 @@ import Camera from "@/components/icons/Camera";
 import DefaultIconForm from "@/components/icons/DefaultIconForm";
 import Cards from "@/components/icons/Cards";
 import ArrowRightDropdown from "@/components/icons/ArrowRightDropdown";
+import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
+import { changeToRedeablePluralFrame, convertTimeToSeconds } from "@/utils/transformDate";
 
 const initialState = {
   ownerId: undefined,
-  valuation: "0f",
+  valuation: 0,
   value: undefined,
   price: undefined,
   display: true,
@@ -32,6 +34,7 @@ const initialState = {
 };
 
 const time = [
+  { value: "hour", label: "Hora" },
   { value: "day", label: "Día" },
   { value: "week", label: "Semana" },
   { value: "month", label: "Mes" },
@@ -69,6 +72,7 @@ const Create = () => {
           item={item}
           setItem={setItem}
           setMainCategory={setMainCategory}
+          mainCategory={mainCategory}
           nextStep={nextStep}
           setOperation={setOperation}
           operation={operation}
@@ -110,19 +114,27 @@ const Create = () => {
   );
 };
 
-const Step1 = memo(({ item, setItem, setOperation, setMainCategory, nextStep, operation }) => {
+const Step1 = memo(({ item, setItem, setOperation, operation, setMainCategory, nextStep, mainCategory }) => {
   const titles = [
     { label: "Producto o ítem", value: "Article", indexable_filter: "Items", image: "/coche.png" },
     { label: "Servicio o Talento", value: "Service", indexable_filter: "Services and Talents", image: "/coche.png" },
     { label: "Bienes Raíces", value: "Real_Estate", indexable_filter: "Real Estate", image: "/coche.png" }
   ];
 
-  const handleOnClick = (type, indexable_filter, op) => {
-    const valuesByTypes = changeArticleType(type);
-    setMainCategory(indexable_filter);
-    setItem({ ...item, ...valuesByTypes });
-    nextStep();
+  const handleOnOperationClick = (op) => {
     setOperation(op);
+  };
+
+  const handleOnCategoryClick = (type, indexable_filter) => {
+    const valuesByTypes = changeArticleType(type);
+    setItem({ ...item, ...valuesByTypes });
+    setMainCategory(indexable_filter);
+  };
+
+  const clickOnNext = () => {
+    if (operation) {
+      nextStep();
+    }
   };
 
   const [isLoading, setLoading] = useState(true);
@@ -132,15 +144,15 @@ const Step1 = memo(({ item, setItem, setOperation, setMainCategory, nextStep, op
       <h1 className="text-2xl lg:text-[28px] font-bold">¿Que quieres publicar?</h1>
       <div className="flex flex-col gap-6 mt-6">
         <button
-          className={`flex items-center justify-between lg:max-w-[400px] bg-white shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "rent" ? "bg-[#EBF6FF]" : ""}`}
-          onClick={() => handleOnClick("rent")}
+          className={`flex items-center justify-between lg:max-w-[400px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "rent" ? "bg-[#EBF6FF]" : "bg-white"}`}
+          onClick={() => handleOnOperationClick("rent")}
         >
           <span className="text-lg lg:text-2xl font-semibold text-black">Renta</span>
           <ArrowRightDropdown />
         </button>
         <button
-          className={`flex items-center justify-between lg:max-w-[400px] bg-white shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "vent" ? "bg-[#EBF6FF]" : ""}`}
-          onClick={() => handleOnClick("vent")}
+          className={`flex items-center justify-between lg:max-w-[400px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-lg p-4 lg:p-6 ${operation === "vent" ? "bg-[#EBF6FF]" : "bg-white"}`}
+          onClick={() => handleOnOperationClick("vent")}
         >
           <span className="text-lg lg:text-2xl font-semibold text-black">Venta</span>
           <ArrowRightDropdown />
@@ -150,8 +162,8 @@ const Step1 = memo(({ item, setItem, setOperation, setMainCategory, nextStep, op
       <div className="flex flex-row gap-7 mt-6">
         {titles.map((title, index) => {
           return (
-            <button key={index} onClick={() => handleOnClick(title.value, title.indexable_filter)} className="w-[80px] lg:w-[140px] flex flex-col justify-between items-center">
-              <div className="w-[80px] lg:w-[140px] h-[80px] lg:h-[140px] shadow-[0px_0px_4px_0px_rgba(0,0,0,25%)] flex items-center justify-center rounded-full overflow-hidden">
+            <button key={index} onClick={() => handleOnCategoryClick(title.value, title.indexable_filter)} className="w-[80px] lg:w-[140px] flex flex-col justify-between items-center">
+              <div className={`w-[80px] lg:w-[140px] h-[80px] lg:h-[140px] shadow-[0px_0px_4px_0px_rgba(0,0,0,25%)] flex items-center justify-center rounded-full overflow-hidden ${mainCategory === title.indexable_filter ? "bg-[#EBF6FF]" : "bg-white"}`}>
                 <Image
                   className={`${
                     isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
@@ -172,7 +184,7 @@ const Step1 = memo(({ item, setItem, setOperation, setMainCategory, nextStep, op
       </div>
       <div className="flex flex-col items-center gap-4 mt-12">
         <button
-          onClick={() => nextStep()}
+          onClick={clickOnNext}
           className="relative h-[40px] px-14 w-full rounded-full lg:max-w-[400px] font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
         >
           Siguiente
@@ -186,6 +198,8 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
   const [showModalMap, setShowModalMap] = useState(false);
   const [formattedAddress, setFormattedAddress] = useState(undefined);
   const [point, setPoint] = useState(null);
+  const [paymentSelected, setPaymentSelected] = useState("appPayment");
+  const [redeableFrame, setRedeableFrame] = useState(undefined);
 
   const router = useRouter();
 
@@ -224,19 +238,17 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
       formData.append("image", file, file.name);
     }
 
-    formData.append("data", { ...item, ...data, userId: userData.id });
-
-    console.log({
+    formData.append("data", JSON.stringify({
       ...item,
       ...data,
       ownerId: userData.id,
-      point
-    });
+      point,
+      maxTime: convertTimeToSeconds(data.maxtime, redeableFrame)
+    }));
+
     createItem(formData, accessToken)
-      .then((response) => response.json())
-      .then((json) => console.log(json))
+      .then(router.push("/my-profile"))
       .catch(() => {});
-    router.push("/my-profile");
   };
 
   const operationName = operation === "vent" ? "venta" : "renta";
@@ -255,7 +267,7 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
                 <Image
                   priority
                   src={item.image}
-                  alt={item.description}
+                  alt="imagen de item"
                   width={240}
                   height={240}
                   className="object-cover aspect-square"
@@ -284,7 +296,7 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
               transparent={true}
             />
           )}
-          <label htmlFor="image">
+          <label htmlFor="image" onClick={() => setItem({ ...item, image: null })} >
             <input
               type="file"
               id="image"
@@ -480,6 +492,7 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
               }`}
               type="number"
               name="price"
+              min={0}
               placeholder="Precio"
               {...register("price", {
                 required: true
@@ -494,11 +507,16 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
                 className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
                   errors.frame ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
                 }`}
+                defaultValue=""
                 name="frame"
                 {...register("frame", {
+                  onChange: (e) => { setRedeableFrame(e.target.value); },
                   required: true
                 })}
               >
+                <option value="" disabled >
+                    selecciona una opción
+                </option>
                 {time.map((time, i) => (
                   <option key={i} value={time.value}>
                     {time.label}
@@ -529,51 +547,90 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
           <span className="font-bold text-lg text-black">Métodos de pago</span>
         </div>
 
-        <PaymentSelector />
+        <div className="flex flex-col items-center lg:flex-row gap-4 lg:gap-8 mt-3">
+          <button
+            type="button"
+            className={`flex flex-col items-center justify-center gap-1 rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] py-6 lg:max-w-[300px] w-full ${paymentSelected === "appPayment" ? "bg-[#EBF6FF] font-semibold" : "bg-white"}`}
+            onClick={() => setPaymentSelected("appPayment")}
+          >
+            <Cards />
+            <span className="text-lg">Pagar en la app</span>
+          </button>
+          <button
+            type="button"
+            className={`flex flex-col items-center justify-center gap-1 rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] py-6 lg:max-w-[300px] w-full ${paymentSelected === "externalPayment" ? "bg-[#EBF6FF] font-semibold" : "bg-white"}`}
+            onClick={() => setPaymentSelected("externalPayment")}
+          >
+            <Cards />
+            <span className="text-lg">Pago externo</span>
+          </button>
+        </div>
 
         <div className="flex flex-row items-center gap-2 mt-8 mb-4">
           <DefaultIconForm />
           <span className="font-bold text-lg text-black">Opciones de pago</span>
         </div>
-
-        <div className="flex flex-col lg:flex-row lg:gap-12 mt-3">
-          <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
+        {paymentSelected === "externalPayment" &&
+          <div className="flex flex-col lg:flex-row lg:gap-12 mt-3">
+            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
           Cuenta de referencia para recibir pago
-            <input
-              className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                errors.accounts ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
-              }`}
-              name="accounts"
-              type="text"
-              placeholder="99999999999"
-              {...register("accounts", {
-                required: false
-              })}
-            />
-          </label>
-          <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
+              <input
+                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
+                  errors.accounts ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                }`}
+                name="accounts"
+                type="text"
+                placeholder="99999999999"
+                {...register("accounts", {
+                  required: false
+                })}
+              />
+            </label>
+            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
             Descripcion para que tus clientes realicen el pago
-            <input
-              className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                errors.payment_info
-                  ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]"
-                  : ""
-              }`}
-              type="text"
-              name="payment_info"
-              placeholder="Descripcion para que tus clientes realicen el pago"
-              {...register("payment_info", {
-                required: false
-              })}
-            />
-          </label>
-        </div>
+              <input
+                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
+                  errors.payment_info
+                    ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]"
+                    : ""
+                }`}
+                type="text"
+                name="payment_info"
+                placeholder="Descripcion para que tus clientes realicen el pago"
+                {...register("payment_info", {
+                  required: false
+                })}
+              />
+            </label>
+          </div>
+        }
 
-        <div className="flex flex-row items-center gap-2 mt-8 mb-4">
-          <DefaultIconForm />
-          <span className="font-bold text-lg text-black">Opciones de pago</span>
-        </div>
-        {mainCategory !== "Real Estate" && (
+        {operation === "rent" && (
+          <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
+            Tiempo maximo de renta
+            <div className="flex items-center gap-2">
+              <input
+                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
+                  errors.maxtime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                }`}
+                type="number"
+                name="maxtime"
+                placeholder="111"
+                min={0}
+                {...register("maxtime", {
+                  required: false
+                })}
+              />
+              <span className="text-sm">{changeToRedeablePluralFrame(redeableFrame)}</span>
+            </div>
+          </label>
+        )}
+        {mainCategory !== "Real Estate" && (<>
+          <div className="flex flex-row items-center gap-2 mt-8 mb-4">
+            <DefaultIconForm />
+            <span className="font-bold text-lg text-black">Metodo de entrega</span>
+          </div>
+
           <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
             Forma de entrega
             <select
@@ -594,22 +651,9 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
               ))}
             </select>
           </label>
+        </>
         )}
-        {operation === "rent" && (
-          <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
-            Tiempo maximo de renta
-            <input
-              className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                errors.maxtime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
-              }`}
-              type="number"
-              name="maxtime"
-              {...register("maxtime", {
-                required: false
-              })}
-            />
-          </label>
-        )}
+
         <div className="flex items-center flex-col gap-4 mt-8">
           <button
             className="font-semibold text-sm text-[#323BD9] hover:text-[#0D16B0]"
@@ -637,34 +681,4 @@ const Step2 = memo(({ item, setItem, operation, mainCategory, prevStep }) => {
   );
 });
 
-const PaymentSelector = () => {
-  const [paymentSelected, setPaymentSelected] = useState("");
-
-  useEffect(() => {
-    setPaymentSelected("appPayment");
-
-    return () => {
-      setPaymentSelected("appPayment");
-    };
-  }, []);
-
-  return (
-    <div className="flex flex-col items-center lg:flex-row gap-4 lg:gap-8 mt-3">
-      <button
-        className={`flex flex-col items-center justify-center gap-1 rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] py-6 lg:max-w-[300px] bg-white w-full ${paymentSelected === "appPayment" ? "bg-[#EBF6FF] font-semibold" : ""}`}
-        onClick={() => setPaymentSelected("appPayment")}
-      >
-        <Cards />
-        <span className="text-lg">Pagar en la app</span>
-      </button>
-      <button
-        className={`flex flex-col items-center justify-center gap-1 rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] py-6 lg:max-w-[300px] bg-white w-full ${paymentSelected === "externalPayment" ? "bg-[#EBF6FF] font-semibold" : ""}`}
-        onClick={() => setPaymentSelected("externalPayment")}
-      >
-        <Cards />
-        <span className="text-lg">Pago externo</span>
-      </button>
-    </div>
-  );
-};
-export default Create;
+export default withPageAuthRequired(Create);

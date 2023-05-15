@@ -232,21 +232,21 @@ const MyItems = ({ items, suscribed }) => {
         )
         : (
           <div className="flex flex-col">
-            <Link href="#" className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
+            <Link href="/my-profile/item/create" className="flex gap-3 text-[#323BD9] hover:text-[#0D16B0]">
               <PlusCircle />
               <span className="font-semibold">Agregar un nuevo item</span>
             </Link>
             <div className="flex snap-proximity overflow-visible snap-x scroll-pl-4 space-x-4 lg:scroll-pl-5 lg:space-x-5 overflow-x-auto py-6">
-              {items.length
+              {items.results?.length
                 ? (
-                  items.map((item) => {
+                  items.results.map((item, index) => {
                     const completePrice = `$${item.price}/${item.frame.toLowerCase()} (${item.currency})`;
                     return (
                       <ItemCard
                         href={`/item/${item.uuid}`}
                         title={item.name}
                         image={item.image}
-                        key={item.id}
+                        key={index}
                         price={currencyToSpanish(completePrice)}
                       />);
                   })
