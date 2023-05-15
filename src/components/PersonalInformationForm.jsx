@@ -115,12 +115,11 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
           {userData.image && <UpdatePhoto className="w-5 h-5 lg:w-8 lg:h-8 relative left-[70px] bottom-[22px] lg:bottom-[26px]"/>}
         </label>
         <span className="text-2xl lg:text-3xl font-bold">
-                ¡Hola
-          {userData.user.first_name ? ", " : ""}
+            ¡Hola {userData.user.first_name ? ", " : ""}
           <span className="text-[#323BD9]">
             {userData.user.first_name ? userData.user.first_name : ""}
           </span>
-                  !
+            !
         </span>
       </div>
       {errors.image && <Notification type="error" message={errors.image.message} transparent={true}/>}
@@ -136,7 +135,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
                 htmlFor="first_name"
                 className="block text-sm leading-relaxed text-[#666666]"
               >
-                      Nombre
+                Nombre
               </label>
               <input
                 type="text"
@@ -163,7 +162,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
                 htmlFor="lastName"
                 className="block text-sm leading-relaxed text-[#666666]"
               >
-                      Apellido
+                Apellido
               </label>
               <input
                 type="text"
@@ -189,7 +188,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
           <div className="flex flex-col lg:flex-row gap-2 lg:gap-14">
             <div className="lg:w-1/3">
               <label htmlFor="email" className="block text-sm leading-relaxed text-[#666666]">
-                      E-mail
+                E-mail
               </label>
               <input
                 type="text"
@@ -205,7 +204,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
                 htmlFor="birthday"
                 className="block text-sm leading-relaxed text-[#666666]"
               >
-                      Fecha de nacimiento
+                Fecha de nacimiento
               </label>
               <input
                 type="date"
@@ -228,7 +227,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
                 htmlFor="pronoun"
                 className="block text-sm leading-relaxed text-[#666666]"
               >
-                      Pronombres preferidos
+                Pronombres preferidos
               </label>
               <select
                 id="pronoun"
@@ -258,7 +257,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
               htmlFor="location"
               className="block text-sm leading-relaxed text-[#666666]"
             >
-                    Selecciona tu ubicación
+              Selecciona tu ubicación
             </label>
             <LocationSelect handleLocationSelect={handleLocationSelect} selectedLocation={selectedLocation} />
           </div>
@@ -267,7 +266,7 @@ const PersonalInformationForm = ({ userData, user, isNewUser, setUserData, acces
               htmlFor="location"
               className="block text-sm leading-relaxed text-[#666666]"
             >
-                    O busca una localidad
+              O busca una localidad
             </label>
             <Autocomplete options={{ componentRestrictions: { country: "mx" } }} value={selectedLocation}
               onChange={(event, value) => {

@@ -8,3 +8,25 @@ export const transformDate = (date) => {
 
   return `${day} de ${month}`;
 };
+
+export const changeToRedeablePluralFrame = (name) => {
+  switch (name) {
+  case "hour": return "Horas";
+  case "day": return "Dias";
+  case "week": return "Semanas";
+  case "month": return "Meses";
+  case "year": return "Años";
+  default: return "";
+  }
+};
+
+export const convertTimeToSeconds = (quantity, interval) => {
+  switch (interval) {
+  case "hour": return quantity * 3600;
+  case "day": return quantity * 86400;
+  case "week": return quantity * 604800;
+  case "month": return quantity * 2592000;
+  case "year": return quantity * 31536000;
+  default: return 0;
+  }
+};

@@ -13,7 +13,7 @@ const ItemCard = ({ title, image, price, seller = "", href }) => {
         <Image
           className={`${
             isLoading ? "grayscale blur-xl scale-110" : "grayscale-0 blur-0 scale-100"
-          } object-cover group-hover:opacity-75 duration-700 ease-in-out aspect-square w-full`}
+          } object-cover group-hover:opacity-75 duration-700 ease-in-out aspect-square w-full max-w-[200px]`}
           src={error ? DefaultImage : image || DefaultImage}
           alt={title}
           width={200}
