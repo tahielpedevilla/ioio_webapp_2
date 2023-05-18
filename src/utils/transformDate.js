@@ -49,14 +49,6 @@ export const convertISOToRedeableDateAndTime = (ISOdate) => {
 
   const hours = fechaHoraObjeto.getHours();
   const minutes = fechaHoraObjeto.getMinutes();
-  // let period = "AM";
-
-  // if (hours >= 12) {
-  //   period = "PM";
-  //   if (hours > 12) {
-  //     hours -= 12;
-  //   }
-  // }
 
   const formattedTime = `${hours}:${minutes.toString().padStart(2, "0")}`;
 

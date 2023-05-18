@@ -121,7 +121,7 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
     sendMessage(formData, accessToken)
       .catch(err => {
         console.log(err);
-        setError("Ha ocurrido un error al subir enviar el mensaje. Intente de nuevo más tarde.");
+        setError("Ha ocurrido un error al enviar el mensaje. Intente de nuevo más tarde.");
       }
       )
       .then(() => setSendingMessage(false));
