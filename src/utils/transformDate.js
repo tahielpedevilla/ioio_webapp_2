@@ -30,3 +30,43 @@ export const convertTimeToSeconds = (quantity, interval) => {
   default: return 0;
   }
 };
+
+export const convertISOToRedeableDateAndTime = (ISOdate) => {
+  const fechaHoraObjeto = new Date(ISOdate);
+
+  const day = fechaHoraObjeto.getDate();
+
+  const months = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+  ];
+
+  const month = months[fechaHoraObjeto.getMonth()];
+
+  const year = fechaHoraObjeto.getFullYear();
+
+  const formattedDate = `${day} / ${month} / ${year}`;
+
+  const hours = fechaHoraObjeto.getHours();
+  const minutes = fechaHoraObjeto.getMinutes();
+  // let period = "AM";
+
+  // if (hours >= 12) {
+  //   period = "PM";
+  //   if (hours > 12) {
+  //     hours -= 12;
+  //   }
+  // }
+
+  const formattedTime = `${hours}:${minutes.toString().padStart(2, "0")}`;
+
+  return { date: formattedDate, time: formattedTime };
+};
+
+export const getTime = (ISOdate) => {
+  try {
+    return ISOdate.split("T")[1].split(":")[0] + ":" + ISOdate.split("T")[1].split(":")[1];
+  } catch {
+    return "";
+  }
+};

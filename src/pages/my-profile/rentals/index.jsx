@@ -172,6 +172,7 @@ const RentalsList = ({ results, userData }) => {
               anotherPersonImage={isIncoming ? rent.landlord.image : rent.tenant.image}
               itemImage={rent.item.image}
               isIncoming={isIncoming}
+              href={`/my-profile/rentals/${rent.uuid}`}
             />
           );
         })}

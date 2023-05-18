@@ -20,7 +20,7 @@ export const currencyToSpanish = (priceItem) => {
   return priceItem;
 };
 
-const timeToSpanish = (time) => {
+export const timeToSpanish = (time) => {
   switch (time) {
   case "/day ":
     return "/día ";
@@ -30,7 +30,28 @@ const timeToSpanish = (time) => {
     return "/semana ";
   case "/month ":
     return "/mes ";
+  case "/year ":
+    return "/año ";
   case "/none":
+    return "";
+  default:
+    return "";
+  }
+};
+
+export const timeToPluralSpanish = (time, units) => {
+  switch (time) {
+  case "day":
+    return (units > 1 ? ` por ${units} días ` : "/día ");
+  case "hour":
+    return units > 1 ? ` por ${units} horas ` : "/hora ";
+  case "week":
+    return units > 1 ? ` por ${units} semanas ` : "/semana ";
+  case "month":
+    return units > 1 ? ` por ${units} meses ` : "/mes ";
+  case "year":
+    return units > 1 ? ` por ${units} años ` : "/años ";
+  case "none":
     return "";
   default:
     return "";
