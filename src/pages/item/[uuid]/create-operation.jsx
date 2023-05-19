@@ -1,16 +1,19 @@
-import ItemCardReview from "@/components/ItemCardReview";
-import ModalMap from "@/components/ModalMap";
-import Delivery from "@/components/icons/Delivery";
-import FixedLocation from "@/components/icons/FixedLocation";
-import HandToHand from "@/components/icons/HandToHand";
+
+import Head from "next/head";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 import { useLocationContext } from "@/context/location";
 import { useUserDataContext } from "@/context/userData";
 import { getItemByUuid } from "@/services/items";
 import { currencyToSpanish } from "@/utils/transformPrice";
 import { GoogleMap, Marker } from "@react-google-maps/api";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import ItemCardReview from "@/components/ItemCardReview";
+import ModalMap from "@/components/ModalMap";
+import Delivery from "@/components/icons/Delivery";
+import FixedLocation from "@/components/icons/FixedLocation";
+import HandToHand from "@/components/icons/HandToHand";
+import Notification from "@/components/Notification";
 
 const index = () => {
   const [startDate, setStartDate] = useState("");
@@ -79,8 +82,6 @@ const index = () => {
       end: isoDateEnd,
       delivery
     };
-
-    //  router.push("/my-profile")
   };
 
   useEffect(() => {
@@ -127,175 +128,216 @@ const index = () => {
   const redeablePrice = currencyToSpanish(completePrice);
 
   return (
-    <div className="bg-[#FBFBFB]">
-      <ItemCardReview
-        itemPrice={redeablePrice}
-        itemName={item.name}
-        itemImage={item.image}
-        seller={item.brand}
-      />
-      <form onSubmit={handleSubmit(handleOnFormSubmit)} className="">
-        <div className="">
-          <span className="text-lg font-bold">Comienza</span>
-          <input
-            className="hidden"
-            value={isoDateStart}
-            name="start"
-            {...register("start", {
-              required: true
-            })}
-          />
-          <input
-            className="hidden"
-            value={isoDateEnd}
-            name="end"
-            {...register("end", {
-              required: false
-            })}
-          />
-          <div className="flex gap-3">
-            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
-        Fecha
-              <input
-                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                  errors.start && !startDate ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
-                }`}
-                type="date"
-                value={startDate}
-                min={new Date().toISOString().split("T")[0]} max="2050-12-31"
-                onChange={onStartDateChange}
-              />
-            </label>
-            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
-        Hora
-              <input
-                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                  errors.start && !startTime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
-                }`}
-                type="time"
-                step="1800"
-                value={startTime}
-                onChange={onStartTimeChange}
-              />
-            </label>
-          </div>
-          <span className="text-lg font-bold">Termina</span>
-          <div className="flex gap-3">
-            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
-        Fecha
-              <input
-                className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
-                type="date"
-                value={endDate}
-                min={startDate} max="2050-12-31"
-                onChange={onEndDateChange}
-              />
-            </label>
-            <label className="flex flex-col w-full lg:w-1/3 text-[#666666] text-sm">
-        Hora
-              <input
-                className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
-                type="time"
-                step="1800"
-                value={endTime}
-                onChange={onEndTimeChange}
-              />
-            </label>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-bold">Método de entrega</span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setDelivery("OUTPLACE");
-                  toggleMapModal();
-                }}
-                className={`${delivery === "OUTPLACE" ? "bg-[#EBF6FF]" : "bg-white"} flex flex-col items-center  rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] p-4 gap-2`}>
-                <Delivery/>
-                <span className="text-center text-sm">Mano a mano</span>
-              </button >
-              <button
-                type="button"
-                onClick={() => {
-                  setDelivery("DELIVERY");
-                  toggleMapModal();
-                }}
-                className={`${delivery === "DELIVERY" ? "bg-[#EBF6FF]" : "bg-white"} flex flex-col items-center  rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] p-4 gap-2`}>
-                <HandToHand/>
-                <span className="text-center text-sm">Dirección de envío</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDelivery("ATPLACE");
-                  toggleMapModal();
-                }}
-                className={`${delivery === "ATPLACE" ? "bg-[#EBF6FF]" : "bg-white"} flex flex-col items-center  rounded-xl shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] p-4 gap-2`}>
-                <FixedLocation/>
-                <span className="text-center text-sm">Ubicación Fija</span>
-              </button>
+    <>
+      <Head>
+        <title>Crear Operacion | ioio</title>
+      </Head>
+      <>
+        <main className="bg-[#FBFBFB] py-16">
+          <div className="xl:container px-6 mx-auto">
+            <div className="flex flex-col">
+              <form onSubmit={handleSubmit(handleOnFormSubmit)}>
+                <div className="flex flex-col lg:flex-row-reverse items-center gap-4 lg:gap-10 w-full justify-end">
+                  <ItemCardReview
+                    classes="self-start bg-white/0 pl-0"
+                    itemPrice={redeablePrice}
+                    itemName={item.name}
+                    itemImage={item.image}
+                    seller={item.brand}
+                  />
+                  <div
+                    className="bg-white px-4 py-5 lg:px-10 lg:py-7 flex flex-col lg:flex-row lg:max-w-[50%] shadow-[0px_0px_8px_-4px_rgba(130,_130,_130,_0.1)] rounded-xl lg:rounded-3xl w-full"
+                  >
+                    <div className="flex flex-col w-full lg:border-r border-r-[#BBBBBB] lg:pr-16">
+                      <span className="text-lg font-bold">Comienza</span>
+                      <input
+                        className="hidden"
+                        value={isoDateStart}
+                        name="start"
+                        {...register("start", {
+                          required: true
+                        })}
+                      />
+                      <input
+                        className="hidden"
+                        value={isoDateEnd}
+                        name="end"
+                        {...register("end", {
+                          required: false
+                        })}
+                      />
+                      <div className="flex flex-col gap-3 w-full">
+                        <label className="flex flex-col w-full text-[#666666] text-sm">
+                          Fecha
+                          <input
+                            className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
+                              errors.start && !startDate ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                            }`}
+                            type="date"
+                            value={startDate}
+                            min={new Date().toISOString().split("T")[0]} max="2050-12-31"
+                            onChange={onStartDateChange}
+                          />
+                        </label>
+                        <label className="flex flex-col w-full text-[#666666] text-sm">
+                          Hora
+                          <input
+                            className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
+                              errors.start && !startTime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                            }`}
+                            type="time"
+                            step="1800"
+                            value={startTime}
+                            onChange={onStartTimeChange}
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col w-full mt-6 lg:mt-0 lg:pl-16">
+                      <span className="text-lg font-bold">Termina</span>
+                      <div className="flex flex-col gap-3 w-full">
+                        <label className="flex flex-col w-full text-[#666666] text-sm">
+                          Fecha
+                          <input
+                            className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
+                            type="date"
+                            value={endDate}
+                            min={startDate} max="2050-12-31"
+                            onChange={onEndDateChange}
+                          />
+                        </label>
+                        <label className="flex flex-col w-full text-[#666666] text-sm">
+                          Hora
+                          <input
+                            className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
+                            type="time"
+                            step="1800"
+                            value={endTime}
+                            onChange={onEndTimeChange}
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div className="flex flex-col w-full mt-8">
+                  <h2 className="text-lg font-bold">Método de entrega</h2>
+                  <div className="flex flex-row gap-4 mt-5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDelivery("OUTPLACE");
+                        toggleMapModal();
+                      }}
+                      className={`${delivery === "OUTPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      <Delivery />
+                      <span className="text-center text-sm">Mano a mano</span>
+                    </button >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDelivery("DELIVERY");
+                        toggleMapModal();
+                      }}
+                      className={`${delivery === "DELIVERY" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      <HandToHand />
+                      <span className="text-center text-sm">Dirección de envío</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDelivery("ATPLACE");
+                        toggleMapModal();
+                      }}
+                      className={`${delivery === "ATPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      <FixedLocation />
+                      <span className="text-center text-sm">Ubicación Fija</span>
+                    </button>
+                  </div>
+                  {delivery && (
+                    <div className="flex flex-col w-full mt-8">
+                      <h2 className="text-lg font-bold">Dirección</h2>
+                      <div className="relative w-full h-[400px] mt-5">
+                        <GoogleMap
+                          center={center}
+                          zoom={16}
+                          mapContainerClassName="w-full h-full rounded-lg relative flex flex-col justify-between items-center"
+                          options={{
+                            disableDefaultUI: true,
+                            zoomControl: false,
+                            gestureHandling: "none"
+                          }}
+                        >
+                          {center && <Marker position={center} />}
+                        </GoogleMap>
+                      </div>
+                    </div>
+                  )}
+                  <div className="flex flex-col w-full mt-8">
+                    <span className="text-lg font-bold">Mensaje</span>
+                    <textarea
+                      className={`rounded max-h-[300px] min-h-[129px] border-[#BBBBBB] lg:max-w-[630px] mt-5 w-full placeholder:text-[#BBBBBB] ${
+                        errors.name ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                      }`}
+                      name="comment"
+                      placeholder="Escribe tu solicitud incluyendo tus propuestas"
+                      {...register("comment", {
+                        required: false
+                      })}
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col lg:flex-row w-full mt-8 lg:gap-32">
+                  <div className="">
+                    <span className="text-lg font-bold">Valor y Precio</span>
+                    <div
+                      className="flex lg:justify-between flex-col lg:flex-row lg:items-center mt-5 min-w-full bg-[#EBF6FF] px-4 py-3 shrink-0 gap-2 lg:gap-20 border-b border-[#BBBBBB]"
+                    >
+                      <span>Precio al público</span>
+                      <span className="font-bold">200 MXN por dos meses</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col mt-8 lg:mt-0">
+                    <span className="text-lg font-bold">Metodo de pago</span>
+                    <div className="flex flex-col mt-5 bg-white rounded-xl p-3 lg:max-w-sm">
+                      <div className="flex items-center gap-7">
+                        <svg className="shrink-0" width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <g clip-path="url(#clip0_1013_39389)">
+                            <path d="M13.932 4.5C14.7454 4.50079 15.5253 4.82428 16.1005 5.39947C16.6757 5.97466 16.9992 6.75456 17 7.568C17 7.83322 17.1054 8.08757 17.2929 8.27511C17.4804 8.46264 17.7348 8.568 18 8.568C18.2652 8.568 18.5196 8.46264 18.7071 8.27511C18.8946 8.08757 19 7.83322 19 7.568V7.5V7.445C18.9666 6.12273 18.4181 4.86578 17.4714 3.94206C16.5247 3.01833 15.2547 2.50088 13.932 2.5H13V1.5C13 1.23478 12.8946 0.98043 12.7071 0.792893C12.5196 0.605357 12.2652 0.5 12 0.5C11.7348 0.5 11.4804 0.605357 11.2929 0.792893C11.1054 0.98043 11 1.23478 11 1.5V2.5H10.068C8.86532 2.50128 7.70229 2.93023 6.78679 3.71018C5.8713 4.49012 5.26301 5.57022 5.07065 6.75742C4.8783 7.94462 5.11441 9.16154 5.73679 10.1907C6.35917 11.2198 7.32726 11.994 8.468 12.375L11 13.22V20.5H10.068C9.25456 20.4992 8.47466 20.1757 7.89947 19.6005C7.32428 19.0253 7.00079 18.2454 7 17.432C7 17.1668 6.89464 16.9124 6.70711 16.7249C6.51957 16.5374 6.26522 16.432 6 16.432C5.73478 16.432 5.48043 16.5374 5.29289 16.7249C5.10536 16.9124 5 17.1668 5 17.432V17.555C5.03337 18.8773 5.58186 20.1342 6.52856 21.0579C7.47527 21.9817 8.74531 22.4991 10.068 22.5H11V23.5C11 23.7652 11.1054 24.0196 11.2929 24.2071C11.4804 24.3946 11.7348 24.5 12 24.5C12.2652 24.5 12.5196 24.3946 12.7071 24.2071C12.8946 24.0196 13 23.7652 13 23.5V22.5H13.932C15.1347 22.4987 16.2977 22.0698 17.2132 21.2898C18.1287 20.5099 18.737 19.4298 18.9293 18.2426C19.1217 17.0554 18.8856 15.8385 18.2632 14.8093C17.6408 13.7802 16.6727 13.006 15.532 12.625L13 11.78V4.5H13.932ZM14.902 14.521C15.5934 14.7511 16.1804 15.2198 16.5577 15.8432C16.9351 16.4666 17.0782 17.204 16.9615 17.9233C16.8448 18.6426 16.4759 19.2969 15.9208 19.769C15.3657 20.2411 14.6607 20.5003 13.932 20.5H13V13.887L14.902 14.521ZM11 11.113L9.1 10.479C8.40874 10.2489 7.82191 9.78037 7.44453 9.15718C7.06716 8.534 6.92387 7.79685 7.0403 7.07768C7.15674 6.3585 7.5253 5.70422 8.08003 5.23194C8.63476 4.75966 9.33946 4.50021 10.068 4.5H11V11.113Z" fill="black"/>
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_1013_39389">
+                              <rect width="24" height="24" fill="white" transform="translate(0 0.5)"/>
+                            </clipPath>
+                          </defs>
+                        </svg>
+                        <p className="font-normal text-[#000000] pb-4">
+                          El pago del monto total de la renta se efectuará mediante los medios acordados por ambas partes. No obstante, el oferente será responsable de pagar a ioio las comisiones necesarias para confirmar la transacción y activar los seguros.
+                        </p>
+                      </div>
+                      <Notification
+                        message="Recuerda que el seguro y garantias de ioio solo aplican si pagas las tarifas de ioio"
+                        type="info"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
+             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+                >
+                  Enviar solicitud
+                </button>
+              </form>
+              {showMapModal && <ModalMap toggleModal={toggleMapModal} selectLocation={selectLocation} location={location} setFormattedAddress={setFormattedAddress} />}
             </div>
-            {delivery && <div className="relative w-full h-[200px]">
-              <GoogleMap
-                center={center}
-                zoom={16}
-                mapContainerClassName="w-full h-full rounded-lg relative flex flex-col justify-between items-center"
-                options={{
-                  disableDefaultUI: true,
-                  zoomControl: false,
-                  gestureHandling: "none"
-                }}
-              >
-                { center && <Marker position={center} />}
-              </GoogleMap>
-            </div>}
-            {console.log(center)}
-            <div className="">
-              <span className="text-lg font-bold">Mensaje</span>
-              <textarea
-                className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                  errors.name ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
-                }`}
-                name="comment"
-                placeholder="Escribe tu solicitud incluyendo tus propuestas"
-                {...register("comment", {
-                  required: false
-                })}
-              />
-            </div>
           </div>
-          <div className="">
-            <span className="text-lg font-bold">Precio</span>
-            <div className="flex justify-between">
-              <span>Precio final </span>
-              <span className="font-bold">200 MXN por dos meses</span>
-            </div>
-          </div>
-          <div className="">
-            <span className="text-lg font-bold">Metodo de pago</span>
-            <div className="">
-              <div className="flex justify-arround">
-                <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <g clip-path="url(#clip0_1013_39389)">
-                    <path d="M13.932 4.5C14.7454 4.50079 15.5253 4.82428 16.1005 5.39947C16.6757 5.97466 16.9992 6.75456 17 7.568C17 7.83322 17.1054 8.08757 17.2929 8.27511C17.4804 8.46264 17.7348 8.568 18 8.568C18.2652 8.568 18.5196 8.46264 18.7071 8.27511C18.8946 8.08757 19 7.83322 19 7.568V7.5V7.445C18.9666 6.12273 18.4181 4.86578 17.4714 3.94206C16.5247 3.01833 15.2547 2.50088 13.932 2.5H13V1.5C13 1.23478 12.8946 0.98043 12.7071 0.792893C12.5196 0.605357 12.2652 0.5 12 0.5C11.7348 0.5 11.4804 0.605357 11.2929 0.792893C11.1054 0.98043 11 1.23478 11 1.5V2.5H10.068C8.86532 2.50128 7.70229 2.93023 6.78679 3.71018C5.8713 4.49012 5.26301 5.57022 5.07065 6.75742C4.8783 7.94462 5.11441 9.16154 5.73679 10.1907C6.35917 11.2198 7.32726 11.994 8.468 12.375L11 13.22V20.5H10.068C9.25456 20.4992 8.47466 20.1757 7.89947 19.6005C7.32428 19.0253 7.00079 18.2454 7 17.432C7 17.1668 6.89464 16.9124 6.70711 16.7249C6.51957 16.5374 6.26522 16.432 6 16.432C5.73478 16.432 5.48043 16.5374 5.29289 16.7249C5.10536 16.9124 5 17.1668 5 17.432V17.555C5.03337 18.8773 5.58186 20.1342 6.52856 21.0579C7.47527 21.9817 8.74531 22.4991 10.068 22.5H11V23.5C11 23.7652 11.1054 24.0196 11.2929 24.2071C11.4804 24.3946 11.7348 24.5 12 24.5C12.2652 24.5 12.5196 24.3946 12.7071 24.2071C12.8946 24.0196 13 23.7652 13 23.5V22.5H13.932C15.1347 22.4987 16.2977 22.0698 17.2132 21.2898C18.1287 20.5099 18.737 19.4298 18.9293 18.2426C19.1217 17.0554 18.8856 15.8385 18.2632 14.8093C17.6408 13.7802 16.6727 13.006 15.532 12.625L13 11.78V4.5H13.932ZM14.902 14.521C15.5934 14.7511 16.1804 15.2198 16.5577 15.8432C16.9351 16.4666 17.0782 17.204 16.9615 17.9233C16.8448 18.6426 16.4759 19.2969 15.9208 19.769C15.3657 20.2411 14.6607 20.5003 13.932 20.5H13V13.887L14.902 14.521ZM11 11.113L9.1 10.479C8.40874 10.2489 7.82191 9.78037 7.44453 9.15718C7.06716 8.534 6.92387 7.79685 7.0403 7.07768C7.15674 6.3585 7.5253 5.70422 8.08003 5.23194C8.63476 4.75966 9.33946 4.50021 10.068 4.5H11V11.113Z" fill="black"/>
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_1013_39389">
-                      <rect width="24" height="24" fill="white" transform="translate(0 0.5)"/>
-                    </clipPath>
-                  </defs>
-                </svg>
-                <p className="font-normal">El pago por el monto total de la renta se hara mor los medios que ambas partes acuerden. Pero quien oferta debe pagar a ioio las comisiones para confirmar la transaccion y activar los seguros</p>
-              </div>
-              <span>Recuerda que el seguro y garnatias de ioio solo aplican si pagas las tarifas de ioio</span>
-            </div>
-          </div>
-        </div>
-        <button >Enviar solicitud</button>
-      </form>
-      {showMapModal && <ModalMap toggleModal={toggleMapModal} selectLocation={selectLocation} location={location} setFormattedAddress={setFormattedAddress} />}
-    </div>
+        </main>
+      </>
+    </>
   );
 };
 

@@ -1,24 +1,28 @@
 import AttencionDown from "./icons/AttencionDown";
 import Attention from "./icons/Attention";
 import CheckToast from "./icons/CheckToast";
+import Info from "./icons/Info";
 
 const Notification = ({ type, message, transparent, className }) => {
   const backgroundColors = {
     warning: transparent ? "" : "bg-[#FFFCE0]",
     success: transparent ? "" : "bg-[#DDF9ED]",
-    error: transparent ? "" : "bg-[#FFE3E]"
+    error: transparent ? "" : "bg-[#FFE3E]",
+    info: transparent ? "" : "bg-[#F2F8FF]"
   };
 
   const textColors = {
     warning: "text-[#B52217]",
     success: "text-[#006B4F]",
-    error: "text-[#B52217]"
+    error: "text-[#B52217]",
+    info: "text-[#323BD9]"
   };
 
   const icons = {
     warning: <Attention />,
     success: <CheckToast />,
-    error: <AttencionDown />
+    error: <AttencionDown />,
+    info: <Info />
   };
 
   const backgroundColor = backgroundColors[type];
