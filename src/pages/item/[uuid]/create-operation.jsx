@@ -14,14 +14,16 @@ import Delivery from "@/components/icons/Delivery";
 import FixedLocation from "@/components/icons/FixedLocation";
 import HandToHand from "@/components/icons/HandToHand";
 import Notification from "@/components/Notification";
+import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
+import { createOperation } from "@/services/operations";
 
 const index = () => {
   const [startDate, setStartDate] = useState("");
   const [startTime, setStartTime] = useState("");
-  const [isoDateStart, setIsoDateStart] = useState("");
+  const [isoDateStart, setIsoDateStart] = useState(null);
   const [endDate, setEndDate] = useState("");
   const [endTime, setEndTime] = useState("");
-  const [isoDateEnd, setIsoDateEnd] = useState("");
+  const [isoDateEnd, setIsoDateEnd] = useState(null);
   const [delivery, setDelivery] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
   const [point, setPoint] = useState(null);
@@ -59,21 +61,20 @@ const index = () => {
     formState: { errors }
   } = useForm();
 
-  const handleOnFormSubmit = (data) => {
-    console.log(data);
-
+  const handleOnFormSubmit = async (data) => {
     const operation = {
       ...data,
-      itemId: item.id,
-      landlordId: item.owner?.id,
-      tenantId: userData.id,
+      item_uuid: item.uuid,
+      landlord_uuid: item.owner.uuid,
+      tenant_id: userData.id,
       kind: "LEASE",
       status: "CREATED",
       acceptance: "SENT",
-      state: "REQUESTED",
+      state: "SIGNED",
+      signed: true,
+      recurrent: false,
       iteration: 0,
       iterations: 1,
-      recurrent: false,
       partial: false,
       renewable: false,
       point,
@@ -82,6 +83,10 @@ const index = () => {
       end: isoDateEnd,
       delivery
     };
+
+    console.log(operation);
+    const response = await createOperation(operation, accessToken);
+    console.log(response);
   };
 
   useEffect(() => {
@@ -150,45 +155,35 @@ const index = () => {
                   >
                     <div className="flex flex-col w-full lg:border-r border-r-[#BBBBBB] lg:pr-16">
                       <span className="text-lg font-bold">Comienza</span>
-                      <input
-                        className="hidden"
-                        value={isoDateStart}
-                        name="start"
-                        {...register("start", {
-                          required: true
-                        })}
-                      />
-                      <input
-                        className="hidden"
-                        value={isoDateEnd}
-                        name="end"
-                        {...register("end", {
-                          required: false
-                        })}
-                      />
                       <div className="flex flex-col gap-3 w-full">
                         <label className="flex flex-col w-full text-[#666666] text-sm">
                           Fecha
                           <input
                             className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                              errors.start && !startDate ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                              errors.startDate ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
                             }`}
                             type="date"
-                            value={startDate}
                             min={new Date().toISOString().split("T")[0]} max="2050-12-31"
-                            onChange={onStartDateChange}
+                            value={startDate}
+                            {...register("startDate", {
+                              onChange: onStartDateChange,
+                              required: true
+                            })}
                           />
                         </label>
                         <label className="flex flex-col w-full text-[#666666] text-sm">
                           Hora
                           <input
                             className={`rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB] ${
-                              errors.start && !startTime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
+                              errors.startTime ? "border-[#C7251A] focus:ring-[#C7251A] focus:border-[#C7251A]" : ""
                             }`}
                             type="time"
                             step="1800"
                             value={startTime}
-                            onChange={onStartTimeChange}
+                            {...register("startTime", {
+                              onChange: onStartTimeChange,
+                              required: true
+                            })}
                           />
                         </label>
                       </div>
@@ -259,6 +254,12 @@ const index = () => {
                   {delivery && (
                     <div className="flex flex-col w-full mt-8">
                       <h2 className="text-lg font-bold">Dirección</h2>
+                      <Notification
+                        message="Enviado y devuelto por servicio de paquetería"
+                        type="info"
+                      >
+                        {formattedAddress && <b className="text-sm lg:text-base">{formattedAddress}</b>}
+                      </Notification>
                       <div className="relative w-full h-[400px] mt-5">
                         <GoogleMap
                           center={center}
@@ -341,4 +342,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default withPageAuthRequired(index);

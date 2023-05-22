@@ -3,7 +3,7 @@ import Attention from "./icons/Attention";
 import CheckToast from "./icons/CheckToast";
 import Info from "./icons/Info";
 
-const Notification = ({ type, message, transparent, className }) => {
+const Notification = ({ type, message, transparent, className, children }) => {
   const backgroundColors = {
     warning: transparent ? "" : "bg-[#FFFCE0]",
     success: transparent ? "" : "bg-[#DDF9ED]",
@@ -36,7 +36,10 @@ const Notification = ({ type, message, transparent, className }) => {
       <div className="shrink-0">
         {icon}
       </div>
-      <span className="text-sm lg:text-base">{message}</span>
+      <div className="w-full flex flex-col gap-3">
+        <span className="text-sm lg:text-base">{message}</span>
+        {children}
+      </div>
     </div>
   );
 };
