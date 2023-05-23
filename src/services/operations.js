@@ -1,8 +1,51 @@
 import { BACKEND_URL_BASE } from "config";
 
 export const getOperationDetail = (operationUuid, accessToken) => {
-  return fetch(`${BACKEND_URL_BASE}/operations/${operationUuid}`, {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}`, {
     method: "GET",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const signOperation = (operationUuid, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}/sign`, {
+    method: "POST",
+    body: JSON.stringify({ method: "PASSWORD", secret: "IOIO" }),
+    headers: {
+      "content-type": "application/json",
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const notifyPayment = (operationUuid, accessToken, number) => {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}/notify_payment`, {
+    method: "POST",
+    body: JSON.stringify({ payment_claim: `TRANSFER:${number}` }),
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const confirmPayment = (operationUuid, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}/confirm_payment`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const checkStatusOperation = (operationUuid, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}/check_update`, {
+    method: "POST",
     headers: {
       Authorization: `Bearer ${accessToken}`
     }

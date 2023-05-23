@@ -2,7 +2,7 @@ import ItemCardReview from "@/components/ItemCardReview";
 import Location from "@/components/icons/Location";
 import Message from "@/components/icons/Message";
 import { useUserDataContext } from "@/context/userData";
-import { getOperationDetail, getPricesDetail } from "@/services/operations";
+import { checkStatusOperation, confirmPayment, getOperationDetail, getPricesDetail, notifyPayment, signOperation } from "@/services/operations";
 import { convertISOToRedeableDateAndTime } from "@/utils/transformDate";
 import { currencyToSpanish, timeToPluralSpanish } from "@/utils/transformPrice";
 import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
@@ -42,7 +42,7 @@ const Operation = () => {
 
   useEffect(() => {
     if (accessToken) {
-      getOperationDetail("2063", accessToken)
+      getOperationDetail(uuid, accessToken)
         .then(res => res.json())
         .then(json => setOperation(json))
         .catch((err) => { console.error(err); });
@@ -125,8 +125,11 @@ const Operation = () => {
         <span>{operation.place}</span>
       </div>
       <PriceDetail item={operation.item}/>
-      <div className="">
+      <div className="flex flex-col w-full">
         <span>Status</span>
+        { isOwner ? <StatusOwner operation={operation} accessToken={accessToken} /> : <StatusCustomer operation={operation} accessToken={accessToken}/>}
+        <span className="text-xl font-bold py-5">Status de ioiobot</span>
+        <StatusCustomer operation={operation} accessToken={accessToken}/>
       </div>
     </div>
   );
@@ -151,6 +154,98 @@ const PriceDetail = ({ item }) => {
           </div>);
       })}
       <span>* Estos prescios y tarifas no incluyen transporte ni gastos de envio.</span>
+    </div>
+  );
+};
+
+const StatusOwner = ({ operation, accessToken }) => {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>¡Confirma la transacción para continuar con el proceso!</span>
+        {!operation.owner_signature && <button
+          onClick={() => {
+            signOperation(operation.uuid, accessToken);
+          }}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full">Aceptar</button>}
+      </div>
+      {operation.owner_signature && <span className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        Has aceptado y confirmado la operacion
+      </span>}
+      {operation.owner_signature && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Esperando a que {operation.tenant.user.first_name} realice el pago</span>}
+      {operation.payment_claim_date && <div className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>¡{operation.tenant.user.first_name} te ha enviado el pago por la operación!</span>
+        {operation.payment_claim && <div className="">
+          <span>referencia</span>
+          <span>{operation.payment_claim}</span>
+        </div>}
+        {!operation.invoice_date && <button
+          onClick={() => {
+            confirmPayment(operation.uuid, accessToken);
+          }}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Ya recibi el pago</button>}
+      </div>}
+      {operation.invoice_date && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>Cuando llegue la fecha de inicio acordada o envies el producto da click aquí para dar comienzo a la operación</span>
+        {!(operation.state === "ONGOING" || operation.state === "ENDED") && <button
+          onClick={() => {
+            checkStatusOperation(operation.uuid, accessToken);
+          }}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Empezar o Enviar</button>}
+      </div>}
+      {(operation.state === "ONGOING" || operation.state === "ENDED") && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>Has {operation.kind === "LEASE" ? "rentado" : "vendido"} y enviado el artículo</span>
+        <span>¡La renta o servicio están en cursto!</span>
+      </div>}
+      {(operation.state === "ONGOING" || operation.state === "ENDED") && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>Si {operation.tenant.user.first_name} olvidó marcar como terminado o regresado puedes marcar la operación como finalizada</span>
+        {operation.state === "ONGOING" && <button
+          onClick={() => checkStatusOperation(operation.uuid, accessToken)}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Marcar como terminado</button>}
+      </div>}
+      { operation.state === "ENDED" && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Se ha marcado como regresado el artículo o finalizada la operación</span>}
+    </div>
+  );
+};
+
+const StatusCustomer = ({ operation, accessToken }) => {
+  return (
+    <div className="flex flex-col gap-3">
+      <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Esperando a que {operation.landlord.user.first_name} acepte</span>
+      {operation.owner_signature && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">{operation.landlord.user.first_name} ha aceptado y confirmado</span>}
+      {operation.item.payment === "VENDOR" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>Realiza el pago ahora para continuar</span>
+        <button className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Pagar ahora</button>
+      </div>}
+      {operation.item.payment === "EXTERNAL" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>Realiza el pago a {operation.landlord.user.first_name} según lo acordado</span>
+        {(operation.accounts || operation.item.accounts) && <div className="">
+          <span>Cuenta</span>
+          <span>{operation.accounts || operation.item.accounts}</span>
+        </div>}
+        {(operation.payment_info || operation.item.payment_info) && <div className="">
+          <span>Instrucciones de Pago</span>
+          <span>{operation.payment_info || operation.item.payment_info}</span>
+          {!operation.payment_claim_date && <button
+            onClick={() => {
+              notifyPayment(operation.uuid, accessToken, "numero opcional de transferencia");
+            }}
+            className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Notificar que ya pagué</button>}
+        </div>}
+      </div>}
+      {operation.payment_claim_date !== null && <span className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Ya has notificado a {operation.landlord.user.first_name} sobre el pago realizado</span>}
+
+      {operation.invoice_date && <span className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Has pagado la cantidad acordada</span>}
+      {operation.invoice_date && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Esperando a que {operation.landlord.user.first_name} indique como Iniciada/Enviada la operación según las fechas acordadas</span>}
+      {(operation.state === "ONGOING" || operation.state === "ENDED") && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">El artículo ha sido entregado o enviado.</span>}
+      {(operation.state === "ONGOING" || operation.state === "ENDED") && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+        <span>¡La renta o servicio están en curso!</span>
+        <span>Cuando hayas regresado el artículo o se haya terminado el periodo de servicio da click aquí</span>
+        {operation.state === "ONGOING" && <button
+          onClick={() => checkStatusOperation(operation.uuid, accessToken)}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Regresar o terminar</button>}
+      </div>}
+      { operation.state === "ENDED" && <span className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Se ha marcado como regresado el artículo o terminado el servicio.</span>}
     </div>
   );
 };
