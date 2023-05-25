@@ -53,6 +53,36 @@ export const checkStatusOperation = (operationUuid, accessToken) => {
   );
 };
 
+export const getEphemeralKeys = (account, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/persons/payment_keys`, {
+    body: JSON.stringify({
+      test: true,
+      account
+    }),
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
+export const getPaymentIntent = (operationUuid, account, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}/get_payment`, {
+    body: JSON.stringify({
+      test: true,
+      account
+    }),
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
 export const getPricesDetail = (
   itemId,
   price,

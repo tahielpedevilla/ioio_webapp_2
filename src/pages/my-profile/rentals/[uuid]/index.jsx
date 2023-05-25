@@ -2,7 +2,7 @@ import ItemCardReview from "@/components/ItemCardReview";
 import Location from "@/components/icons/Location";
 import Message from "@/components/icons/Message";
 import { useUserDataContext } from "@/context/userData";
-import { checkStatusOperation, confirmPayment, getOperationDetail, getPricesDetail, notifyPayment, signOperation } from "@/services/operations";
+import { checkStatusOperation, confirmPayment, getEphemeralKeys, getOperationDetail, getPaymentIntent, getPricesDetail, notifyPayment, signOperation } from "@/services/operations";
 import { convertISOToRedeableDateAndTime } from "@/utils/transformDate";
 import { currencyToSpanish, timeToPluralSpanish } from "@/utils/transformPrice";
 import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
@@ -195,7 +195,7 @@ const StatusOwner = ({ operation, accessToken }) => {
       </div>}
       {(operation.state === "ONGOING" || operation.state === "ENDED") && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
         <span>Has {operation.kind === "LEASE" ? "rentado" : "vendido"} y enviado el artículo</span>
-        <span>¡La renta o servicio están en cursto!</span>
+        <span>¡La renta o servicio están en curso!</span>
       </div>}
       {(operation.state === "ONGOING" || operation.state === "ENDED") && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
         <span>Si {operation.tenant.user.first_name} olvidó marcar como terminado o regresado puedes marcar la operación como finalizada</span>
@@ -213,11 +213,18 @@ const StatusCustomer = ({ operation, accessToken }) => {
     <div className="flex flex-col gap-3">
       <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">Esperando a que {operation.landlord.user.first_name} acepte</span>
       {operation.owner_signature && <span className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">{operation.landlord.user.first_name} ha aceptado y confirmado</span>}
-      {operation.item.payment === "VENDOR" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+      {operation.owner_signature && operation.item.payment === "VENDOR" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
         <span>Realiza el pago ahora para continuar</span>
-        <button className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">Pagar ahora</button>
+        {operation.invoice_date && <button
+          onClick={() => {
+            getEphemeralKeys(operation.landlord.stripe, accessToken);
+            getPaymentIntent(operation.uuid, operation.landlord.stripe, accessToken);
+          }}
+          className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full ">
+          Pagar ahora
+        </button>}
       </div>}
-      {operation.item.payment === "EXTERNAL" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
+      {operation.owner_signature && operation.item.payment === "EXTERNAL" && <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col gap-2">
         <span>Realiza el pago a {operation.landlord.user.first_name} según lo acordado</span>
         {(operation.accounts || operation.item.accounts) && <div className="">
           <span>Cuenta</span>
