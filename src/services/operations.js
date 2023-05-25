@@ -1,7 +1,7 @@
 import { BACKEND_URL_BASE } from "config";
 
-export const createOperation = ({ body, accessToken }) => {
-  return fetch(`${BACKEND_URL_BASE}/operations`, {
+export const createOperation = (itemUuid, body, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/public_items/${itemUuid}/request`, {
     method: "POST",
     body: JSON.stringify(body),
     headers: {

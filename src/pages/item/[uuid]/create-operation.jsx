@@ -16,6 +16,8 @@ import HandToHand from "@/components/icons/HandToHand";
 import Notification from "@/components/Notification";
 import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import { createOperation } from "@/services/operations";
+import { Modal } from "@/components/Modal";
+import Link from "next/link";
 
 const index = () => {
   const [startDate, setStartDate] = useState("");
@@ -24,8 +26,9 @@ const index = () => {
   const [endDate, setEndDate] = useState("");
   const [endTime, setEndTime] = useState("");
   const [isoDateEnd, setIsoDateEnd] = useState(null);
-  const [delivery, setDelivery] = useState(null);
+  const [transfer, setTransfer] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
+  const [showModalMessage, setShowModalMessage] = useState(false);
   const [point, setPoint] = useState(null);
   const [formattedAddress, setFormattedAddress] = useState(null);
   const [center, setCenter] = useState(null);
@@ -34,7 +37,14 @@ const index = () => {
   const router = useRouter();
   const { uuid } = router.query;
 
-  const { accessToken, userData } = useUserDataContext();
+  const { accessToken } = useUserDataContext();
+  const { location } = useLocationContext();
+
+  const toggleMapModal = () => setShowMapModal(!showMapModal);
+  const toggleModalMessage = () => {
+    setShowModalMessage(!showModalMessage);
+    router.push(`/item/${uuid}`);
+  };
 
   useEffect(() => {
     getItemByUuid(uuid)
@@ -51,10 +61,6 @@ const index = () => {
     setCenter({ lat, lng });
   };
 
-  const { location } = useLocationContext();
-
-  const toggleMapModal = () => setShowMapModal(!showMapModal);
-
   const {
     register,
     handleSubmit,
@@ -64,29 +70,16 @@ const index = () => {
   const handleOnFormSubmit = async (data) => {
     const operation = {
       ...data,
-      item_uuid: item.uuid,
-      landlord_uuid: item.owner.uuid,
-      tenant_id: userData.id,
-      kind: "LEASE",
-      status: "CREATED",
-      acceptance: "SENT",
-      state: "SIGNED",
-      signed: true,
-      recurrent: false,
-      iteration: 0,
-      iterations: 1,
-      partial: false,
-      renewable: false,
       point,
       direction: formattedAddress,
       start: isoDateStart,
       end: isoDateEnd,
-      delivery
+      transfer
     };
 
-    console.log(operation);
-    const response = await createOperation(operation, accessToken);
-    console.log(response);
+    const response = await createOperation(uuid, operation, accessToken);
+
+    if (response.uuid) setShowModalMessage(true);
   };
 
   useEffect(() => {
@@ -223,35 +216,35 @@ const index = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        setDelivery("OUTPLACE");
+                        setTransfer("OUTPLACE");
                         toggleMapModal();
                       }}
-                      className={`${delivery === "OUTPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      className={`${transfer === "OUTPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
                       <Delivery />
                       <span className="text-center text-sm">Mano a mano</span>
                     </button >
                     <button
                       type="button"
                       onClick={() => {
-                        setDelivery("DELIVERY");
+                        setTransfer("DELIVERY");
                         toggleMapModal();
                       }}
-                      className={`${delivery === "DELIVERY" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      className={`${transfer === "DELIVERY" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
                       <HandToHand />
                       <span className="text-center text-sm">Dirección de envío</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => {
-                        setDelivery("ATPLACE");
+                        setTransfer("ATPLACE");
                         toggleMapModal();
                       }}
-                      className={`${delivery === "ATPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
+                      className={`${transfer === "ATPLACE" ? "bg-[#EBF6FF] font-semibold" : "bg-white"} flex flex-col items-center  rounded-xl text-sm lg:text-base shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] w-full sm:max-w-[105px] lg:max-w-[200px] py-3 lg:py-6 gap-2`}>
                       <FixedLocation />
                       <span className="text-center text-sm">Ubicación Fija</span>
                     </button>
                   </div>
-                  {delivery && (
+                  {transfer && (
                     <div className="flex flex-col w-full mt-8">
                       <h2 className="text-lg font-bold">Dirección</h2>
                       <Notification
@@ -327,6 +320,7 @@ const index = () => {
                 </div>
                 <button
                   type="submit"
+                  disabled={showModalMessage}
                   className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
              bg-[#323BD9] hover:bg-[#0D16B0] text-white"
                 >
@@ -334,6 +328,25 @@ const index = () => {
                 </button>
               </form>
               {showMapModal && <ModalMap toggleModal={toggleMapModal} selectLocation={selectLocation} location={location} setFormattedAddress={setFormattedAddress} />}
+              {showModalMessage && <Modal toggleModal={toggleModalMessage}>
+                <div className="flex lg:min-w-[480px] w-full flex-col pt-10 pb-6 px-10 justify-center items-center">
+                  <Notification message="Se ha creado tu operacion" type="success"/>
+                  <div className="flex flex-col lg:justify-evenly lg:flex-row-reverse mt-6 lg:mt-8 w-full">
+                    <Link
+                      href="/my-profile/rentals"
+                      className="relative flex items-center justify-center h-[40px] px-14 rounded-full font-semibold bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+                    >
+                      Ver en mis rentas
+                    </Link>
+                    <button
+                      onClick={toggleModalMessage}
+                      className="bg-white mt-4 lg:mt-0 items-center px-3 justify-center font-semibold text-base text-[#323BD9] hover:text-[#0D16B0]"
+                    >
+                      Aceptar
+                    </button>
+                  </div>
+                </div>
+              </Modal>}
             </div>
           </div>
         </main>
