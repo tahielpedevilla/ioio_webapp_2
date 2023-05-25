@@ -13,6 +13,7 @@ import { ModalFull } from "@/components/Modal";
 import StarRating from "@/components/StarRating";
 import EmptyResults from "@/components/icons/EmptyResults";
 import Location from "@/components/icons/Location";
+import Notification from "@/components/Notification";
 
 const Item = () => {
   const [item, setItem] = useState(undefined);
@@ -92,7 +93,7 @@ const Item = () => {
               toggleAddItemDropdown={toggleAddItemDropdown}
               showAddItemDropdown={showAddItemDropdown}
               userData={userData}
-              itemId={item.id}
+              itemUuid={item.uuid}
               userId={userData.id}
             />}
             <span className="text-lg font-bold mb-4 mt-10">Quizás te pueda interesar...</span>
@@ -150,11 +151,12 @@ const AddListDropdown = ({
   showAddItemDropdown,
   accessToken,
   userData,
-  itemId,
+  itemUuid,
   userId
 }) => {
   const [open, setOpen] = useState(false);
   const [baskets, setBaskets] = useState([]);
+  const [message, setMessage] = useState("");
 
   const toggleModal = () => setOpen(!open);
 
@@ -200,12 +202,19 @@ const AddListDropdown = ({
   };
 
   const handleOnAddItem = useCallback((basketId) => {
-    addItemToBasket(basketId, itemId, accessToken)
-      .then((res) => console.log(res))
+    toggleAddItemDropdown();
+    addItemToBasket(basketId, itemUuid, accessToken)
+      .then((res) => {
+        setMessage("El item se agrego correctamente");
+        setTimeout(() => {
+          setMessage("");
+        }, 2000);
+      }
+      )
       .catch((error) => {
         console.error("Error adding item to basket:", error);
       });
-  }, [itemId, accessToken]);
+  }, [itemUuid, accessToken]);
 
   useEffect(() => {
     fetchUserBaskets();
@@ -215,6 +224,7 @@ const AddListDropdown = ({
 
   return (
     <>
+      {message && <Notification type="success" message={message} />}
       <DropdownMenu.Root className="font-sans" open={showAddItemDropdown}>
         <DropdownMenu.Trigger asChild onClick={toggleAddItemDropdown}>
           <button className="font-semibold lg:max-w-[400px] text-[#323BD9] hover:text-[#0D16B0] w-full mt-6" onClick={toggleAddItemDropdown}>

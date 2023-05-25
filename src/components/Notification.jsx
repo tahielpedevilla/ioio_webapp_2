@@ -7,7 +7,7 @@ const Notification = ({ type, message, transparent, className, children }) => {
   const backgroundColors = {
     warning: transparent ? "" : "bg-[#FFFCE0]",
     success: transparent ? "" : "bg-[#DDF9ED]",
-    error: transparent ? "" : "bg-[#FFE3E]",
+    error: transparent ? "" : "bg-[#FFE3E3]",
     info: transparent ? "" : "bg-[#F2F8FF]"
   };
 

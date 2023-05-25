@@ -13,8 +13,6 @@ import { currencyToSpanish } from "@/utils/transformPrice";
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [comment, setComment] = useState("");
-  const [rating, setRating] = useState(0);
   const [item, setItem] = useState({});
   const [nextPage, setNextPage] = useState(null);
   const [loadingMoreResults, setLoadingMoreResults] = useState(false);
@@ -24,15 +22,7 @@ const Reviews = () => {
 
   const { accessToken, userData } = useUserDataContext();
 
-  const clearInputs = () => {
-    setComment("");
-    setRating(0);
-  };
-
-  const toggleModal = () => {
-    setIsOpen(!isOpen);
-    clearInputs();
-  };
+  const toggleModal = () => setIsOpen(!isOpen);
 
   useEffect(() => {
     getItemReviews(uuid)
@@ -51,31 +41,6 @@ const Reviews = () => {
       )
       .catch(() => {});
   }, [accessToken, uuid]);
-
-  const handleOnSubmit = async (e) => {
-    e.preventDefault();
-    if (!comment) return;
-
-    const body = {
-      comment,
-      rate: rating,
-      target: `item_${item.uuid}`,
-      reviewer_id: userData.id
-    };
-
-    try {
-      await createItemReview(body, accessToken);
-      setIsOpen(false);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleOnCommentChange = (e) => {
-    setComment(e.target.value);
-    e.target.style.height = "auto";
-    e.target.style.height = e.target.scrollHeight + "px";
-  };
 
   const getMoreReviews = () => {
     setLoadingMoreResults(true);
@@ -119,44 +84,12 @@ const Reviews = () => {
               <span className="font-semibold">Escribir una reseña</span>
             </button>}
             <ListOfReviews reviews={reviews} nextPage={nextPage} getMoreReviews={getMoreReviews} loadingMoreResults={loadingMoreResults} />
-            {isOpen && (
-              <Modal toggleModal={toggleModal}>
-                <form
-                  className="flex md:min-w-[500px] w-full flex-col py-6 px-10 justify-center"
-                  onSubmit={handleOnSubmit}
-                >
-                  <span className="text-black font-bold text-base lg:text-xl">Escribe tu reseña</span>
-                  <textarea
-                    type="text-area"
-                    name="comment"
-                    id="comment"
-                    value={comment}
-                    onChange={(e) => handleOnCommentChange(e)}
-                    className="p-5 mt-6 border resize-y min-h-[130px] max-h-[300px] border-[#BBBBBB] rounded overflow-hidden"
-                    placeholder="Me pareció..."
-                  />
-                  <label className="flex flex-col w-full mt-7 items-center">
-                    <input type="text" name="rate" id="rate" className="hidden" value={rating} />
-                    <InputRating rating={rating} setRating={setRating} />
-                  </label>
-                  <div className="flex flex-col items-center mt-8 gap-2">
-                    <button
-                      disabled={!rating || !comment}
-                      type="submit"
-                      className="relative bg-[#323BD9] hover:bg-[#0D16B0] text-white h-[40px] w-full max-w-[300px] px-14 rounded-full font-semibold disabled:bg-[#F5F5F5] disabled:text-[#00000040] disabled:border disabled:border-[#D9D9D9]"
-                    >
-                      Enviar
-                    </button>
-                    <button
-                      onClick={toggleModal}
-                      className="bg-white items-centerw-full max-w-[300px] p-3 justify-center font-semibold text-base text-[#323BD9] hover:text-[#0D16B0]"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                </form>
-              </Modal>
-            )}
+            {isOpen && <CreateReviewModal
+              toggleModal={toggleModal}
+              accessToken={accessToken}
+              userData={userData}
+              item={item}
+            />}
           </div>
         </main>
       </>
@@ -185,6 +118,85 @@ const ListOfReviews = ({ reviews, nextPage, getMoreReviews, loadingMoreResults }
         {loadingMoreResults ? "Cargando" : "Ver más reseñas"}
       </button>}
     </div>
+  );
+};
+
+const CreateReviewModal = ({ toggleModal, accessToken, userData, item }) => {
+  const [comment, setComment] = useState("");
+  const [rating, setRating] = useState(0);
+
+  const clearInputs = () => {
+    setComment("");
+    setRating(0);
+  };
+
+  const handleOnSubmit = async (e) => {
+    e.preventDefault();
+    if (!comment) return;
+
+    const body = {
+      comment,
+      rate: rating,
+      target: `item_${item.uuid}`,
+      reviewer_id: userData.id
+    };
+
+    try {
+      await createItemReview(body, accessToken);
+      toggleModal();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleOnCommentChange = (e) => {
+    setComment(e.target.value);
+    e.target.style.height = "auto";
+    e.target.style.height = e.target.scrollHeight + "px";
+  };
+
+  const onToggleModal = () => {
+    clearInputs();
+    toggleModal();
+  };
+
+  return (
+    <Modal toggleModal={onToggleModal}>
+      <form
+        className="flex md:min-w-[500px] w-full flex-col py-6 px-10 justify-center"
+        onSubmit={handleOnSubmit}
+      >
+        <span className="text-black font-bold text-base lg:text-xl">Escribe tu reseña</span>
+        <textarea
+          type="text-area"
+          name="comment"
+          id="comment"
+          value={comment}
+          onChange={(e) => handleOnCommentChange(e)}
+          className="p-5 mt-6 border resize-y min-h-[130px] max-h-[300px] border-[#BBBBBB] rounded overflow-hidden"
+          placeholder="Me pareció..."
+        />
+        <label className="flex flex-col w-full mt-7 items-center">
+          <input type="text" name="rate" id="rate" className="hidden" value={rating} />
+          <InputRating rating={rating} setRating={setRating} />
+        </label>
+        <div className="flex flex-col items-center mt-8 gap-2">
+          <button
+            disabled={!rating || !comment}
+            type="submit"
+            className="relative bg-[#323BD9] hover:bg-[#0D16B0] text-white h-[40px] w-full max-w-[300px] px-14 rounded-full font-semibold disabled:bg-[#F5F5F5] disabled:text-[#00000040] disabled:border disabled:border-[#D9D9D9]"
+          >
+                      Enviar
+          </button>
+          <button
+            onClick={onToggleModal}
+            className="bg-white items-centerw-full max-w-[300px] p-3 justify-center font-semibold text-base text-[#323BD9] hover:text-[#0D16B0]"
+          >
+                      Cancelar
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 };
 

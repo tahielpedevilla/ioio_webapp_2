@@ -6,8 +6,8 @@ export const getUserReviews = (id) => {
   );
 };
 
-export const getUserItems = (id) => {
-  return fetch(`${BACKEND_URL_BASE}/public_items?owner__uuid=${id}&page=1`).then((response) =>
+export const getUserItems = (uuid) => {
+  return fetch(`${BACKEND_URL_BASE}/public_items?owner__uuid=${uuid}&page=1`).then((response) =>
     response.json()
   );
 };

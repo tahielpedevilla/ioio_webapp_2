@@ -14,7 +14,8 @@ const RentCard = ({
   anotherPersonCompleteName,
   anotherPersonImage,
   itemImage,
-  isIncoming
+  isIncoming,
+  href
 }) => {
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -23,7 +24,7 @@ const RentCard = ({
   const endDateFormat = transformDate(endDate);
 
   return (
-    <Link href="#" className="flex items-start group bg-white justify-between shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-xl p-4 lg:p-6">
+    <Link href={href} className="flex items-start group bg-white justify-between shadow-[0px_0px_10px_rgba(0,_0,_0,_0.25)] rounded-xl p-4 lg:p-6">
       <div className="flex items-center gap-3 w-full h-full">
         <Image
           className={`${

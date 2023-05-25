@@ -22,6 +22,8 @@ const Rentals = () => {
 
   const handleOnClickTab = (dir) => setDirection(dir);
 
+  console.log(results);
+
   useEffect(() => {
     getUserData()
       .then((result) => {
@@ -151,29 +153,34 @@ const RentalsList = ({ results, userData }) => {
     <div className="flex flex-col items-center">
       <div className="grid w-full grid-cols-[repeat(auto-fill,_minmax(250px,1fr))] lg:grid-cols-[repeat(auto-fill,_minmax(450px,1fr))] place-content-center gap-x-10 gap-y-8">
         {results.map((rent, i) => {
-          const completePrice = `$${rent.item.price}/${rent.item.frame.toLowerCase()} (${
-            rent.item.currency
-          })`;
+          try {
+            const completePrice = `$${rent.item.price}/${rent.item.frame.toLowerCase()} (${
+              rent.item.currency
+            })`;
 
-          const isIncoming = userData.user.id === rent.tenant.user.id;
+            const isIncoming = userData.user.id === rent.tenant.user.id;
 
-          return (
-            <RentCard
-              key={i}
-              startDate={rent.start}
-              endDate={rent.end}
-              itemPrice={currencyToSpanish(completePrice)}
-              itemName={rent.item.name}
-              anotherPersonCompleteName={
-                isIncoming
-                  ? rent.landlord.user.first_name + " " + rent.landlord.user.last_name
-                  : rent.tenant.user.first_name + " " + rent.tenant.user.last_name
-              }
-              anotherPersonImage={isIncoming ? rent.landlord.image : rent.tenant.image}
-              itemImage={rent.item.image}
-              isIncoming={isIncoming}
-            />
-          );
+            return (
+              <RentCard
+                key={i}
+                startDate={rent.start}
+                endDate={rent.end}
+                itemPrice={currencyToSpanish(completePrice)}
+                itemName={rent.item.name}
+                anotherPersonCompleteName={
+                  isIncoming
+                    ? rent.landlord.user.first_name + " " + rent.landlord.user.last_name
+                    : rent.tenant.user.first_name + " " + rent.tenant.user.last_name
+                }
+                anotherPersonImage={isIncoming ? rent.landlord.image : rent.tenant.image}
+                itemImage={rent.item.image}
+                isIncoming={isIncoming}
+                href={`/my-profile/rentals/${rent.uuid}`}
+              />
+            );
+          } catch (error) {
+            return console.log(error);
+          }
         })}
       </div>
     </div>

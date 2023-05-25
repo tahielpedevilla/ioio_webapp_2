@@ -3,18 +3,18 @@ import { GoogleMap, Marker, Autocomplete } from "@react-google-maps/api";
 import Close from "./icons/Close";
 import Search from "./icons/Search";
 
-const ModalMap = ({ toggleModal, selectLocation, location }) => {
+const ModalMap = ({ toggleModal, selectLocation, location, setFormattedAddress }) => {
   return (
     <div className="fixed top-0 z-10 left-0 w-full h-full flex justify-center items-center">
       <div className="fixed z-20 top-[50%] left-[50%] h-screen w-full md:h-[85vh] md:w-[90vw] md:max-h-[640px] md:max-w-[768px] translate-x-[-50%] translate-y-[-50%] md:rounded-xl overflow-hidden bg-white shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] focus:outline-none">
-        <Map location={location} toggleModal={toggleModal} selectLocation={selectLocation} />
+        <Map location={location} toggleModal={toggleModal} selectLocation={selectLocation} setFormattedAddress={setFormattedAddress} />
       </div>
       <div className="fixed z-0 w-full h-full bg-black opacity-50" onClick={toggleModal} />
     </div>
   );
 };
 
-const Map = ({ location, selectLocation, toggleModal }) => {
+const Map = ({ location, selectLocation, toggleModal, setFormattedAddress }) => {
   const [center, setCenter] = useState({ lat: 0, lng: 0 });
   const [selectedAddress, setSelectedAddress] = useState(false);
   const [autocomplete, setAutocomplete] = useState(null);
@@ -44,6 +44,10 @@ const Map = ({ location, selectLocation, toggleModal }) => {
     const _lng = place.geometry.location.lng();
     setCenter({ lat: _lat, lng: _lng });
     setSelectedAddress(true);
+
+    if (setFormattedAddress) {
+      setFormattedAddress(place.formatted_address);
+    }
   };
 
   const handleOnClick = () => {
