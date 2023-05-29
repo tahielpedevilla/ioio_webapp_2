@@ -148,6 +148,7 @@ const Navbar = () => {
                               Editar perfil
                             </Link>
                           </DropdownMenu.Item>
+                          <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
                           <DropdownMenu.Item className="text-sm w-full leading-none text-[#2D2D2D] flex items-center relative font-normal select-none outline-none data-[state=open]:bg-[#F1F1F1] data-[state=open]:text-[#2D2D2D] data-[disabled]:pointer-events-none data-[highlighted]:[#F1F1F1] data-[highlighted]:text-[#2D2D2D] data-[highlighted]:data-[state=open]:[#F1F1F1] data-[highlighted]:data-[state=open]:text-[#2D2D2D] hover:bg-[#F1F1F1]">
                             <Link
                               onClick={toggleMenu}
