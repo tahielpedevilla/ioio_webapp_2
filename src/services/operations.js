@@ -95,24 +95,10 @@ export const getPaymentIntent = (operationUuid, account, accessToken) => {
   );
 };
 
-export const getPricesDetail = (
-  itemId,
-  price,
-  unit = 1,
-  mode,
-  start = null,
-  end = null,
-  unitary_price = null) => {
-  return fetch(`${BACKEND_URL_BASE}/items/${itemId}/quote`, {
+export const getPricesDetail = (itemUuid, options) => {
+  return fetch(`${BACKEND_URL_BASE}/items2/${itemUuid}/quote`, {
     method: "POST",
-    body: JSON.stringify({
-      price,
-      unit,
-      mode,
-      start,
-      end,
-      unitary_price
-    }),
+    body: JSON.stringify(options),
     headers: {
       "Content-Type": "application/json"
     }
