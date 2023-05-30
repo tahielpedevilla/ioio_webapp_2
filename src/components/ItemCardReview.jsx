@@ -14,7 +14,7 @@ const ItemCardReview = ({
 
   if (!itemName || !itemPrice) {
     return (
-      (<div
+      <div
         className="flex bg-gray-100 animate-pulse flex-row h-fit w-full items-center rounded-xl p-2 lg:p-3"
       >
         <div className="flex justify-between w-full flex-row">
@@ -31,7 +31,7 @@ const ItemCardReview = ({
             </div>
           </div>
         </div>
-      </div>)
+      </div>
     );
   };
 

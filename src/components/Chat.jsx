@@ -1,11 +1,11 @@
-import { useUserDataContext } from "@/context/userData";
-import { getMessages, sendMessage } from "@/services/chat";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import Notification from "./Notification";
-import Camera from "./icons/Camera";
+import { useUserDataContext } from "@/context/userData";
+import { getMessages, sendMessage } from "@/services/chat";
 import { getTime } from "@/utils/transformDate";
+import Camera from "./icons/Camera";
 import Close from "./icons/Close";
+import Notification from "./Notification";
 
 const Chat = ({ tenantId, landlordId, toggleChat }) => {
   const [messages, setMessages] = useState([]);
@@ -119,11 +119,10 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
     formData.append("data", JSON.stringify(body));
 
     sendMessage(formData, accessToken)
-      .catch(err => {
+      .catch((err) => {
         console.log(err);
         setError("Ha ocurrido un error al enviar el mensaje. Intente de nuevo más tarde.");
-      }
-      )
+      })
       .then(() => setSendingMessage(false));
 
     e.target.reset();
@@ -150,21 +149,25 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
   };
 
   return (
-    <div className="fixed w-full h-screen z-30 top-0 right-0 px-5 bg-white flex flex-col-reverse">
-      <button
-        className="bg-white absolute top-[16px] right-[16px] inline-flex appearance-none items-center p-3 justify-center rounded-full focus:outline-none"
-        onClick={toggleChat}
-      >
-        <Close />
-      </button>
-      <form onSubmit={onSendmessage} className="flex flex-row items-center justify-between border p-4 rounded-full gap-2">
-        {file && <div className="relative">
-          <button
-            className="bg-[#C7251A] absolute -top-2 -right-2 inline-flex appearance-none items-center p-1.5 justify-center rounded-full focus:outline-none"
-            onClick={handleClearFile}
-          >
-            <Close color="#ffffff" className={"h-2 w-2"}/>
-          </button>
+    <div className="fixed w-full h-screen lg:max-w-sm lg:max-h-[600px] overflow-hidden z-30 bottom-0 right-0 lg:right-[10vw] px-5 bg-white flex flex-col rounded-t-3xl custom-scrollbar pb-3">
+      <header className="flex flex-row justify-between items-center bg-white relative border-b border-b-[#EEEEEE] py-2">
+        <span className="font-semibold">IOIO Bot</span>
+        <button
+          className="inline-flex appearance-none items-center p-3 justify-center rounded-full focus:outline-none"
+          onClick={toggleChat}
+        >
+          <Close color="#000000" />
+        </button>
+      </header>
+      {error && <Notification type="error" transparent={false} message={error} />}
+      <MessageList
+        nextPage={nextPage}
+        getMoreMessages={getMoreMessages}
+        messages={messages}
+        userData={userData}
+      />
+      {file && (
+        <div className="absolute w-fit bottom-[85px] left-5 bg-white/80 rounded-xl backdrop-blur-sm p-2">
           <Image
             src={file}
             alt="imagen"
@@ -172,49 +175,111 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
             height={92}
             className="object-cover aspect-square rounded-lg"
           />
-        </div>}
-        <input type="text" name="comment" placeholder="Escribe aquí..." className="border-none outline-none focus:outline-none focus:ring-0 w-full"/>
-        <input
-          name="image"
-          ref={fileInputRef}
-          id="image"
-          type="file"
-          accept="image/jpeg,image/png"
-          max={MAX_FILE_SIZE}
-          multiple={false}
-          onChange={(e) => handleFileChange(e)}
-          className="hidden"/>
-        <label htmlFor="image"><Camera className={"text-[#666666]"} /></label>
-        <button type="submit" disabled={sendingMessage} className="bg-[#323BD9] rounded-full h-9 w-9 aspect-square flex justify-center items-center">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18.6727 1.32617L8.80859 11.1903" stroke="white" stroke-width="1.43478" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18.6731 1.32617L12.3959 19.261L8.80893 11.1903L0.738281 7.60335L18.6731 1.32617Z" stroke="white" stroke-width="1.43478" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </form>
-      {error && <Notification type={"error"} transparent={false} message={error} />}
-      <div className="flex flex-col h-full">
-        <MessageList messages={messages} userData={userData} />
-        {nextPage && <button onClick={getMoreMessages} className="mt-10">Mostrar mas</button>}
+          <button
+            className="bg-red-600 hover:bg-red-500 absolute -top-2 -right-2 inline-flex appearance-none items-center p-2 justify-center rounded-full focus:outline-none"
+            onClick={handleClearFile}
+          >
+            <Close color="#ffffff" className={"h-2 w-2"} />
+          </button>
+        </div>
+      )}
+      <div className="pt-3">
+        <form
+          onSubmit={onSendmessage}
+          className="flex flex-row items-center justify-between border p-2 rounded-full gap-2"
+        >
+          <input
+            type="text"
+            name="comment"
+            placeholder="Escribe aquí..."
+            className="border-t-0 border-b-0 border-l-0 border-r border-r-[#EEEEEE] focus:border-r-[#EEEEEE] outline-none focus:outline-none focus:ring-0 w-full"
+          />
+          <input
+            name="image"
+            ref={fileInputRef}
+            id="image"
+            type="file"
+            accept="image/jpeg,image/png"
+            max={MAX_FILE_SIZE}
+            multiple={false}
+            onChange={(e) => handleFileChange(e)}
+            className="hidden"
+          />
+          <label htmlFor="image" className="ml-2 cursor-pointer text-[#666666] hover:text-[#333333]">
+            <Camera />
+          </label>
+          <button
+            type="submit"
+            disabled={sendingMessage}
+            className="bg-[#323BD9] hover:bg-[#0D16B0] rounded-full p-[10px] ml-2 aspect-square flex justify-center items-center"
+          >
+            <svg
+              className="mb-[-2px] ml-[-1px]"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18.6727 1.32617L8.80859 11.1903"
+                stroke="white"
+                stroke-width="1.43478"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18.6731 1.32617L12.3959 19.261L8.80893 11.1903L0.738281 7.60335L18.6731 1.32617Z"
+                stroke="white"
+                stroke-width="1.43478"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </form>
       </div>
     </div>
   );
 };
 
-const MessageList = ({ messages, userData }) => {
+const MessageList = ({ messages, userData, nextPage, getMoreMessages }) => {
   return (
-    <div className="flex flex-col-reverse w-full justify-self-end h-full overflow-x-scroll">
-      {messages.map((msj, index) => {
-        return (
-          <div className={`${userData.id === msj.author?.id ? "bg-[#F2F4F5] self-end items-end" : "bg-[#F2F8FF] self-start items-start"} mb-1 rounded-3xl px-5 py-[10px] w-fit flex flex-col`} key={index}>
-            {msj.media && msj.media.map((img, index) => {
-              return (<Image key={index} src={img.image} width={100} height={100} alt="media"/>);
-            })}
-            {msj.comment && <span className="font-normal text-sm">{msj.comment}</span>}
-            <span className="text-xs">{getTime(msj.creation)}</span>
-          </div>
-        );
+    <div className="flex flex-col-reverse py-2 w-full justify-self-end h-full overflow-y-scroll">
+      {!messages.length && (
+        <div className="w-full h-full grid place-content-center">
+          Cargando mensajes...
+        </div>
+      )}
+      {messages.map((msg) => {
+        return <Message key={msg.comment} msg={msg} userData={userData} />;
       })}
+      {nextPage && (
+        <button onClick={getMoreMessages} className="py-4 text-[#323BD9] hover:text-[#0D16B0] font-semibold text-sm">
+            Ver mensajes más antiguos
+        </button>
+      )}
+    </div>
+  );
+};
+
+const Message = ({ msg, userData }) => {
+  return (
+    <div className="flex flex-col mb-2">
+      <div
+        className={`${
+          userData.id === msg.author?.id
+            ? "bg-[#F2F4F5] self-end items-end"
+            : "bg-[#F2F8FF] self-start items-start"
+        } mb-1 rounded-xl px-5 py-[10px] w-fit flex flex-col`}
+      >
+        {msg.media &&
+        msg.media.map((img, index) => {
+          return <Image className="rounded-lg mb-1" key={index} src={img.image} width={100} height={100} alt="media" />;
+        })}
+        {msg.comment && <span className="font-normal text-sm">{msg.comment}</span>}
+      </div>
+      <span className="text-xs text-[#8A91A8]">{getTime(msg.creation)}</span>
     </div>
   );
 };

@@ -60,14 +60,14 @@ const Reviews = () => {
   return (
     <>
       <Head>
-        <title>ioio | Renta TODO lo que quieras</title>
+        <title>Reviews | ioio</title>
       </Head>
       <>
         <main className="bg-[#FBFBFB] py-16">
           <div className="xl:container px-6 mx-auto custom-scrollbar">
             <div className="flex flex-col mb-6">
               <h1 className="text-2xl lg:text-[32px] leading-tight text-black font-bold">
-              Reseñas
+                Reseñas
               </h1>
             </div>
             <ItemCardReview
