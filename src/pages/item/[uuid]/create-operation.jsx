@@ -92,7 +92,9 @@ const index = () => {
 
     const response = await createOperation(uuid, operation, accessToken);
 
-    if (response.uuid) setShowModalMessage(true);
+    const json = await response.json();
+
+    if (json.uuid) setShowModalMessage(true);
   };
 
   useEffect(() => {
