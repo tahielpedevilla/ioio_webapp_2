@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { AuthorizeAccount, CheckStipeAccount } from "@/services/stripe";
 import Cash from "./icons/Cash";
 import Stripe from "stripe";
@@ -8,9 +7,9 @@ import Notification from "./Notification";
 
 const PaymentInformationForm = ({ userData, accessToken }) => {
   const router = useRouter();
-  const url = `https://connect.stripe.com/oauth/authorize?response_type=code&client_id=${process.env.NEXT_PUBLIC_STRIPE_CLIENT_ID_E}&scope=read_write`;
+  const url = `https://connect.stripe.com/oauth/authorize?response_type=code&client_id=${process.env.NEXT_PUBLIC_STRIPE_CLIENT_ID}&scope=read_write`;
 
-  const stripe = Stripe(process.env.STRIPE_CLIENT_ID_E);
+  const stripe = Stripe(process.env.NEXT_PUBLIC_STRIPE_CLIENT_ID);
 
   const { code, error } = router.query;
 
@@ -36,7 +35,7 @@ const PaymentInformationForm = ({ userData, accessToken }) => {
 
   const desconectStripe = () => {
     stripe.oauth.deauthorize({
-      client_id: process.env.STRIPE_CLIENT_ID_E,
+      client_id: process.env.NEXT_PUBLIC_STRIPE_CLIENT_ID,
       stripe_user_id: userData.stripe_customer
     });
   };
