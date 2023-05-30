@@ -497,8 +497,8 @@ const NotificationsMenu = ({ accessToken }) => {
             )
             : (notifications.map((notification, index) => {
               return (
-                <>
-                  <DropdownMenu.Item key={index} className="max-w-[100vw]">
+                <div key={index}>
+                  <DropdownMenu.Item className="max-w-[100vw]">
                     <Link
                       onClick={() => {
                         markNotificationAsRead(notification.id);
@@ -536,7 +536,7 @@ const NotificationsMenu = ({ accessToken }) => {
                     </Link>
                   </DropdownMenu.Item>
                   <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                </>
+                </div>
               );
             }))}
         </DropdownMenu.Content>
