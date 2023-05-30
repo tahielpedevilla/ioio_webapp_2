@@ -27,6 +27,7 @@ export const notifyPayment = (operationUuid, accessToken, number) => {
     method: "POST",
     body: JSON.stringify({ payment_claim: `TRANSFER:${number}` }),
     headers: {
+      "content-type": "application/json",
       Authorization: `Bearer ${accessToken}`
     }
   }
@@ -107,3 +108,5 @@ export const getPricesDetail = (
   }
   );
 };
+
+export const updateOperation = () => {};
