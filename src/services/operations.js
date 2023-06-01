@@ -1,5 +1,17 @@
 import { BACKEND_URL_BASE } from "config";
 
+export const createOperation = (itemUuid, body, accessToken) => {
+  return fetch(`${BACKEND_URL_BASE}/public_items/${itemUuid}/request`, {
+    method: "POST",
+    body: JSON.stringify(body),
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`
+    }
+  }
+  );
+};
+
 export const getOperationDetail = (operationUuid, accessToken) => {
   return fetch(`${BACKEND_URL_BASE}/operations2/${operationUuid}`, {
     method: "GET",
@@ -84,24 +96,10 @@ export const getPaymentIntent = (operationUuid, account, accessToken) => {
   );
 };
 
-export const getPricesDetail = (
-  itemId,
-  price,
-  unit = 1,
-  mode,
-  start = null,
-  end = null,
-  unitary_price = null) => {
-  return fetch(`${BACKEND_URL_BASE}/items/${itemId}/quote`, {
+export const getPricesDetail = (itemUuid, options) => {
+  return fetch(`${BACKEND_URL_BASE}/items2/${itemUuid}/quote`, {
     method: "POST",
-    body: JSON.stringify({
-      price,
-      unit,
-      mode,
-      start,
-      end,
-      unitary_price
-    }),
+    body: JSON.stringify(options),
     headers: {
       "Content-Type": "application/json"
     }

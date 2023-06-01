@@ -83,7 +83,7 @@ const Item = () => {
               <p className="text-black pt-2">{item.description}</p>
             </div>
             <Link
-              href="#"
+              href={`${item.uuid}/create-operation`}
               className="flex items-center justify-center text-white bg-[#323BD9] hover:bg-[#0D16B0] w-full py-[9px] mt-10 lg:max-w-[400px] rounded-full font-semibold"
             >
               Rentar

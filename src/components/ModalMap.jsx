@@ -79,8 +79,8 @@ const Map = ({ location, selectLocation, toggleModal, setFormattedAddress }) => 
         options={{ componentRestrictions: { country: "mx" } }}
         className="w-full px-4"
       >
-        <div className="relative flex mt-[60px] text-sm lg:text-base h-[40px] lg:h-[50px] items-center w-full md:w-[500px] mx-auto rounded-full border border-[#D9D9D9] focus-within:border-[#323BD9] bg-white overflow-hidden">
-          <div className="grid place-items-center h-full pr-4 pl-5 text-gray-300">
+        <div className="relative flex mt-[60px] text-sm lg:text-base h-[40px] lg:h-[50px] items-center w-full md:w-[500px] mx-auto rounded-full border border-[#D9D9D9] focus-within:border-[#323BD9] focus:border-none bg-white overflow-hidden">
+          <div className="grid place-items-center h-full pl-5 text-gray-300">
             <Search />
           </div>
           <input
@@ -90,7 +90,7 @@ const Map = ({ location, selectLocation, toggleModal, setFormattedAddress }) => 
             autoCorrect="off"
             autoComplete="off"
             placeholder="Escribe un lugar"
-            className="h-full w-full outline-none placeholder:text-[#666666] text-[#111111] pr-2"
+            className="h-full w-full outline-none focus:ring-0 border-none placeholder:text-[#666666] text-[#111111] pr-2"
           />
         </div>
       </Autocomplete>

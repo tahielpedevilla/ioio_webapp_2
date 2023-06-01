@@ -448,9 +448,15 @@ const NotificationsMenu = ({ accessToken }) => {
     } else if (elapsed < 1440) {
       const roundedElapsed = Math.round(elapsed / 60);
       return `Hace ${roundedElapsed} ${roundedElapsed > 1 ? "horas" : "hora"}`;
-    } else {
+    } else if (elapsed < 10080) {
       const roundedElapsed = Math.round(elapsed / 1440);
       return `Hace ${roundedElapsed} ${roundedElapsed > 1 ? "días" : "día"}`;
+    } else if (elapsed < 43800) {
+      const roundedElapsed = Math.round(elapsed / 10080);
+      return `Hace ${roundedElapsed} ${roundedElapsed > 1 ? "semanas" : "semana"}`;
+    } else {
+      const roundedElapsed = Math.round(elapsed / 43800);
+      return `Hace ${roundedElapsed} ${roundedElapsed > 1 ? "meses" : "mes"}`;
     }
   }
 
@@ -492,8 +498,8 @@ const NotificationsMenu = ({ accessToken }) => {
             )
             : (notifications.map((notification, index) => {
               return (
-                <>
-                  <DropdownMenu.Item key={index} className="max-w-[100vw]">
+                <div key={index}>
+                  <DropdownMenu.Item className="max-w-[100vw]">
                     <Link
                       onClick={() => {
                         markNotificationAsRead(notification.id);
@@ -531,7 +537,7 @@ const NotificationsMenu = ({ accessToken }) => {
                     </Link>
                   </DropdownMenu.Item>
                   <DropdownMenu.Separator className="w-full h-[1px] bg-[#F1F1F1]" />
-                </>
+                </div>
               );
             }))}
         </DropdownMenu.Content>

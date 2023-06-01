@@ -5,6 +5,7 @@ import DefaultImage from "../../public/product-fallback.png";
 
 const ItemCardReview = ({
   itemPrice,
+  classes = "",
   itemName,
   itemImage,
   seller
@@ -18,16 +19,12 @@ const ItemCardReview = ({
         className="flex bg-gray-100 animate-pulse flex-row h-fit w-full items-center rounded-xl p-2 lg:p-3"
       >
         <div className="flex justify-between w-full flex-row">
-          <div className="flex flex-row gap-1 w-full">
-            <div className="w-full shrink-0 max-w-[90px] aspect-square flex lg:max-w-[100px] rounded-lg bg-gray-200 animate-pulse" />
+          <div className="flex flex-row gap-5 w-full">
+            <div className="w-full shrink-0 aspect-square flex max-w-[90px] h-full lg:max-w-[150px] rounded-lg bg-gray-200 animate-pulse" />
             <div className="flex flex-col justify-center w-full">
-              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[90%] md:max-w-[80%] w-full h-2 lg:h-3" />
-              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[95%] lg:max-w-[60%] w-full h-2 lg:h-3" />
+              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[90%] md:max-w-[80%] w-full h-6 lg:h-6" />
+              <div className="bg-gray-200 animate-pulse mt-2 lg:mt-4 max-w-[95%] lg:max-w-[60%] w-full h-5 lg:h-3" />
               <div className="bg-gray-200 animate-pulse mt-2 lg:mt-3 max-w-[80%] lg:max-w-[40%] w-full h-2 lg:h-3" />
-              <div className="flex flex-row items-center mt-2 lg:mt-4 gap-2">
-                <div className="bg-gray-200 animate-pulse rounded-full w-6 h-7 shrink-0" />
-                <div className="bg-gray-200 animate-pulse max-w-[65%] w-full h-3 lg:h-5" />
-              </div>
             </div>
           </div>
         </div>
@@ -36,7 +33,7 @@ const ItemCardReview = ({
   };
 
   return (
-    <Link href="#" className="flex items-start group lg:max-w-[560px] justify-between bg-white rounded-xl p-4 lg:p-6">
+    <Link href="#" className={`flex items-start group lg:max-w-[560px] justify-between bg-white rounded-xl p-4 lg:p-6 ${classes}`}>
       <div className="flex items-center gap-5 w-full h-full">
         <Image
           className={`${
@@ -61,12 +58,6 @@ const ItemCardReview = ({
               </span>
             )}
           </div>
-          {/* <div className="flex items-center gap-2 mt-2 lg:mt-4 text-[#323BD9] hover:text-[#0D16B0]">
-            <Edit />
-            <span className="text-sm lg:text-base font-semibold">
-              Editar item
-            </span>
-          </div> */}
         </div>
       </div>
     </Link>
