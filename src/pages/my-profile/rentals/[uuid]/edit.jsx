@@ -4,10 +4,9 @@ import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { set, useForm } from "react-hook-form";
 import { useLocationContext } from "@/context/location";
 import { useUserDataContext } from "@/context/userData";
-import { getItemByUuid } from "@/services/items";
 import { GoogleMap, Marker } from "@react-google-maps/api";
 import ItemCardReview from "@/components/ItemCardReview";
 import ModalMap from "@/components/ModalMap";
@@ -16,6 +15,9 @@ import FixedLocation from "@/components/icons/FixedLocation";
 import HandToHand from "@/components/icons/HandToHand";
 import Notification from "@/components/Notification";
 import { PriceDetail } from "@/components/PriceDetail";
+import { getCoordenates } from "@/utils/getCoordenates";
+import { convertISOToDateAndTime } from "@/utils/transformDate";
+import { ModalFull } from "@/components/Modal";
 
 const deliverysMesage = {
   OUTPLACE: "Entregado directamente al solicitante en un lugar determinado",
@@ -38,41 +40,49 @@ const edit = () => {
   const [transfer, setTransfer] = useState(null);
   const [showMapModal, setShowMapModal] = useState(false);
   const [showModalMessage, setShowModalMessage] = useState(false);
+  const [showCustomPriceModal, setShowCustomPriceModal] = useState(false);
   const [point, setPoint] = useState(null);
   const [formattedAddress, setFormattedAddress] = useState(null);
   const [center, setCenter] = useState(null);
-  const [item, setItem] = useState({});
   const [operation, setOperation] = useState(null);
 
   const router = useRouter();
   const { uuid } = router.query;
 
-  const { accessToken } = useUserDataContext();
+  const { accessToken, userData } = useUserDataContext();
   const { location } = useLocationContext();
 
   const toggleMapModal = () => {
     setShowMapModal(!showMapModal);
   };
 
-  useEffect(() => {
-    getOperationDetail(uuid, accessToken)
-      .then(res => res.json())
-      .then(json => {
-        if (json.uuid) return setOperation(json);
-        router.push(`/my-profile/rentals/${uuid}`);
-      })
-      .catch((err) => { console.error(err.message); });
-  }, []);
+  const toggleCustomPriceModal = () => setShowCustomPriceModal(!showCustomPriceModal);
 
-  // useEffect(() => {
-  //   getItemByUuid(uuid)
-  //     .then((response) => response.json())
-  //     .then((json) => {
-  //       if (!json.uuid) { return router.push("/"); };
-  //       setItem(json);
-  //     })
-  //     .catch(() => {});
-  // }, []);
+  useEffect(() => {
+    if (accessToken) {
+      getOperationDetail(uuid, accessToken)
+        .then(res => res.json())
+        .then(json => {
+          if (!json.uuid) return router.push(`/my-profile/rentals/${uuid}`);
+          setOperation(json);
+          if (json.start) {
+            const startDate = convertISOToDateAndTime(json.start);
+            setStartDate(startDate.date);
+            setStartTime(startDate.time);
+          }
+
+          if (json.end) {
+            const endDate = convertISOToDateAndTime(json.end);
+            setEndDate(endDate.date);
+            setEndTime(endDate.time);
+          }
+
+          setFormattedAddress(json.place);
+          setTransfer(json.transfer || json.item.transfer);
+        })
+        .catch((err) => { console.error(err.message); });
+    }
+  }, [accessToken]);
 
   const selectLocation = ({ lat, lng }) => {
     setPoint(`SRID=4326;POINT (${lng} ${lat})`);
@@ -103,9 +113,12 @@ const edit = () => {
   };
 
   useEffect(() => {
-    const currentDate = new Date().toISOString().split("T")[0];
-    setStartDate(currentDate);
-  }, []);
+    if (operation?.uuid) {
+      setTimeout(() => {
+        setCenter(getCoordenates(operation.point));
+      }, 500);
+    }
+  }, [operation]);
 
   const onStartDateChange = (e) => {
     const selectedDate = e.target.value;
@@ -142,13 +155,20 @@ const edit = () => {
     }
   };
 
-  const completePrice = item ? `$${item.price}${item.frame ? "/" + item.frame.toLowerCase() : ""} (${item.currency})` : "";
+  if (!operation) return;
+
+  const isOwner = userData.uuid === operation.landlord.uuid;
+
+  const completePrice = operation.item
+    ? `$${operation.item.price}${
+      operation.item.frame ? "/" + operation.item.frame.toLowerCase() : ""} (${operation.item.currency})`
+    : "";
   const redeablePrice = currencyToSpanish(completePrice);
 
   return (
     <>
       <Head>
-        <title>Crear Operacion | ioio</title>
+        <title>Editar operacion | ioio</title>
       </Head>
       <>
         <main className="bg-[#FBFBFB] py-16">
@@ -159,9 +179,9 @@ const edit = () => {
                   <ItemCardReview
                     classes="self-start bg-white/0 pl-0"
                     itemPrice={redeablePrice}
-                    itemName={item.name}
-                    itemImage={item.image}
-                    seller={item.brand}
+                    itemName={operation.item.name}
+                    itemImage={operation.item.image}
+                    seller={operation.item.brand}
                   />
                   <div
                     className="bg-white px-4 py-5 lg:px-10 lg:py-7 flex flex-col lg:flex-row lg:max-w-[50%] shadow-[0px_0px_8px_-4px_rgba(130,_130,_130,_0.1)] rounded-xl lg:rounded-3xl w-full"
@@ -177,7 +197,7 @@ const edit = () => {
                             }`}
                             type="date"
                             min={new Date().toISOString().split("T")[0]} max="2050-12-31"
-                            value={startDate}
+                            value= {startDate}
                             {...register("startDate", {
                               onChange: onStartDateChange,
                               required: true
@@ -298,6 +318,7 @@ const edit = () => {
                       }`}
                       name="comment"
                       placeholder="Escribe tu solicitud incluyendo tus propuestas"
+                      defaultValue={operation.comment}
                       {...register("comment", {
                         required: false
                       })}
@@ -305,7 +326,10 @@ const edit = () => {
                   </div>
                 </div>
                 <div className="flex flex-col lg:flex-row w-full mt-8 lg:gap-32">
-                  {item && <PriceDetail item={item} options={{ start: isoDateStart, end: isoDateEnd }}/>}
+                  <div className="flex flex-col w-full">
+                    {operation.item && <PriceDetail item={operation.item} options={{ start: isoDateStart, end: isoDateEnd }} isOwner={isOwner}/>}
+                    {isOwner && <button type="button" onClick={toggleCustomPriceModal}>Ajustar precio</button>}
+                  </div>
                   <div className="flex flex-col mt-8 lg:mt-0">
                     <span className="text-lg font-bold">Metodo de pago</span>
                     <div className="flex flex-col mt-5 bg-white rounded-xl p-3 lg:max-w-sm">
@@ -321,7 +345,7 @@ const edit = () => {
                           </defs>
                         </svg>
                         <p className="font-normal text-[#000000] pb-4">
-                          {paymentMethodMessage[item.payment]}
+                          {paymentMethodMessage[operation.item.payment]}
                         </p>
                       </div>
                       <Notification
@@ -331,37 +355,120 @@ const edit = () => {
                     </div>
                   </div>
                 </div>
-                <button
-                  type="submit"
-                  disabled={showModalMessage}
-                  className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
-             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
-                >
-                  Guardar cambios
-                </button>
-              </form>
-              <div className="flex flex-row items-center justify-between gap-4">
-                <button
-                  type="button"
-                  className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
-             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
-                >
-                  atras
-                </button>
-                <button
-                  type="button"
-                  className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
-             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
-                >
+                <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    className="relative flex self-center lg:self-auto w-fit lg:max-w-[400px] mt-8 rounded-full font-semibold text-[#0D16B0]"
+                  >
                   Descartar solicitud
-                </button>
-              </div>
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={showModalMessage}
+                    className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
+             bg-[#323BD9] hover:bg-[#0D16B0] text-white"
+                  >
+                  Guardar cambios
+                  </button>
+                </div>
+              </form>
               {showMapModal && <ModalMap toggleModal={toggleMapModal} selectLocation={selectLocation} location={location} setFormattedAddress={setFormattedAddress} />}
+              {!showCustomPriceModal && <CustomPriceModal toggleModal={toggleCustomPriceModal} operation={operation} start={isoDateStart} end={isoDateEnd} />}
             </div>
           </div>
         </main>
       </>
     </>
+  );
+};
+
+const CustomPriceModal = ({ toggleModal, operation, start, end }) => {
+  const [price, setPrice] = useState("");
+  const [unitaryPrice, setUnitaryPrice] = useState("");
+  const [frame, setFrame] = useState("");
+
+  const time = [
+    { value: "DAY", label: "Día" },
+    { value: "WEEK", label: "Semana" },
+    { value: "MONTH", label: "Mes" },
+    { value: "YEAR", label: "Año" }
+  ];
+
+  const options = {
+    unitary_price: unitaryPrice || null,
+    price: price || null,
+    frame: frame || null,
+    start: start || operation.start || null,
+    end: end || operation.end || null,
+    mode: operation.item.payment || null
+  };
+
+  const onSubmit = () => {
+
+  };
+
+  return (
+    <ModalFull toggleModal={toggleModal}>
+      <div className="px-3 pt-5 w-full">
+        <label className="flex flex-col w-full text-[#666666] text-sm">
+            Precio final total
+          <input
+            className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
+            type="number"
+            name="price"
+            min={0}
+            placeholder="Precio"
+            value={price}
+            onChange={(e) => {
+              setUnitaryPrice("");
+              setFrame("");
+              setPrice(e.target.value || null);
+            }}
+          />
+        </label>
+        <label className="flex flex-col w-full text-[#666666] text-sm">
+            Precio por periodo de tiempo
+          <input
+            className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[#BBBBBB]"
+            type="number"
+            name="unitaryPrice"
+            min={0}
+            placeholder="Precio"
+            value={unitaryPrice}
+            onEmptied={() => setPrice(55)}
+            onChange={(e) => {
+              setPrice("");
+              setUnitaryPrice(e.target.value || null);
+            }}
+          />
+        </label>
+        <label className="flex flex-col w-full text-[#666666] text-sm">
+              Unidad de tiempo
+          <select
+            className="rounded border-[#BBBBBB] mt-1 w-full placeholder:text-[rgb(187,187,187)]"
+            onChange={(e) => { setFrame(e.target.value); }}
+            value={frame}
+            name="frame"
+          >
+            <option value="" >
+                    PREDEFINIDO
+            </option>
+            {time.map((time, i) => (
+              <option key={i} value={time.value}>
+                {time.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <PriceDetail item={operation.item} options={options} isOwner={true} prev={true}/>
+        <div className="flex flex-col lg:flex-row-reverse w-full gap-3">
+          <button
+            onClick={onSubmit} className="relative h-[40px] self-center lg:self-auto w-full lg:max-w-[400px] px-14 mt-8 rounded-full font-semibold
+             bg-[#323BD9] hover:bg-[#0D16B0] text-white">Aplicar nuevo precio</button>
+          <button onClick={toggleModal} className="">Cancelar</button>
+        </div>
+      </div>
+    </ModalFull>
   );
 };
 

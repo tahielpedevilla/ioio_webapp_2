@@ -195,8 +195,14 @@ const PriceDetail = ({ item }) => {
   useMemo(() => {
     getPricesDetail(item.id, item.price)
       .then((res) => res.json())
-      .then((json) => setPricesDetail(json));
+      .then((json) => {
+        if (json.price_breakdown) {
+          setPricesDetail(json);
+        }
+      });
   }, []);
+
+  if (!pricesDetail) return;
 
   return (
     <div className="flex flex-col lg:w-1/2 w-full mt-8">

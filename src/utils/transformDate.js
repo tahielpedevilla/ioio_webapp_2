@@ -55,6 +55,19 @@ export const convertISOToRedeableDateAndTime = (ISOdate) => {
   return { date: formattedDate, time: formattedTime };
 };
 
+export const convertISOToDateAndTime = (ISOdate) => {
+  const regex = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2}).*$/;
+  const matches = ISOdate.match(regex);
+
+  if (matches && matches.length === 3) {
+    const date = matches[1];
+    const time = matches[2];
+    return { date, time };
+  } else {
+    return null;
+  }
+};
+
 export const getTime = (ISOdate) => {
   try {
     return ISOdate.split("T")[1].split(":")[0] + ":" + ISOdate.split("T")[1].split(":")[1];

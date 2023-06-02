@@ -84,7 +84,7 @@ const index = () => {
     const operation = {
       ...data,
       point,
-      direction: formattedAddress,
+      place: formattedAddress,
       start: isoDateStart,
       end: isoDateEnd,
       transfer
