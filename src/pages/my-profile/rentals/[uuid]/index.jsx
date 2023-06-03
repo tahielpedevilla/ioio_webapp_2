@@ -74,6 +74,7 @@ const Operation = () => {
   const location = operation.point ? operation.point.match(/(-?\d+.\d+)\s(-?\d+.\d+)/) : "";
 
   const center = { lat: parseFloat(location[2]), lng: parseFloat(location[1]) };
+  console.log(operation);
 
   return (
     <>
@@ -109,6 +110,7 @@ const Operation = () => {
                 </div>
               </div>
               <ItemCardReview
+                classes="self-start bg-white/0 lg:p-0"
                 itemPrice={redeablePrice}
                 itemName={operation.item.name}
                 itemImage={operation.item.image}
@@ -139,6 +141,7 @@ const Operation = () => {
               </div>
               {showChat && (
                 <Chat
+                  user={operation.tenant.user.first_name}
                   landlordId={operation.landlord.id}
                   tenantId={operation.tenant.id}
                   toggleChat={toggleChat}
@@ -171,8 +174,10 @@ const Operation = () => {
               </div>
             </div>
             <PriceDetail item={operation.item} />
-            <div className="flex flex-col w-full lg:w-1/2 mt-8">
-              <span className="text-xl font-bold py-5">Estado</span>
+            <div className="flex flex-col w-full lg:w-1/2 mt-8 mb-10">
+              <span className="text-xl font-bold py-5">
+                Estado de {operation.landlord.user.first_name}
+              </span>
               {isOwner
                 ? (
                   <StatusOwner operation={operation} accessToken={accessToken} />
@@ -180,9 +185,15 @@ const Operation = () => {
                 : (
                   <StatusCustomer operation={operation} accessToken={accessToken} />
                 )}
-              <span className="text-xl font-bold py-5 mt-8">Estado de ioiobot</span>
+              <span className="text-xl font-bold py-5 mt-8">
+                Estado de {operation.tenant.user.first_name}
+              </span>
               <StatusCustomer operation={operation} accessToken={accessToken} />
             </div>
+            <Notification
+              message="Confirma la transacción para continuar con el proceso. Una vez confirmada no se podrán hacer cambios"
+              type="info"
+            />
           </div>
         </main>
       </>
@@ -192,6 +203,7 @@ const Operation = () => {
 
 const PriceDetail = ({ item }) => {
   const [pricesDetail, setPricesDetail] = useState(undefined);
+
   useMemo(() => {
     getPricesDetail(item.id, item.price)
       .then((res) => res.json())
@@ -226,7 +238,7 @@ const PriceDetail = ({ item }) => {
           );
         })}
       <Notification
-        type="warning"
+        type="info"
         message="Estos precios y tarifas no incluyen transporte ni gastos de envio"
       />
     </div>
@@ -243,7 +255,7 @@ const StatusOwner = ({ operation, accessToken }) => {
             onClick={() => {
               signOperation(operation.uuid, accessToken);
             }}
-            className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full"
+            className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
           >
             Aceptar
           </button>
@@ -263,7 +275,7 @@ const StatusOwner = ({ operation, accessToken }) => {
         <div className="bg-[#F2F4F5] self-start items-start mb-1 rounded-3xl px-5 py-[10px] text-[#303437] w-fit flex flex-col gap-2">
           <span>¡{operation.tenant.user.first_name} te ha enviado el pago por la operación!</span>
           {operation.payment_claim && (
-            <div className="">
+            <div>
               <span>referencia</span>
               <span>{operation.payment_claim}</span>
             </div>
@@ -273,7 +285,7 @@ const StatusOwner = ({ operation, accessToken }) => {
               onClick={() => {
                 confirmPayment(operation.uuid, accessToken);
               }}
-              className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+              className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
             >
               Ya recibi el pago
             </button>
@@ -290,7 +302,7 @@ const StatusOwner = ({ operation, accessToken }) => {
               onClick={() => {
                 checkStatusOperation(operation.uuid, accessToken);
               }}
-              className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+              className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
             >
               Empezar o Enviar
             </button>
@@ -313,7 +325,7 @@ const StatusOwner = ({ operation, accessToken }) => {
           {operation.state === "ONGOING" && (
             <button
               onClick={() => checkStatusOperation(operation.uuid, accessToken)}
-              className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+              className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
             >
               Marcar como terminado
             </button>
@@ -349,7 +361,7 @@ const StatusCustomer = ({ operation, accessToken }) => {
                 getEphemeralKeys(operation.landlord.stripe, accessToken);
                 getPaymentIntent(operation.uuid, operation.landlord.stripe, accessToken);
               }}
-              className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+              className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
             >
               Pagar ahora
             </button>
@@ -360,21 +372,21 @@ const StatusCustomer = ({ operation, accessToken }) => {
         <div className="bg-[#F2F8FF] self-end items-end mb-1 rounded-3xl px-5 py-[10px] text-[#323BD9] w-fit flex flex-col gap-2">
           <span>Realiza el pago a {operation.landlord.user.first_name} según lo acordado</span>
           {(operation.accounts || operation.item.accounts) && (
-            <div className="">
+            <div>
               <span>Cuenta</span>
               <span>{operation.accounts || operation.item.accounts}</span>
             </div>
           )}
           {(operation.payment_info || operation.item.payment_info) && (
-            <div className="">
-              <span>Instrucciones de Pago</span>
+            <div>
+              <span>Instrucciones de Pago: </span>
               <span>{operation.payment_info || operation.item.payment_info}</span>
               {!operation.payment_claim_date && (
                 <button
                   onClick={() => {
                     notifyPayment(operation.uuid, accessToken, "numero opcional de transferencia");
                   }}
-                  className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+                  className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
                 >
                   Notificar que ya pagué
                 </button>
@@ -413,7 +425,7 @@ const StatusCustomer = ({ operation, accessToken }) => {
           {operation.state === "ONGOING" && (
             <button
               onClick={() => checkStatusOperation(operation.uuid, accessToken)}
-              className="text-[#ffffff] bg-[#323BD9] flex item-center justify-center px-4 py-2 rounded-full "
+              className="text-[#ffffff] bg-[#323BD9] flex item-center mt-3 font-semibold hover:bg-[#0D16B0] justify-center px-4 py-2 rounded-full"
             >
               Regresar o terminar
             </button>

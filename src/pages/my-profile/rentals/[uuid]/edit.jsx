@@ -4,7 +4,7 @@ import { withPageAuthRequired } from "@auth0/nextjs-auth0/client";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { set, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useLocationContext } from "@/context/location";
 import { useUserDataContext } from "@/context/userData";
 import { GoogleMap, Marker } from "@react-google-maps/api";

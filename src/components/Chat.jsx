@@ -7,7 +7,7 @@ import Camera from "./icons/Camera";
 import Close from "./icons/Close";
 import Notification from "./Notification";
 
-const Chat = ({ tenantId, landlordId, toggleChat }) => {
+const Chat = ({ tenantId, landlordId, toggleChat, user }) => {
   const [messages, setMessages] = useState([]);
   const [nextPage, setNextPage] = useState(null);
   const [file, setFile] = useState(null);
@@ -22,9 +22,12 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
 
   const { accessToken, userData } = useUserDataContext();
 
+  const max = Math.max(tenantId, landlordId);
+  const min = Math.min(tenantId, landlordId);
+
   const fetchLastMessages = async () => {
     try {
-      const response = await getMessages(19943, 20524, accessToken, 1);
+      const response = await getMessages(min, max, accessToken, 1);
       const data = await response.json();
 
       const newMessages = data.results.filter((message) => {
@@ -106,9 +109,6 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
       formData.append("image", file, file.name);
     }
 
-    const max = Math.max(tenantId, landlordId);
-    const min = Math.min(tenantId, landlordId);
-
     const body = {
       author_id: userData.id,
       comment: e.target.comment.value,
@@ -151,7 +151,7 @@ const Chat = ({ tenantId, landlordId, toggleChat }) => {
   return (
     <div className="fixed w-full h-screen lg:max-w-sm lg:max-h-[600px] overflow-hidden z-30 bottom-0 right-0 lg:right-[10vw] px-5 bg-white flex flex-col rounded-t-3xl custom-scrollbar pb-3">
       <header className="flex flex-row justify-between items-center bg-white relative border-b border-b-[#EEEEEE] py-2">
-        <span className="font-semibold">IOIO Bot</span>
+        <span className="font-semibold">{user}</span>
         <button
           className="inline-flex appearance-none items-center p-3 justify-center rounded-full focus:outline-none"
           onClick={toggleChat}
@@ -279,7 +279,13 @@ const Message = ({ msg, userData }) => {
         })}
         {msg.comment && <span className="font-normal text-sm">{msg.comment}</span>}
       </div>
-      <span className="text-xs text-[#8A91A8]">{getTime(msg.creation)}</span>
+      <span className={`text-xs text-[#8A91A8] ${
+        userData.id === msg.author?.id
+          ? "text-right"
+          : ""}`}
+      >
+        {getTime(msg.creation)}
+      </span>
     </div>
   );
 };
